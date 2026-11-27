@@ -18,10 +18,15 @@ export const RECT_FRAMES = {
 }
 
 // Frame colour — no price impact (#20)
+export const RECT_MAX_LEN = 260
+export const RECT_MDF_MAX_LEN = 240
+export const RECT_CUSTOM_THRESHOLD = 180
+export const RECT_CUSTOM_FRAME = { name: 'Build Your Desks™ Custom Frame', description: 'Custom Frame', price: 649, maxLen: 260 }
+
 export const FRAME_COLOURS = ['Black', 'White']
 export const FLAT_TIER_PRICE = 349
 export const RECT_MIN_LEN = 90
-export const RECT_DEPTH_MIN = 60
+export const RECT_DEPTH_MIN = 40
 export const RECT_DEPTH_MAX = 80
 
 // 🔴 CHANGE BELOW — FINAL MFC COLOUR LIST (10 colours)
@@ -94,6 +99,7 @@ export const MDF_COLOURS = [
 
 // Custom Desk (rectangular / MDF) edge styles — text only
 export const MDF_EDGES = [
+  { id: 'standard-edge', label: 'Standard Edge', image: 'images/edges/standard-edge.webp' },
   { id: 'ergo-slope', label: 'Waterfall\u2122 Edge', image: 'images/edges/updated-waterfall-edge-MDF.jpeg' },
   { id: 'ergo-curve', label: 'Waterfall\u2122 Curve', image: 'images/edges/updated-waterfall-curve-MDF.jpeg' },
 ]
@@ -108,12 +114,12 @@ export const WOOD_EDGE_STYLES = [
   { id: 'style-06', label: 'Style 06', image: 'images/edges/style-06.png' },
 ]
 
-// Grommet — Rectangular (#10: flat $19.90, except 20cm black at $9.90)
+// Grommet — Rectangular (#10: flat $19.90 for all sizes)
 export const GROMMET_RECT_SIZES = ['9cm', '13cm', '20cm', '30cm']
 export const GROMMET_RECT_POSITIONS = ['Left', 'Centre', 'Right']
 export const GROMMET_RECT_COLOURS = ['Black', 'Other']
 export const GROMMET_RECT_BASE_PRICE = 19.9
-export const GROMMET_RECT_20CM_PRICE = 9.9
+export const GROMMET_RECT_20CM_PRICE = 19.9
 
 export function grommetRectPrice(size, colour) {
   return size === '20cm' && colour === 'Black' ? GROMMET_RECT_20CM_PRICE : GROMMET_RECT_BASE_PRICE

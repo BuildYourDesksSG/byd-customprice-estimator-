@@ -14,7 +14,7 @@ export default function CheckOption({ label, price, checked, onChange, image, qt
   const checkbox = (
     <span className='byd-option__checkbox' aria-hidden='true' style={{
       width: 18, height: 18, borderRadius: 5, flexShrink: 0,
-      border: `2px solid ${selected ? T.brand : T.border}`,
+      border: `2px solid ${selected ? '#C8551F' : T.border}`,
       background: selected ? T.brand : 'transparent', display: 'inline-flex',
       alignItems: 'center', justifyContent: 'center', transition: 'all 0.15s',
     }}>
@@ -29,7 +29,7 @@ export default function CheckOption({ label, price, checked, onChange, image, qt
       display: 'grid', gridTemplateColumns: hasQuantity ? 'minmax(0, 1fr) auto auto' : 'minmax(0, 1fr) auto',
       gap: 12, alignItems: 'center', minWidth: 0,
       padding: image ? '6px 12px 6px 6px' : '13px 16px', borderRadius: 12,
-      border: `1.5px solid ${selected ? T.brand : T.border}`,
+      border: `1.5px solid ${selected ? '#C8551F' : T.border}`,
       background: selected ? T.brandTint : T.bg, transition: 'all 0.15s',
     }}>
       <div className='byd-option__label-group' role='checkbox' aria-checked={selected} aria-label={label} tabIndex={0}

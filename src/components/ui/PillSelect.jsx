@@ -13,7 +13,7 @@ export default function PillSelect({ options, value, onChange }) {
               cursor: 'pointer',
               padding: '7px 16px',
               borderRadius: 20,
-              border: `1.5px solid ${active ? T.brand : T.border}`,
+              border: `1.5px solid ${active ? '#C8551F' : T.border}`,
               background: active ? T.brand : T.bg,
               color: active ? '#fff' : T.text,
               fontSize: 12.5,

@@ -1,6 +1,6 @@
 import { T } from '../../constants/tokens'
 import { clamp } from '../../utils/helpers'
-import { RECT_FRAMES, RECT_DEPTH_MAX } from '../../constants/rectDesk'
+import { RECT_MAX_LEN, RECT_DEPTH_MAX } from '../../constants/rectDesk'
 
 export default function RectDiagram({ length, depth, edge }) {
   const DRAW_W = 190,
@@ -15,7 +15,7 @@ export default function RectDiagram({ length, depth, edge }) {
   const H = PAD_T + DRAW_H + PAD_B
 
   // Fixed equal scale from max bounds — correct aspect ratio, stable when sliders move
-  const scale = Math.min(DRAW_W / RECT_FRAMES.dual.maxLen, DRAW_H / RECT_DEPTH_MAX)
+  const scale = Math.min(DRAW_W / RECT_MAX_LEN, DRAW_H / RECT_DEPTH_MAX)
   const shapeW = length * scale
   const shapeH = depth * scale
   // Centre the shape across the full width (#22)

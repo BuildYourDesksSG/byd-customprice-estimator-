@@ -25,7 +25,7 @@ export default function ColourSwatchGrid({ colours, selected, onSelect, showRate
                 aspectRatio: '1',
                 borderRadius: 12,
                 background: c.hex,
-                border: isSel ? `2.5px solid ${T.brand}` : `1.5px solid ${T.border}`,
+                border: isSel ? `2.5px solid #C8551F` : `1.5px solid ${T.border}`,
                 boxShadow: isSel
                   ? `0 0 0 3px ${T.brand}25, 0 4px 12px rgba(0,0,0,0.3)`
                   : '0 2px 6px rgba(0,0,0,0.2)',

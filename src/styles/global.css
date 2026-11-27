@@ -87,9 +87,17 @@ body {
     row-gap: 8px !important;
   }
   .byd-option--quantity .byd-option__label-group { grid-column: 1 / -1; }
-  .byd-option--quantity .byd-option__quantity { grid-column: 1; grid-row: 2; justify-self: center; }
+  .byd-option--quantity .byd-option__quantity { grid-column: 1; grid-row: 2; justify-self: end; }
   .byd-option--quantity .byd-option__price { grid-column: 2; grid-row: 2; justify-self: end; }
   .byd-option--quantity .byd-option__label-group { gap: 8px !important; }
   .byd-option--quantity .byd-option__label { overflow-wrap: anywhere; }
   .byd-option--quantity img { width: 52px !important; height: 42px !important; }
+}
+
+/* BYD Price Estimator — compact MDF edge styles, preserving full source illustrations. */
+@media (max-width: 580px) {
+  .byd-edge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+  .byd-edge-grid > div { padding: 5px !important; }
+  .byd-edge-grid img { height: 82px !important; }
+  .byd-edge-grid > div > div { font-size: 11px !important; }
 }

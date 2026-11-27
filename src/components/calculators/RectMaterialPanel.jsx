@@ -5,13 +5,16 @@ import { CONTACT_URL } from '../../constants/config'
 import {
   RECT_FRAMES,
   RECT_MIN_LEN,
+  RECT_MAX_LEN,
+  RECT_MDF_MAX_LEN,
+  RECT_CUSTOM_THRESHOLD,
+  RECT_CUSTOM_FRAME,
   RECT_DEPTH_MIN,
   RECT_DEPTH_MAX,
   MDF_COLOURS,
   MDF_EDGES,
   WOOD_EDGE_STYLES,
   FRAME_COLOURS,
-  GROMMET_HOLE_TYPES,
   grommetAddonPrice,
 } from '../../constants/rectDesk'
 import { SOLID_WOOD_SPECIES } from '../../constants/lshapeDesk'
@@ -34,7 +37,8 @@ import RangeSlider from '../ui/RangeSlider'
 import ColourSwatchGrid from '../ui/ColourSwatchGrid'
 import PillSelect from '../ui/PillSelect'
 import CheckOption from '../ui/CheckOption'
-import GrommetOptions from '../ui/GrommetOptions'
+import MultiGrommetPicker from '../ui/MultiGrommetPicker'
+import { createGrommets, activeGrommets, grommetCapCost } from '../../utils/grommets'
 import PriceRow from '../ui/PriceRow'
 import StopNotice from '../ui/StopNotice'
 import InfoNotice from '../ui/InfoNotice'
@@ -76,7 +80,7 @@ function EdgeThumb({ id, active, image, label }) {
         }}
         style={{
           width: '100%',
-          aspectRatio: '1 / 1',
+          height: 136,
           objectFit: 'contain',
           background: '#fff',
           borderRadius: 8,
@@ -120,24 +124,24 @@ function EdgeThumb({ id, active, image, label }) {
   )
 }
 
-export default function RectMaterialPanel({ materialKey = 'mdf' }) {
+export default function RectMaterialPanel({ materialKey = 'mdf', length: suppliedLength, setLength: suppliedSetLength }) {
   // Solid Wood prices per species; MDF uses the flat TOP_RATE.
   const isSpecies = materialKey === 'solid'
   const colours = isSpecies ? SOLID_WOOD_SPECIES : MDF_COLOURS
   const edges = isSpecies ? WOOD_EDGE_STYLES : MDF_EDGES
 
-  const [length, setLength] = useState(140)
+  const [internalLength, setInternalLength] = useState(140)
+  const length = suppliedLength ?? internalLength
+  const setLength = suppliedSetLength ?? setInternalLength
+  const maxLength = materialKey === 'mdf' ? RECT_MDF_MAX_LEN : RECT_MAX_LEN
   const [depth, setDepth] = useState(70)
   const [motor, setMotor] = useState('dual')
   const [frameColour, setFrameColour] = useState(FRAME_COLOURS[0])
   const [colour, setColour] = useState(colours[0].id)
   const [edge, setEdge] = useState(edges[0].id)
   const [assembly, setAssembly] = useState(false)
-  const [holeType, setHoleType] = useState('None')
-  const [grommetPosition, setGrommetPosition] = useState('Centre')
-  const [grommetColour, setGrommetColour] = useState('Black')
-  const [grommetSize, setGrommetSize] = useState('20cm')
-  const [grommetAddon, setGrommetAddon] = useState(0)
+  // Independently configurable circle and rectangular grommet holes and caps.
+  const [grommets, setGrommets] = useState(createGrommets)
   const [cableTray, setCableTray] = useState(0)
   const [drawer, setDrawer] = useState(0)
   const [retractSocket, setRetractSocket] = useState(0)
@@ -156,18 +160,24 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
   })
 
   const tooShort = length < RECT_MIN_LEN
-  const tooLong = length > RECT_FRAMES.dual.maxLen
+  const tooLong = length > maxLength
+  const forceCustomFrame = length > RECT_CUSTOM_THRESHOLD || depth < 60
+  const effectiveMotor = forceCustomFrame ? 'custom' : motor
+  const previouslyForced = useRef(false)
   const depthOk = depth >= RECT_DEPTH_MIN && depth <= RECT_DEPTH_MAX
-  const singleOk = length >= RECT_MIN_LEN && length <= RECT_FRAMES.single.maxLen
-  const dualOk = length >= 100 && length <= RECT_FRAMES.dual.maxLen
+  const singleOk = !forceCustomFrame && length >= RECT_MIN_LEN && length <= RECT_FRAMES.single.maxLen
+  const dualOk = !forceCustomFrame && length >= 100 && length <= RECT_FRAMES.dual.maxLen
 
-  // Auto-selects motor when length moves outside a frame's supported range.
-  // singleOk/dualOk derive only from length — listing them as deps would be redundant.
+  // Preserve manual Custom Frame selection at standard sizes, but force Custom outside
+  // Lite/Pro limits. When moving back into standard sizes, revert to a valid default.
   /* eslint-disable react-hooks/exhaustive-deps, react-hooks/set-state-in-effect */
   useEffect(() => {
-    if (!singleOk && dualOk) setMotor('dual')
-    else if (singleOk && !dualOk) setMotor('single')
-  }, [length])
+    if (forceCustomFrame) setMotor('custom')
+    else if (previouslyForced.current) setMotor(length <= RECT_FRAMES.single.maxLen ? 'single' : 'dual')
+    else if (motor === 'single' && !singleOk && dualOk) setMotor('dual')
+    else if (motor === 'dual' && !dualOk && singleOk) setMotor('single')
+    previouslyForced.current = forceCustomFrame
+  }, [length, depth])
   /* eslint-enable react-hooks/exhaustive-deps, react-hooks/set-state-in-effect */
 
   // Trigger print after SpecSheet mounts in the DOM.
@@ -181,10 +191,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
 
   const assemblyFee = assembly ? ASSEMBLY_STANDARD : 0
 
-  const grommetCost =
-    grommetAddon && holeType !== 'None'
-      ? grommetAddonPrice(holeType, grommetSize, grommetColour) * quantity(grommetAddon)
-      : 0
+  const grommetCost = grommetCapCost(grommets)
 
   const accCost =
     quantity(cableTray) * ACCESSORY_CABLE_TRAY +
@@ -201,17 +208,17 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
 
   const result = useMemo(() => {
     if (tooShort || tooLong || !depthOk) return null
-    const frame = RECT_FRAMES[motor]
+    const frame = effectiveMotor === 'custom' ? RECT_CUSTOM_FRAME : RECT_FRAMES[effectiveMotor]
     if (!frame) return null
     const area = (length / 100) * (depth / 100)
     const topPrice = area * rate
     const total = frame.price + topPrice + assemblyFee + grommetCost + accCost
     return { frame, area, topPrice, total }
-  }, [length, depth, motor, rate, tooShort, tooLong, depthOk, assemblyFee, grommetCost, accCost])
+  }, [length, depth, motor, rate, tooShort, tooLong, depthOk, assemblyFee, grommetCost, accCost, effectiveMotor])
 
   const colourName = colours.find((c) => c.id === colour)?.name ?? colour
   const edgeName = edges.find((e) => e.id === edge)?.label ?? edge
-  const motorLabel = RECT_FRAMES[motor]?.name ?? motor
+  const motorLabel = (effectiveMotor === 'custom' ? RECT_CUSTOM_FRAME : RECT_FRAMES[effectiveMotor])?.name ?? effectiveMotor
 
   const rectSpec = result
     ? {
@@ -226,12 +233,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
         edgeName,
         assembly,
         assemblyFee,
-        holeType,
-        grommetAddon,
-        grommetQuantity: quantity(grommetAddon),
-        grommetPosition,
-        grommetColour,
-        grommetSize,
+        grommets,
         grommetCost,
         cableTray,
         drawer,
@@ -257,10 +259,11 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
       <Card>
         <SectionLabel>Edge Style</SectionLabel>
         <div
+          className='byd-edge-grid'
           style={{
             display: 'grid',
-            gridTemplateColumns: isSpecies ? 'repeat(3,1fr)' : '1fr 1fr',
-            gap: 12,
+            gridTemplateColumns: 'repeat(3,minmax(0,1fr))',
+            gap: 10,
           }}
         >
           {edges.map((e) => (
@@ -269,10 +272,11 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
               onClick={() => setEdge(e.id)}
               style={{
                 cursor: 'pointer',
-                border: `1.5px solid ${edge === e.id ? T.brand : T.border}`,
+                border: `1.5px solid ${edge === e.id ? '#C8551F' : T.border}`,
                 background: edge === e.id ? T.brandTint : T.bg,
                 borderRadius: 12,
-                padding: 14,
+                padding: 10,
+                minWidth: 0,
                 transition: 'border-color 0.15s, background 0.15s, box-shadow 0.15s',
                 boxShadow: edge === e.id ? `0 0 0 1px ${T.brand}25` : '0 0 0 1px transparent',
               }}
@@ -302,7 +306,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
             value={length}
             set={setLength}
             min={RECT_MIN_LEN}
-            max={RECT_FRAMES.dual.maxLen}
+            max={maxLength}
           />
           <RangeSlider
             label='Depth'
@@ -324,7 +328,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
             <a href={CONTACT_URL} style={{ color: T.warn, fontWeight: 600 }}>
               Contact us
             </a>{' '}
-            for a custom quote above {RECT_FRAMES.dual.maxLen}cm.
+            for a custom quote above {maxLength}cm.
           </StopNotice>
         )}
         {!depthOk && !tooShort && !tooLong && (
@@ -348,19 +352,19 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
               <circle cx='6' cy='6' r='5' stroke={T.brand} strokeWidth='1.2' />
               <path d='M6 5v4M6 4V3' stroke={T.brand} strokeWidth='1.3' strokeLinecap='round' />
             </svg>
-            {`This size builds on ${RECT_FRAMES[motor]?.name || ''}`}
+            {`This size builds on ${motorLabel}.`}
           </div>
         )}
       </Card>
 
       {/* Frame */}
-      {!tooShort && !tooLong && depthOk && (singleOk || dualOk) && (
+      {!tooShort && !tooLong && depthOk && (
         <Card>
           <SectionLabel>Frame</SectionLabel>
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: singleOk && dualOk ? '1fr 1fr' : '1fr',
+              gridTemplateColumns: forceCustomFrame ? '1fr' : 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))',
               gap: 12,
             }}
           >
@@ -369,7 +373,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
                 onClick={() => setMotor('single')}
                 style={{
                   cursor: 'pointer',
-                  border: `1.5px solid ${motor === 'single' ? T.brand : T.border}`,
+                  border: `1.5px solid ${motor === 'single' ? '#C8551F' : T.border}`,
                   background: motor === 'single' ? T.brandTint : T.bg,
                   borderRadius: 12,
                   padding: 14,
@@ -394,7 +398,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
                 onClick={() => setMotor('dual')}
                 style={{
                   cursor: 'pointer',
-                  border: `1.5px solid ${motor === 'dual' ? T.brand : T.border}`,
+                  border: `1.5px solid ${motor === 'dual' ? '#C8551F' : T.border}`,
                   background: motor === 'dual' ? T.brandTint : T.bg,
                   borderRadius: 12,
                   padding: 14,
@@ -414,6 +418,10 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
                 <div style={{ fontSize: 12, color: T.textMute, marginTop: 3 }}>{RECT_FRAMES.dual.description} · Frame: {fmt(RECT_FRAMES.dual.price)}</div>
               </div>
             )}
+            <div onClick={() => setMotor('custom')} style={{ cursor: 'pointer', border: `1.5px solid ${effectiveMotor === 'custom' ? '#C8551F' : T.border}`, background: effectiveMotor === 'custom' ? T.brandTint : T.bg, borderRadius: 12, padding: 14, minWidth: 0 }}>
+                <div style={{ fontWeight: 600, fontSize: 13.5 }}>{RECT_CUSTOM_FRAME.name}</div>
+                <div style={{ fontSize: 12, color: T.textMute, marginTop: 3 }}>Frame: {fmt(RECT_CUSTOM_FRAME.price)}</div>
+              </div>
           </div>
 
           {/* Frame colour (#20) */}
@@ -425,12 +433,12 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
           </div>
 
           {/* Free cup + headphone holder for Lite/Pro (#18) */}
-          <div style={{ marginTop: 14 }}>
+          {effectiveMotor === 'custom' ? <div style={{ marginTop: 14 }}><InfoNotice>Cup holder and headphone holder are not included with Custom Frame.</InfoNotice></div> : <div style={{ marginTop: 14 }}>
             <InfoNotice>
               Includes a free cup holder and headphone holder (worth $39.90) with every Build Your
               Desks™ Lite and Pro frame.
             </InfoNotice>
-          </div>
+          </div>}
         </Card>
       )}
 
@@ -449,32 +457,8 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
           </Card>
 
           <Card>
-            <SectionLabel>Grommet Hole Cut-out</SectionLabel>
-            <PillSelect
-              options={GROMMET_HOLE_TYPES}
-              value={holeType}
-              onChange={(v) => {
-                setHoleType(v)
-                if (v === 'None') setGrommetAddon(false)
-              }}
-            />
-            {holeType !== 'None' && (
-              <div style={{ marginTop: 16 }}>
-                <GrommetOptions
-                  holeType={holeType}
-                  size={grommetSize}
-                  onSizeChange={setGrommetSize}
-                  position={grommetPosition}
-                  onPositionChange={setGrommetPosition}
-                  addon={grommetAddon}
-                  onAddonChange={(v) => setGrommetAddon(v ? Math.max(1, quantity(grommetAddon)) : 0)}
-                  addonQuantity={quantity(grommetAddon)}
-                  onAddonQuantityChange={setGrommetAddon}
-                  colour={grommetColour}
-                  onColourChange={setGrommetColour}
-                />
-              </div>
-            )}
+            <SectionLabel>Grommet Add-ons</SectionLabel>
+            <MultiGrommetPicker grommets={grommets} setGrommets={setGrommets} />
           </Card>
 
           <Card>
@@ -590,8 +574,8 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
             <SectionLabel>Your Estimate</SectionLabel>
             <>
               <PriceRow
-                label={`Frame (${RECT_FRAMES[motor].name})`}
-                value={fmt(RECT_FRAMES[motor].price)}
+                label={`Frame (${result.frame.name})`}
+                value={fmt(result.frame.price)}
                 muted
               />
               <PriceRow
@@ -608,16 +592,15 @@ export default function RectMaterialPanel({ materialKey = 'mdf' }) {
                 muted
               />
             )}
-            {holeType !== 'None' && (
-              <PriceRow
-                label={`Grommet hole cut-out (${holeType === 'Circle' ? '6cm circle' : `${grommetSize} rect`}, ${grommetPosition})`}
-                value='Free'
-                muted
-              />
-            )}
-            {quantity(grommetAddon) > 0 && holeType !== 'None' && (
-              <PriceRow label={quantityLabel(`Grommet cap (${grommetColour})`, grommetAddon)} value={fmt(grommetCost)} muted />
-            )}
+            {activeGrommets(grommets).map((config) => (
+              <div key={config.type + config.size}>
+                <PriceRow label={`${config.type} hole cut-out × ${quantity(config.quantity)} (${config.size}, ${config.position})`} value='Free' muted />
+                {config.capQuantity > 0 && (
+                  <PriceRow label={quantityLabel(`${config.type} ${config.size} grommet cap (${config.colour})`, config.capQuantity)}
+                    value={fmt(grommetAddonPrice(config.type, config.size, config.colour) * quantity(config.capQuantity))} muted />
+                )}
+              </div>
+            ))}
             {quantity(cableTray) > 0 && <PriceRow label={quantityLabel('Cable Tray', cableTray)} value={fmt(ACCESSORY_CABLE_TRAY * quantity(cableTray))} muted />}
             {quantity(drawer) > 0 && <PriceRow label={quantityLabel('Slim Drawer', drawer)} value={fmt(ACCESSORY_DRAWER * quantity(drawer))} muted />}
             {quantity(retractSocket) > 0 && (
