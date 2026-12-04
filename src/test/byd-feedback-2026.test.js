@@ -4,8 +4,8 @@ import { LSHAPE_L2_MAX, LSHAPE_MATERIALS } from '../constants/lshapeDesk'
 import { createGrommets, activeGrommets, grommetCapCost } from '../utils/grommets'
 
 describe('Yang feedback Nov 26', () => {
-  it('supports 40cm depth and custom frame pricing', () => {
-    expect(RECT_DEPTH_MIN).toBe(40)
+  it('supports 30cm depth and custom frame pricing', () => {
+    expect(RECT_DEPTH_MIN).toBe(30)
     expect(RECT_CUSTOM_FRAME.price).toBe(649)
   })
   it('allows 180cm return side for both materials', () => {

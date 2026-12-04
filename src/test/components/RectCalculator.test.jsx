@@ -145,3 +145,31 @@ describe('RectCalculator — Solid Wood category', () => {
     expect(screen.getByText('$648.50')).toBeInTheDocument()
   })
 })
+
+
+describe('December 4 — rectangular size limits', () => {
+  it.each(['MDF', 'Solid Wood'])('enforces Custom Frame at the new limits for %s', (material) => {
+    const { container } = render(<RectCalculator />)
+    if (material === 'Solid Wood') fireEvent.click(screen.getByText('Solid Wood'))
+    const [length, depth] = container.querySelectorAll('input[type="range"]')
+    expect(length.min).toBe('65')
+    expect(depth.min).toBe('30')
+    const customOnly = () => {
+      expect(screen.queryByText('Build Your Desks™ Lite')).not.toBeInTheDocument()
+      expect(screen.queryByText('Build Your Desks™ Pro')).not.toBeInTheDocument()
+      expect(screen.getByText('This size builds on Build Your Desks™ Custom Frame.')).toBeInTheDocument()
+    }
+    for (const value of ['65', '89']) {
+      fireEvent.change(length, { target: { value } })
+      customOnly()
+    }
+    fireEvent.change(length, { target: { value: '90' } })
+    expect(screen.getByText('Build Your Desks™ Lite')).toBeInTheDocument()
+    for (const value of ['30', '59']) {
+      fireEvent.change(depth, { target: { value } })
+      customOnly()
+    }
+    fireEvent.change(depth, { target: { value: '60' } })
+    expect(screen.getByText('Build Your Desks™ Lite')).toBeInTheDocument()
+  })
+})

@@ -6,7 +6,7 @@ import CheckOption from './CheckOption'
 import PillSelect from './PillSelect'
 
 // Compact add-on list follows Yang's sketch. Keep the free hole-only controls
-// below, but place Position and Cover on separate rows for cleaner layout.
+// below, but place Position and Color on separate rows for cleaner layout.
 export default function MultiGrommetPicker({ grommets, setGrommets }) {
   const [showHoleOnly, setShowHoleOnly] = useState(false)
   const update = (key, changes) => setGrommets(prev => ({
@@ -44,7 +44,7 @@ export default function MultiGrommetPicker({ grommets, setGrommets }) {
       </div>
       {quantity(grommets[key].capQuantity) > 0 && (
         <div style={controlRowStyle}>
-          <span style={controlLabelStyle}>Cover</span>
+          <span style={controlLabelStyle}>Color</span>
           <PillSelect options={['Black', 'Other']} value={grommets[key].colour}
             onChange={colour => update(key, { colour })} />
         </div>

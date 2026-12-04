@@ -5,6 +5,7 @@ import { CONTACT_URL } from '../../constants/config'
 import {
   RECT_FRAMES,
   RECT_MIN_LEN,
+  RECT_LITE_MIN_LEN,
   RECT_MAX_LEN,
   RECT_MDF_MAX_LEN,
   RECT_CUSTOM_THRESHOLD,
@@ -161,11 +162,11 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
 
   const tooShort = length < RECT_MIN_LEN
   const tooLong = length > maxLength
-  const forceCustomFrame = length > RECT_CUSTOM_THRESHOLD || depth < 60
+  const forceCustomFrame = length < RECT_LITE_MIN_LEN || length > RECT_CUSTOM_THRESHOLD || depth < 60
   const effectiveMotor = forceCustomFrame ? 'custom' : motor
   const previouslyForced = useRef(false)
   const depthOk = depth >= RECT_DEPTH_MIN && depth <= RECT_DEPTH_MAX
-  const singleOk = !forceCustomFrame && length >= RECT_MIN_LEN && length <= RECT_FRAMES.single.maxLen
+  const singleOk = !forceCustomFrame && length >= RECT_LITE_MIN_LEN && length <= RECT_FRAMES.single.maxLen
   const dualOk = !forceCustomFrame && length >= 100 && length <= RECT_FRAMES.dual.maxLen
 
   // Preserve manual Custom Frame selection at standard sizes, but force Custom outside

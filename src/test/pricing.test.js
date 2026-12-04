@@ -34,8 +34,8 @@ import {
 } from '../constants/accessories'
 
 describe('Rectangular desk pricing constants', () => {
-  it('minimum length is 90cm (T-03 Single lower bound)', () => {
-    expect(RECT_MIN_LEN).toBe(90)
+  it('minimum rectangular length is 65cm', () => {
+    expect(RECT_MIN_LEN).toBe(65)
   })
 
   it('T-03 Single frame within correct bounds', () => {
