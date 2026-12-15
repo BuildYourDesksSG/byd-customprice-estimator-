@@ -425,6 +425,13 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
               </div>
           </div>
 
+          <p style={{ margin: '12px 0 0', fontSize: 13, lineHeight: 1.6, color: T.textMute }}>
+            Looking for more designs?{' '}
+            <a href="https://frames.buildyourdesks.com/" target="_blank" rel="noopener noreferrer"
+              style={{ color: T.brand, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+              Explore 18 custom frame options <span aria-hidden="true">↗</span>
+            </a>
+          </p>
           {/* Frame colour (#20) */}
           <div style={{ marginTop: 16 }}>
             <div style={{ fontSize: 12, color: T.textMute, marginBottom: 8, fontWeight: 500 }}>

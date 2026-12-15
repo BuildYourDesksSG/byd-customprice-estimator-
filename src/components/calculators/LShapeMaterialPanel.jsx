@@ -273,6 +273,13 @@ export default function LShapeMaterialPanel({ materialKey }) {
             )
           })}
         </div>
+        <p style={{ margin: '12px 0 0', fontSize: 13, lineHeight: 1.6, color: T.textMute }}>
+          Looking for more designs?{' '}
+          <a href="https://frames.buildyourdesks.com/" target="_blank" rel="noopener noreferrer"
+            style={{ color: T.brand, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+            Explore 18 custom frame options <span aria-hidden="true">↗</span>
+          </a>
+        </p>
         {!twoLegsAvailable && <div style={{ marginTop: 12 }}>
           <InfoNotice>
             This size requires a 3-leg frame. The 2-leg frame is available only when L1 width is below 70cm, L2 length below 110cm and L2 width below 50cm.
