@@ -1,5 +1,16 @@
 import { TOP_RATE } from './assembly'
-export const LSHAPE_FRAME_PRICE = 599
+export const LSHAPE_FRAMES = {
+  2: { label: '2-Leg L-Shape', price: 599 },
+  3: { label: '3-Leg L-Shape', price: 699 },
+}
+
+export function canUseLShapeTwoLegs(w1, l2, w2) {
+  return w1 < 70 && l2 < 110 && w2 < 50
+}
+
+export function resolveLShapeFrameLegs(legs, w1, l2, w2) {
+  return legs === 2 && canUseLShapeTwoLegs(w1, l2, w2) ? 2 : 3
+}
 export const LSHAPE_L1_MIN = 120
 export const LSHAPE_L2_MIN = 90
 export const LSHAPE_L2_MAX = 180

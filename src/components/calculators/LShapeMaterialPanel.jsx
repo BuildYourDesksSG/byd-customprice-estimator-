@@ -3,7 +3,9 @@ import { useReactToPrint } from 'react-to-print'
 import { T } from '../../constants/tokens'
 import { CONTACT_URL } from '../../constants/config'
 import {
-  LSHAPE_FRAME_PRICE,
+  LSHAPE_FRAMES,
+  canUseLShapeTwoLegs,
+  resolveLShapeFrameLegs,
   LSHAPE_L1_MIN,
   LSHAPE_L2_MIN,
   LSHAPE_L2_MAX,
@@ -14,7 +16,7 @@ import {
   SOLID_WOOD_SPECIES,
   L2_ORIENTATIONS,
 } from '../../constants/lshapeDesk'
-import { grommetAddonPrice, WOOD_EDGE_STYLES } from '../../constants/rectDesk'
+import { FRAME_COLOURS, grommetAddonPrice, WOOD_EDGE_STYLES } from '../../constants/rectDesk'
 import { ASSEMBLY_STANDARD, ASSEMBLY_TWO_PERSON } from '../../constants/assembly'
 import {
   ACCESSORY_CABLE_TRAY,
@@ -53,6 +55,8 @@ export default function LShapeMaterialPanel({ materialKey }) {
   const [w1, setW1] = useState(clamp(65, LSHAPE_WIDTH_MIN, LSHAPE_WIDTH_MAX))
   const [w2, setW2] = useState(clamp(60, LSHAPE_WIDTH_MIN, LSHAPE_WIDTH_MAX))
   const [orientation, setOrientation] = useState('Left')
+  const [frameLegs, setFrameLegs] = useState(3)
+  const [frameColour, setFrameColour] = useState(FRAME_COLOURS[0])
   const [colour, setColour] = useState(colours[0].id)
   const [edgeStyle, setEdgeStyle] = useState(WOOD_EDGE_STYLES[0].id)
   const [grommets, setGrommets] = useState(createGrommets)
@@ -82,6 +86,15 @@ export default function LShapeMaterialPanel({ materialKey }) {
   }, [isPrinting])
   /* eslint-enable react-hooks/exhaustive-deps */
 
+  const twoLegsAvailable = canUseLShapeTwoLegs(w1, l2, w2)
+  const effectiveLegs = resolveLShapeFrameLegs(frameLegs, w1, l2, w2)
+  const frame = LSHAPE_FRAMES[effectiveLegs]
+  // Once dimensions require three legs, keep that selection until the user explicitly changes it.
+  const updateDimension = (setter, next, nextW1, nextL2, nextW2) => {
+    setter(next)
+    setFrameLegs(prev => resolveLShapeFrameLegs(prev, nextW1, nextL2, nextW2))
+  }
+
   const rate = isSpecies ? SOLID_WOOD_SPECIES.find((s) => s.id === colour)?.rate || 0 : spec.rate
   const assemblyFee = assembly
     ? materialKey === 'solid'
@@ -105,7 +118,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
       quantity(riserSmall) * ACCESSORY_RISER_SMALL +
       quantity(riserLarge) * ACCESSORY_RISER_LARGE +
       ADDONS_CATALOG.reduce((sum, a) => sum + quantity(addons[a.id]) * a.price, 0)
-    const total = LSHAPE_FRAME_PRICE + topPrice + assemblyFee + grommetCost + accCost
+    const total = frame.price + topPrice + assemblyFee + grommetCost + accCost
     return { a1, a2, area, topPrice, grommetCost, accCost, total }
   }, [
     l1,
@@ -113,6 +126,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
     w1,
     w2,
     rate,
+    frame.price,
     grommets,
     assemblyFee,
     cableTray,
@@ -138,6 +152,9 @@ export default function LShapeMaterialPanel({ materialKey }) {
     l2,
     w2,
     orientation,
+    frameLabel: frame.label,
+    framePrice: frame.price,
+    frameColour,
     speciesOrColourName,
     edgeStyle: isSpecies ? (WOOD_EDGE_STYLES.find((e) => e.id === edgeStyle)?.label ?? null) : null,
     rate,
@@ -171,7 +188,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
           <RangeSlider
             label='Width'
             value={w1}
-            set={setW1}
+            set={next => updateDimension(setW1, next, next, l2, w2)}
             min={LSHAPE_WIDTH_MIN}
             max={LSHAPE_WIDTH_MAX}
           />
@@ -185,14 +202,14 @@ export default function LShapeMaterialPanel({ materialKey }) {
           <RangeSlider
             label='Length'
             value={l2}
-            set={setL2}
+            set={next => updateDimension(setL2, next, w1, next, w2)}
             min={LSHAPE_L2_MIN}
             max={l2max}
           />
           <RangeSlider
             label='Width'
             value={w2}
-            set={setW2}
+            set={next => updateDimension(setW2, next, w1, l2, next)}
             min={LSHAPE_WIDTH_MIN}
             max={LSHAPE_WIDTH_MAX}
           />
@@ -234,6 +251,37 @@ export default function LShapeMaterialPanel({ materialKey }) {
           orientation={orientation}
           l1max={spec.l1max}
         />
+      </Card>
+
+      {/* Frame — same options for MFC and Solid Wood */}
+      <Card>
+        <SectionLabel>Frame</SectionLabel>
+        <div role='group' aria-label='Frame type' style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: 12 }}>
+          {[2, 3].filter(legs => legs === 3 || twoLegsAvailable).map(legs => {
+            const option = LSHAPE_FRAMES[legs]
+            const active = effectiveLegs === legs
+            return (
+              <button key={legs} type='button' aria-pressed={active}
+                onClick={() => setFrameLegs(legs)}
+                style={{ cursor: 'pointer', textAlign: 'left', fontFamily: T.font,
+                  border: `1.5px solid ${active ? '#C8551F' : T.border}`,
+                  background: active ? T.brandTint : T.bg, borderRadius: 12, padding: 14,
+                  color: active ? T.brand : T.text, minWidth: 0 }}>
+                <div style={{ fontSize: 13.5, fontWeight: 600 }}>L-Shape {legs} Legs</div>
+                <div style={{ fontSize: 12, color: T.textMute, marginTop: 3 }}>Frame: {fmt(option.price)}</div>
+              </button>
+            )
+          })}
+        </div>
+        {!twoLegsAvailable && <div style={{ marginTop: 12 }}>
+          <InfoNotice>
+            This size requires a 3-leg frame. The 2-leg frame is available only when L1 width is below 70cm, L2 length below 110cm and L2 width below 50cm.
+          </InfoNotice>
+        </div>}
+        <div style={{ marginTop: 16 }}>
+          <div style={{ fontSize: 12, color: T.textMute, marginBottom: 8, fontWeight: 500 }}>Frame Colour</div>
+          <PillSelect options={FRAME_COLOURS} value={frameColour} onChange={setFrameColour} />
+        </div>
       </Card>
 
       {/* Colour / Species */}
@@ -422,7 +470,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
       )}
       <Card style={{ background: T.bgAlt }}>
         <SectionLabel>Your Estimate</SectionLabel>
-        <PriceRow label='Frame (3-Leg L-Shape)' value={fmt(LSHAPE_FRAME_PRICE)} muted />
+        <PriceRow label={`Frame (${frame.label} · ${frameColour})`} value={fmt(frame.price)} muted />
         {materialKey === 'solid' ? (
           <>
             <PriceRow

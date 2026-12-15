@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import RectCalculator from '../../components/calculators/RectCalculator'
 
 // Default state: material=mdf, length=140, depth=70, motor=dual, assembly=off
@@ -34,9 +34,9 @@ describe('RectCalculator — default render', () => {
     expect(screen.getByText('Waterfall\u2122 Curve')).toBeInTheDocument()
   })
 
-  it('shows grommet hole cut-out section', () => {
+  it('shows grommet add-ons section', () => {
     render(<RectCalculator />)
-    expect(screen.getByText('Grommet Hole Cut-out')).toBeInTheDocument()
+    expect(screen.getByText('Grommet Add-ons')).toBeInTheDocument()
   })
 
   it('shows assembly option', () => {
@@ -78,8 +78,8 @@ describe('RectCalculator — accessories add to total', () => {
     render(<RectCalculator />)
     fireEvent.click(screen.getByText('Slim Drawer Black/White').closest('div[style]'))
     await waitFor(() => {
-      const rows = screen.getAllByText('Slim Drawer')
-      expect(rows.length).toBeGreaterThan(0)
+      const label = screen.getByText('Slim Drawer × 1')
+      expect(within(label.parentElement).getByText('$39.00')).toBeInTheDocument()
     })
   })
 })

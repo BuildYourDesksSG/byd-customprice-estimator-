@@ -12,7 +12,9 @@ describe('Card', () => {
     const { container } = render(<Card>content</Card>)
     const div = container.firstChild
     expect(div.style.borderRadius).toBe('16px')
-    expect(div.style.padding).toBe('24px')
+    // JSDOM does not reliably parse clamp() for padding; verify the declared style.
+    // Card is a pure, hook-free component; its returned element exposes that style.
+    expect(Card({ children: 'content' }).props.style.padding).toBe('clamp(16px,4vw,24px)')
   })
 
   it('merges custom style prop', () => {

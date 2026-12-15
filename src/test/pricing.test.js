@@ -3,7 +3,6 @@ import {
   RECT_FRAMES,
   RECT_MIN_LEN,
   GROMMET_RECT_BASE_PRICE,
-  GROMMET_RECT_30CM_PRICE,
   GROMMET_RECT_SIZES,
   GROMMET_ROUND_BLACK_PRICE,
   GROMMET_ROUND_OTHER_PRICE,
@@ -11,7 +10,7 @@ import {
   grommetRoundPrice,
 } from '../constants/rectDesk'
 import {
-  LSHAPE_FRAME_PRICE,
+  LSHAPE_FRAMES,
   LSHAPE_L1_MIN,
   LSHAPE_L2_MIN,
   LSHAPE_L2_MAX,
@@ -65,13 +64,17 @@ describe('grommetRectPrice', () => {
     expect(grommetRectPrice('20cm')).toBe(19.9)
   })
 
-  it('returns $29.90 for the 30cm size', () => {
-    expect(grommetRectPrice('30cm')).toBe(GROMMET_RECT_30CM_PRICE)
-    expect(grommetRectPrice('30cm')).toBe(29.9)
+  it('returns $19.90 for the 30cm size', () => {
+    expect(grommetRectPrice('30cm')).toBe(GROMMET_RECT_BASE_PRICE)
+    expect(grommetRectPrice('30cm')).toBe(19.9)
   })
 
-  it('30cm is more expensive than the base price', () => {
-    expect(GROMMET_RECT_30CM_PRICE).toBeGreaterThan(GROMMET_RECT_BASE_PRICE)
+  it('all rectangular sizes cost $19.90 for both cover colours', () => {
+    for (const size of GROMMET_RECT_SIZES) {
+      for (const colour of ['Black', 'Other']) {
+        expect(grommetRectPrice(size, colour)).toBe(19.9)
+      }
+    }
   })
 
   it('includes 9cm as a valid size', () => {
@@ -178,17 +181,18 @@ describe('Rectangular desk pricing formula', () => {
 })
 
 describe('L-shape pricing constants', () => {
-  it('L-shape frame costs $609', () => {
-    expect(LSHAPE_FRAME_PRICE).toBe(609)
+  it('L-shape 2-leg frame costs $599 and 3-leg frame costs $699', () => {
+    expect(LSHAPE_FRAMES[2].price).toBe(599)
+    expect(LSHAPE_FRAMES[3].price).toBe(699)
   })
 
   it('L-shape L1 min is 120cm', () => {
     expect(LSHAPE_L1_MIN).toBe(120)
   })
 
-  it('L-shape L2 ranges from 90cm to 120cm', () => {
+  it('L-shape L2 ranges from 90cm to 180cm', () => {
     expect(LSHAPE_L2_MIN).toBe(90)
-    expect(LSHAPE_L2_MAX).toBe(120)
+    expect(LSHAPE_L2_MAX).toBe(180)
     expect(LSHAPE_L2_MAX).toBeGreaterThan(LSHAPE_L2_MIN)
   })
 

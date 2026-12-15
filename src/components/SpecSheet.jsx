@@ -1,7 +1,6 @@
 import { quantity, quantityLabel } from '../utils/quantity'
 import { T } from '../constants/tokens'
 import { CONTACT_URL } from '../constants/config'
-import { LSHAPE_FRAME_PRICE } from '../constants/lshapeDesk'
 import { FLAT_TIER_PRICE, grommetAddonPrice } from '../constants/rectDesk'
 import { activeGrommets } from '../utils/grommets'
 import {
@@ -224,6 +223,7 @@ function LShapeSpec({ spec }) {
       </SectionBlock>
       <SectionBlock title='Configuration'>
         <Row l='Material' v={spec.materialLabel} />
+        {spec.frameColour && <Row l='Frame Colour' v={spec.frameColour} />}
         <Row
           l={spec.materialKey === 'solid' ? 'Wood Species' : 'Colour'}
           v={spec.speciesOrColourName}
@@ -235,7 +235,7 @@ function LShapeSpec({ spec }) {
           v={`${g.size} — ${g.position}${quantity(g.capQuantity) > 0 ? `; ${quantity(g.capQuantity)} cap(s) (${g.colour})` : ''}`}/>) }
       </SectionBlock>
       <SectionBlock title='Price Breakdown' bg={T.bgAlt}>
-        <PriceRow label='Frame (3-Leg L-Shape)' value={fmt(LSHAPE_FRAME_PRICE)} muted />
+        <PriceRow label={`Frame (${spec.frameLabel})`} value={fmt(spec.framePrice)} muted />
         {spec.materialKey === 'solid' ? (
           <>
             <PriceRow

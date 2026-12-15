@@ -18,7 +18,7 @@ describe('Yang feedback Nov 26', () => {
     g['20cm'].quantity = 1; g['20cm'].capQuantity = 1
     g['30cm'].quantity = 1; g['30cm'].capQuantity = 1
     expect(activeGrommets(g)).toHaveLength(2)
-    expect(grommetCapCost(g)).toBeCloseTo(29.8, 2)
+    expect(grommetCapCost(g)).toBeCloseTo(39.8, 2)
   })
   it('does not charge for caps without selected holes', () => {
     const g = createGrommets()

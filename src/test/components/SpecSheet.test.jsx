@@ -1,7 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import SpecSheet from '../../components/SpecSheet'
 import RectCalculator from '../../components/calculators/RectCalculator'
+import { createGrommets } from '../../utils/grommets'
 
 vi.mock('react-to-print', () => ({
   useReactToPrint: () => vi.fn(),
@@ -65,6 +66,9 @@ const RECT_FLAT_SPEC = {
 
 const LSHAPE_MFC_BASE = {
   type: 'lshape',
+  frameLabel: '3-Leg L-Shape',
+  framePrice: 699,
+  frameColour: 'Black',
   materialLabel: 'MFC',
   materialKey: 'mfc',
   l1: 140,
@@ -92,20 +96,24 @@ const LSHAPE_MFC_BASE = {
   assemblyFee: 60,
   grommetCost: 0,
   accCost: 0,
-  total: 941.8,
+  total: 1031.8,
 }
 
 const LSHAPE_MFC_GROMMET = {
   ...LSHAPE_MFC_BASE,
-  holeType: 'Rectangular',
-  position: 'Middle',
-  grommet: { holeType: 'rectangular', size: '20cm', addon: true, colour: 'Black' },
-  grommetCost: 9.9,
-  total: 951.7,
+  grommets: {
+    ...createGrommets(),
+    '20cm': { type: 'Rectangular', size: '20cm', quantity: 1, position: 'Centre', colour: 'Black', capQuantity: 1 },
+  },
+  grommetCost: 19.9,
+  total: 1051.7,
 }
 
 const LSHAPE_SOLID_SPEC = {
   type: 'lshape',
+  frameLabel: '3-Leg L-Shape',
+  framePrice: 699,
+  frameColour: 'Black',
   materialLabel: 'Solid Wood',
   materialKey: 'solid',
   l1: 150,
@@ -133,7 +141,7 @@ const LSHAPE_SOLID_SPEC = {
   assemblyFee: 120,
   grommetCost: 0,
   accCost: 0,
-  total: 1254.45,
+  total: 1344.45,
 }
 
 const UNI_SPEC_PRICE = {
@@ -197,17 +205,19 @@ describe('SpecSheet — lshape MFC no grommet', () => {
 
   it('does not show grommet hole or cap lines', () => {
     render(<SpecSheet spec={LSHAPE_MFC_BASE} />)
-    expect(screen.queryByText(/Grommet hole/)).not.toBeInTheDocument()
-    expect(screen.queryByText(/Grommet cap/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/(?:Circle|Rectangular) hole cut-out/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/grommet cap/i)).not.toBeInTheDocument()
   })
 })
 
 describe('SpecSheet — lshape MFC with grommet', () => {
   it('shows grommet hole as free and cap with price', () => {
     render(<SpecSheet spec={LSHAPE_MFC_GROMMET} />)
-    expect(screen.getByText(/Grommet hole cut-out/)).toBeInTheDocument()
-    expect(screen.getByText(/Grommet cap/)).toBeInTheDocument()
-    expect(screen.getByText('$9.90')).toBeInTheDocument()
+    const hole = screen.getByText('Rectangular hole cut-out × 1 (20cm, Centre)')
+    expect(within(hole.parentElement).getByText('Free')).toBeInTheDocument()
+    const cap = screen.getByText('Rectangular 20cm grommet cap (Black) × 1')
+    expect(within(cap.parentElement).getByText('$19.90')).toBeInTheDocument()
+    expect(screen.getByText('$1,051.70')).toBeInTheDocument()
   })
 })
 
