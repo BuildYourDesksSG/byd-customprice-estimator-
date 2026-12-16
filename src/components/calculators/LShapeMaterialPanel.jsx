@@ -282,7 +282,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
         </p>
         {!twoLegsAvailable && <div style={{ marginTop: 12 }}>
           <InfoNotice>
-            This size requires a 3-leg frame. The 2-leg frame is available only when L1 width is below 70cm, L2 length below 110cm and L2 width below 50cm.
+            This size requires a 3-leg frame. The 2-leg frame is available only when L1 width is 70cm or less, L2 length 110cm or less and L2 width 50cm or less.
           </InfoNotice>
         </div>}
         <div style={{ marginTop: 16 }}>

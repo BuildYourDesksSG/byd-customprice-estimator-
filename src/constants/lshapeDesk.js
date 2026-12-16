@@ -5,7 +5,7 @@ export const LSHAPE_FRAMES = {
 }
 
 export function canUseLShapeTwoLegs(w1, l2, w2) {
-  return w1 < 70 && l2 < 110 && w2 < 50
+  return w1 <= 70 && l2 <= 110 && w2 <= 50
 }
 
 export function resolveLShapeFrameLegs(legs, w1, l2, w2) {
