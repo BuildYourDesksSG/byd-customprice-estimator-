@@ -36,7 +36,7 @@ export default function App() {
             fontFamily: T.font,
           }}
         >
-          Build Your Desks
+          Build Your Desks™
         </div>
 
         {/* Heading */}
@@ -51,7 +51,7 @@ export default function App() {
             marginBottom: 5,
           }}
         >
-          Price Estimator
+          Design Your Desk
         </div>
 
         <div
@@ -64,7 +64,7 @@ export default function App() {
             fontFamily: T.font,
           }}
         >
-          Pick a desk, dial in your size and finish, and see an instant estimate.
+          Choose your dimensions, materials and finishes. See your personalised quote instantly.
         </div>
       </div>
 
