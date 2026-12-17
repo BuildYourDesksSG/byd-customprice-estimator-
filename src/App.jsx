@@ -66,12 +66,6 @@ export default function App() {
         >
           Pick a desk, dial in your size and finish, and see an instant estimate.
         </div>
-        <style>{`.tool-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 18px;border:0;border-radius:99px;background:#6b4530;color:#fff;font:600 14px/1.3 Arial,sans-serif;text-decoration:none;box-shadow:0 2px 5px #24392d21;transition:background-color .18s}
-.tool-link:hover{background:#50311f}.tool-link:focus-visible{outline:3px solid #bb713e;outline-offset:3px}.tool-link svg{flex:none}
-@media print{.tool-link{display:none}}`}</style>
-        <a className="tool-link" style={{ marginTop: 12 }} href="https://frames.buildyourdesks.com/" target="_blank" rel="noopener noreferrer">
-          Frame Finder <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
-        </a>
       </div>
 
       {/* Type selector */}
