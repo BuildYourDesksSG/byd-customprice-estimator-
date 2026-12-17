@@ -13,6 +13,7 @@ import {
   LSHAPE_WIDTH_MAX,
   LSHAPE_MATERIALS,
   LSHAPE_MFC_COLOURS,
+  isLShapeMfcColourAvailable,
   SOLID_WOOD_SPECIES,
   L2_ORIENTATIONS,
 } from '../../constants/lshapeDesk'
@@ -46,9 +47,10 @@ import LShapeDiagram from './LShapeDiagram'
 export default function LShapeMaterialPanel({ materialKey }) {
   const spec = LSHAPE_MATERIALS[materialKey]
   const isSpecies = spec.rateType === 'species'
+  const isMfc = materialKey === 'mfc'
   const l2max = Math.min(LSHAPE_L2_MAX, spec.l2max)
 
-  const colours = materialKey === 'mfc' ? LSHAPE_MFC_COLOURS : SOLID_WOOD_SPECIES
+  const colours = isMfc ? LSHAPE_MFC_COLOURS : SOLID_WOOD_SPECIES
 
   const [l1, setL1] = useState(clamp(140, LSHAPE_L1_MIN, spec.l1max))
   const [l2, setL2] = useState(clamp(120, LSHAPE_L2_MIN, l2max))
@@ -94,6 +96,17 @@ export default function LShapeMaterialPanel({ materialKey }) {
     setter(next)
     setFrameLegs(prev => resolveLShapeFrameLegs(prev, nextW1, nextL2, nextW2))
   }
+
+  const updateL2 = (next) => {
+    updateDimension(setL2, next, w1, next, w2)
+    if (isMfc) {
+      setColour(prev => isLShapeMfcColourAvailable(prev, next) ? prev : null)
+    }
+  }
+  const selectedMfcColour = isMfc
+    ? colours.find(c => c.id === colour && isLShapeMfcColourAvailable(c.id, l2))
+    : undefined
+  const canQuote = !isMfc || Boolean(selectedMfcColour)
 
   const rate = isSpecies ? SOLID_WOOD_SPECIES.find((s) => s.id === colour)?.rate || 0 : spec.rate
   const assemblyFee = assembly
@@ -156,6 +169,8 @@ export default function LShapeMaterialPanel({ materialKey }) {
     framePrice: frame.price,
     frameColour,
     speciesOrColourName,
+    mfcColourCode: selectedMfcColour?.code,
+    mfcMaxL2: selectedMfcColour?.maxL2,
     edgeStyle: isSpecies ? (WOOD_EDGE_STYLES.find((e) => e.id === edgeStyle)?.label ?? null) : null,
     rate,
     grommets,
@@ -202,7 +217,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
           <RangeSlider
             label='Length'
             value={l2}
-            set={next => updateDimension(setL2, next, w1, next, w2)}
+            set={updateL2}
             min={LSHAPE_L2_MIN}
             max={l2max}
           />
@@ -214,11 +229,15 @@ export default function LShapeMaterialPanel({ materialKey }) {
             max={LSHAPE_WIDTH_MAX}
           />
         </div>
-        {materialKey !== 'solid' && l2 > 120 && (
+        {isMfc && (l2 > 120 || !canQuote) && (
           <InfoNotice>
-            <div role='alert' style={{ color: '#C62828', fontWeight: 700 }}>
-              Limited color selections ONLY. Speak to our team.
-            </div>
+            {!canQuote ? (
+              <div role='alert' style={{ color: '#C62828', fontWeight: 700 }}>
+                Please select an available MFC colour for the current L2 length below.
+              </div>
+            ) : (
+              'MFC colour choices are limited by L2 length. Unavailable colours are greyed out below.'
+            )}
           </InfoNotice>
         )}
         {materialKey === 'solid' && l2 > 140 && (
@@ -297,10 +316,18 @@ export default function LShapeMaterialPanel({ materialKey }) {
         <ColourSwatchGrid
           colours={colours}
           selected={colour}
-          onSelect={setColour}
+          onSelect={(id) => {
+            if (!isMfc || isLShapeMfcColourAvailable(id, l2)) setColour(id)
+          }}
           showRate={isSpecies}
           columns={isSpecies ? 4 : 5}
+          isDisabled={isMfc ? c => !isLShapeMfcColourAvailable(c.id, l2) : undefined}
         />
+        {isMfc && !canQuote && (
+          <div style={{ marginTop: 14 }}>
+            <InfoNotice>Please select another available MFC colour to continue.</InfoNotice>
+          </div>
+        )}
         {isSpecies && (
           <div style={{ marginTop: 14 }}>
             <InfoNotice>
@@ -468,7 +495,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
       </Card>
 
       {/* Estimate */}
-      {isPrinting && (
+      {isPrinting && canQuote && (
         <div style={{ display: 'none' }}>
           <div ref={printRef}>
             <SpecSheet spec={lshapeSpec} />
@@ -477,6 +504,18 @@ export default function LShapeMaterialPanel({ materialKey }) {
       )}
       <Card style={{ background: T.bgAlt }}>
         <SectionLabel>Your Estimate</SectionLabel>
+        {isMfc && (
+          <>
+            <PriceRow
+              label='Selected MFC colour'
+              value={selectedMfcColour ? `${selectedMfcColour.name} (${selectedMfcColour.code})` : 'Please select a colour'}
+              muted
+            />
+            {selectedMfcColour && (
+              <PriceRow label='Maximum L2 length' value={`${selectedMfcColour.maxL2} cm`} muted />
+            )}
+          </>
+        )}
         <PriceRow label={`Frame (${frame.label} · ${frameColour})`} value={fmt(frame.price)} muted />
         {materialKey === 'solid' ? (
           <>
@@ -559,12 +598,16 @@ export default function LShapeMaterialPanel({ materialKey }) {
             Save or print your estimate
           </div>
           <div style={{ fontSize: 12, color: T.textMute, lineHeight: 1.5 }}>
-            Click the button, then choose &ldquo;Save as PDF&rdquo; or select a printer. Send the
-            PDF or a printed copy to the BuildYourDesks team.
+            {canQuote ? (
+              <>Click the button, then choose &ldquo;Save as PDF&rdquo; or select a printer. Send the
+              PDF or a printed copy to the BuildYourDesks team.</>
+            ) : 'Select an available MFC colour before printing or saving your estimate.'}
           </div>
         </div>
         <button
-          onClick={() => setIsPrinting(true)}
+          type='button'
+          disabled={!canQuote}
+          onClick={() => { if (canQuote) setIsPrinting(true) }}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -576,7 +619,8 @@ export default function LShapeMaterialPanel({ materialKey }) {
             borderRadius: 8,
             fontSize: 14,
             fontWeight: 600,
-            cursor: 'pointer',
+            cursor: canQuote ? 'pointer' : 'not-allowed',
+            opacity: canQuote ? 1 : 0.5,
             fontFamily: 'inherit',
             flexShrink: 0,
           }}

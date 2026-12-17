@@ -226,8 +226,13 @@ function LShapeSpec({ spec }) {
         {spec.frameColour && <Row l='Frame Colour' v={spec.frameColour} />}
         <Row
           l={spec.materialKey === 'solid' ? 'Wood Species' : 'Colour'}
-          v={spec.speciesOrColourName}
+          v={spec.materialKey === 'mfc' && spec.mfcColourCode
+            ? `${spec.speciesOrColourName} (${spec.mfcColourCode})`
+            : spec.speciesOrColourName}
         />
+        {spec.materialKey === 'mfc' && spec.mfcMaxL2 != null && (
+          <Row l='Maximum L2 length' v={`${spec.mfcMaxL2} cm`} />
+        )}
         {spec.edgeStyle && <Row l='Edge Style' v={spec.edgeStyle} />}
         <Row l='Rate' v={`$${spec.rate}/m²`} />
         {activeGrommets(spec.grommets || {}).map(g => <Row key={g.type + g.size}

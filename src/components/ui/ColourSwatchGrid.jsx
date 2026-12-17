@@ -1,8 +1,9 @@
 import { T } from '../../constants/tokens'
 
-export default function ColourSwatchGrid({ colours, selected, onSelect, showRate, columns }) {
+export default function ColourSwatchGrid({ colours, selected, onSelect, showRate, columns, isDisabled }) {
   return (
     <div
+      className={isDisabled ? 'byd-mfc-colour-grid' : undefined}
       style={{
         display: 'grid',
         gridTemplateColumns: columns
@@ -12,16 +13,34 @@ export default function ColourSwatchGrid({ colours, selected, onSelect, showRate
       }}
     >
       {colours.map((c) => {
-        const isSel = selected === c.id
+        const disabled = Boolean(isDisabled?.(c))
+        const isSel = !disabled && selected === c.id
         return (
-          <div
+          <button
             key={c.id}
-            onClick={() => onSelect(c.id)}
-            style={{ cursor: 'pointer', textAlign: 'center' }}
+            type='button'
+            disabled={disabled}
+            aria-pressed={isSel}
+            onClick={() => { if (!disabled) onSelect(c.id) }}
+            title={disabled ? `Unavailable: maximum L2 length ${c.maxL2} cm` : undefined}
+            style={{
+              display: 'block',
+              alignSelf: 'start',
+              minWidth: 0,
+              padding: 0,
+              border: 'none',
+              background: 'transparent',
+              fontFamily: T.font,
+              cursor: disabled ? 'not-allowed' : 'pointer',
+              textAlign: 'center',
+            }}
           >
-            <div
+            <span
               style={{
+                display: 'block',
                 width: '100%',
+                filter: disabled ? 'grayscale(1)' : undefined,
+                opacity: disabled ? 0.38 : 1,
                 aspectRatio: '1',
                 borderRadius: 12,
                 background: c.hex,
@@ -37,7 +56,7 @@ export default function ColourSwatchGrid({ colours, selected, onSelect, showRate
               {c.image && (
                 <img
                   src={c.image}
-                  alt={c.name}
+                  alt=''
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
                   }}
@@ -51,11 +70,12 @@ export default function ColourSwatchGrid({ colours, selected, onSelect, showRate
                   }}
                 />
               )}
-            </div>
-            <div
+            </span>
+            <span
               style={{
+                display: 'block',
                 fontSize: 11,
-                color: isSel ? T.brand : T.textMute,
+                color: disabled ? '#777' : isSel ? T.brand : T.textMute,
                 marginTop: 6,
                 fontWeight: isSel ? 600 : 400,
                 lineHeight: 1.3,
@@ -63,10 +83,21 @@ export default function ColourSwatchGrid({ colours, selected, onSelect, showRate
               }}
             >
               {c.name}
-            </div>
+            </span>
+            {c.code && (
+              <span style={{ display: 'block', fontSize: 10.5, color: disabled ? '#777' : T.textMute, marginTop: 3 }}>
+                {c.code}
+              </span>
+            )}
+            {disabled && (
+              <span style={{ display: 'block', fontSize: 10, color: '#777', marginTop: 2 }}>
+                Max L2: {c.maxL2} cm
+              </span>
+            )}
             {showRate && (
-              <div
+              <span
                 style={{
+                  display: 'block',
                   fontSize: 10.5,
                   color: isSel ? T.brand : T.textMute,
                   fontWeight: isSel ? 600 : 400,
@@ -74,9 +105,9 @@ export default function ColourSwatchGrid({ colours, selected, onSelect, showRate
                 }}
               >
                 ${c.rate}/m²
-              </div>
+              </span>
             )}
-          </div>
+          </button>
         )
       })}
     </div>

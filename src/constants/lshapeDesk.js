@@ -35,19 +35,37 @@ export const LSHAPE_MATERIALS = {
     cableNote: 'Any cable routing style — concave, grommet, T-slot, or round hole.',
   },
 }
-// 🔴 CHANGE BELOW — MFC COLOURS FOR L-SHAPE
+// MFC finish catalogue supplied by BYD (17 Dec 2026).
+// Limits apply to L2 LENGTH only; L1 and both widths are independent.
 export const LSHAPE_MFC_COLOURS = [
-  { id: 'wk301', name: 'Pearl White', hex: '#F4F1EA', image: 'images/swatches/mfc-wk301.jpg' },
-  { id: 'wk307', name: 'Sand Maple', hex: '#E8DEC8', image: 'images/swatches/mfc-wk307.png' },
-  { id: 'wk310', name: 'Honey Oak', hex: '#C9943A', image: 'images/swatches/mfc-wk310.jpg' },
-  { id: 'wk313', name: 'Golden Walnut', hex: '#8B6340', image: 'images/swatches/mfc-wk313.jpg' },
-  { id: 'wk303', name: 'Stone Grey', hex: '#B0ACA6', image: 'images/swatches/mfc-wk303.jpg' },
-  { id: 'wk305', name: 'Graphite Grey', hex: '#585450', image: 'images/swatches/mfc-wk305.jpg' },
-  { id: 'wk314', name: 'Hazel Cherry', hex: '#9A7A5A', image: 'images/swatches/mfc-wk314.png' },
-  { id: 'wk323', name: 'Mocha Walnut', hex: '#6B4A32', image: 'images/swatches/mfc-wk323.jpg' },
-  { id: 'wk317', name: 'Espresso Walnut', hex: '#4A3020', image: 'images/swatches/mfc-wk317.jpg' },
-  { id: 'wk318', name: 'Midnight Ebony', hex: '#2A2420', image: 'images/swatches/mfc-wk318.jpg' },
-]
+  ['WK-301', 'Pearl White', '#FFFFFF', 180],
+  ['WK-304', 'Stone Grey', '#B2B4B6'],
+  ['WK-303', 'Graphite Grey', '#ABA49B'],
+  ['WK-305', 'Charcoal Grey', '#727175'],
+  ['WK-388', 'Midnight Black', '#231F20'],
+  ['WK-307', 'Sand Maple', '#D8CAB7', 180],
+  ['WK-311', 'Ivory Walnut', '#C2B1A0', 150],
+  ['WK-314', 'Hazel Cherry', '#9C836A'],
+  ['WK-312', 'European Oak', '#A28B6A', 150],
+  ['WK-313', 'Golden Walnut', '#C7B08F', 180],
+  ['WK-327', 'Amber Teak', '#835329'],
+  ['WK-322', 'Smoked Oak', '#7B7066'],
+  ['WK-323', 'Mocha Walnut', '#695F55'],
+  ['WK-317', 'Espresso Walnut', '#453322'],
+  ['WK-318', 'Midnight Ebony', '#35322F'],
+].map(([code, name, hex, maxL2 = 120]) => ({
+  id: code.toLowerCase().replace('-', ''),
+  code,
+  name,
+  hex,
+  maxL2,
+  image: `images/swatches/mfc-2026/${code}-${name.replaceAll(' ', '-')}.png`,
+}))
+
+export function isLShapeMfcColourAvailable(colourId, l2) {
+  const colour = LSHAPE_MFC_COLOURS.find((option) => option.id === colourId)
+  return Boolean(colour && Number.isFinite(l2) && l2 <= colour.maxL2)
+}
 // 🔴 CHANGE BELOW — SOLID WOOD SPECIES & RATES
 export const SOLID_WOOD_SPECIES = [
   { id: 'beech', name: 'European Beech', rate: 275, hex: '#D9B98A', image: 'images/swatches/wood-beech.jpg' },
