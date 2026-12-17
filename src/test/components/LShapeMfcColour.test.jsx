@@ -8,9 +8,9 @@ import { isLShapeMfcColourAvailable, LSHAPE_MFC_COLOURS } from '../../constants/
 vi.mock('react-to-print', () => ({ useReactToPrint: () => vi.fn() }))
 
 const allCodes = [
-  'WK-301', 'WK-304', 'WK-303', 'WK-305', 'WK-388',
-  'WK-307', 'WK-311', 'WK-314', 'WK-312', 'WK-313',
-  'WK-327', 'WK-322', 'WK-323', 'WK-317', 'WK-318',
+  'WK-301', 'WK-303', 'WK-304', 'WK-305', 'WK-388',
+  'WK-307', 'WK-311', 'WK-312', 'WK-313', 'WK-314',
+  'WK-317', 'WK-318', 'WK-322', 'WK-323', 'WK-327',
 ]
 const longCodes = ['WK-301', 'WK-307', 'WK-313']
 const mediumCodes = [...longCodes, 'WK-311', 'WK-312']
@@ -30,7 +30,7 @@ const renderMfc = () => {
 }
 
 describe('L-shape MFC colour catalogue', () => {
-  it('uses the 15 supplied colour codes in order and has an image for every finish', () => {
+  it("uses the 15 supplied colour codes in Yang's requested order and has an image for every finish", () => {
     expect(LSHAPE_MFC_COLOURS.map(c => c.code)).toEqual(allCodes)
     expect(new Set(LSHAPE_MFC_COLOURS.map(c => c.id)).size).toBe(15)
     for (const colour of LSHAPE_MFC_COLOURS) {
