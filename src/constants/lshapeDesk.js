@@ -66,17 +66,8 @@ export function isLShapeMfcColourAvailable(colourId, l2) {
   const colour = LSHAPE_MFC_COLOURS.find((option) => option.id === colourId)
   return Boolean(colour && Number.isFinite(l2) && l2 <= colour.maxL2)
 }
-// 🔴 CHANGE BELOW — SOLID WOOD SPECIES & RATES
-export const SOLID_WOOD_SPECIES = [
-  { id: 'beech', name: 'European Beech', rate: 275, hex: '#D9B98A', image: 'images/swatches/wood-beech.jpg' },
-  { id: 'maple', name: 'Canadian Hard Maple', rate: 450, hex: '#E8D9B5', image: 'images/swatches/wood-maple.jpg' },
-  { id: 'ash', name: 'American Ash Wood', rate: 430, hex: '#C9B896', image: 'images/swatches/wood-ash.jpg' },
-  { id: 'whiteoak', name: 'American White Oak', rate: 470, hex: '#D9C7A3', image: 'images/swatches/wood-white-oak.jpg' },
-  { id: 'redoak', name: 'American Red Oak', rate: 310, hex: '#C8975A', image: 'images/swatches/wood-red-oak.jpg' },
-  { id: 'cherry', name: 'American Cherry Wood', rate: 400, hex: '#8B4A35', image: 'images/swatches/wood-cherry.jpg' },
-  { id: 'walnut', name: 'American Black Walnut', rate: 650, hex: '#3D2B1F', image: 'images/swatches/wood-walnut.jpg' },
-  { id: 'smokedoak', name: 'Smoked Red Oak', rate: 375, hex: '#5A4030', image: 'images/swatches/wood-smoked-red-oak.jpg' },
-]
+// Retain the existing export for side-jointed L-Shape pricing and regression tests.
+export { SOLID_WOOD_SPECIES } from './solidWood'
 export const SOLID_WOOD_EDGE_STYLES = ['01', '03', '04', '05', '06']
 export const CABLE_ROUTING_OPTIONS = {
   mfc: ['Grommet — Rectangular'],

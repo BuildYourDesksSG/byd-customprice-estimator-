@@ -18,7 +18,7 @@ import {
   FRAME_COLOURS,
   grommetAddonPrice,
 } from '../../constants/rectDesk'
-import { SOLID_WOOD_SPECIES } from '../../constants/lshapeDesk'
+import { ALL_SOLID_WOOD_SPECIES } from '../../constants/solidWood'
 import { TOP_RATE, ASSEMBLY_STANDARD } from '../../constants/assembly'
 import {
   ACCESSORY_CABLE_TRAY,
@@ -36,6 +36,7 @@ import Card from '../ui/Card'
 import SectionLabel from '../ui/SectionLabel'
 import RangeSlider from '../ui/RangeSlider'
 import ColourSwatchGrid from '../ui/ColourSwatchGrid'
+import SolidWoodSelector from '../ui/SolidWoodSelector'
 import PillSelect from '../ui/PillSelect'
 import CheckOption from '../ui/CheckOption'
 import MultiGrommetPicker from '../ui/MultiGrommetPicker'
@@ -126,9 +127,9 @@ function EdgeThumb({ id, active, image, label }) {
 }
 
 export default function RectMaterialPanel({ materialKey = 'mdf', length: suppliedLength, setLength: suppliedSetLength }) {
-  // Solid Wood prices per species; MDF uses the flat TOP_RATE.
+  // Solid Wood prices per species and unit; MDF uses the flat TOP_RATE.
   const isSpecies = materialKey === 'solid'
-  const colours = isSpecies ? SOLID_WOOD_SPECIES : MDF_COLOURS
+  const colours = isSpecies ? ALL_SOLID_WOOD_SPECIES : MDF_COLOURS
   const edges = isSpecies ? WOOD_EDGE_STYLES : MDF_EDGES
 
   const [internalLength, setInternalLength] = useState(140)
@@ -204,18 +205,22 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
     quantity(riserLarge) * ACCESSORY_RISER_LARGE +
     ADDONS.reduce((sum, a) => sum + quantity(addons[a.id]) * a.price, 0)
 
-  // Table top rate: solid wood is priced per species ($/m²), MDF is a flat rate.
-  const rate = isSpecies ? (SOLID_WOOD_SPECIES.find((s) => s.id === colour)?.rate ?? 0) : TOP_RATE
+  // Single slabs are priced per linear metre; side-jointed and MDF per m².
+  const selectedWood = isSpecies ? colours.find(option => option.id === colour) : undefined
+  const rate = isSpecies ? (selectedWood?.rate ?? 0) : TOP_RATE
+  const rateUnit = selectedWood?.unit ?? 'm²'
+  const isSingleSlab = rateUnit === 'm'
+  const chargeLength = length / 100
 
   const result = useMemo(() => {
     if (tooShort || tooLong || !depthOk) return null
     const frame = effectiveMotor === 'custom' ? RECT_CUSTOM_FRAME : RECT_FRAMES[effectiveMotor]
     if (!frame) return null
     const area = (length / 100) * (depth / 100)
-    const topPrice = area * rate
+    const topPrice = (isSingleSlab ? chargeLength : area) * rate
     const total = frame.price + topPrice + assemblyFee + grommetCost + accCost
     return { frame, area, topPrice, total }
-  }, [length, depth, motor, rate, tooShort, tooLong, depthOk, assemblyFee, grommetCost, accCost, effectiveMotor])
+  }, [length, depth, motor, rate, isSingleSlab, chargeLength, tooShort, tooLong, depthOk, assemblyFee, grommetCost, accCost, effectiveMotor])
 
   const colourName = colours.find((c) => c.id === colour)?.name ?? colour
   const edgeName = edges.find((e) => e.id === edge)?.label ?? edge
@@ -228,6 +233,8 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
         depth,
         material: materialKey,
         rate,
+        rateUnit,
+        chargeLength,
         motorLabel,
         frameColour,
         colourName,
@@ -455,13 +462,11 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
         <>
           <Card>
             <SectionLabel>{isSpecies ? 'Wood Species' : 'MDF Colour'}</SectionLabel>
-            <ColourSwatchGrid
-              colours={colours}
-              selected={colour}
-              onSelect={setColour}
-              showRate={isSpecies}
-              columns={isSpecies ? 4 : 5}
-            />
+            {isSpecies ? (
+              <SolidWoodSelector colours={colours} selected={colour} onSelect={setColour} />
+            ) : (
+              <ColourSwatchGrid colours={colours} selected={colour} onSelect={setColour} columns={5} />
+            )}
           </Card>
 
           <Card>
@@ -587,7 +592,9 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 muted
               />
               <PriceRow
-                label={`Table top — net area (${result.area.toFixed(2)} m² × $${rate}/m²)`}
+                label={isSingleSlab
+                  ? `Table top — length (${chargeLength.toFixed(2)} m × $${rate.toLocaleString('en-SG')}/m)`
+                  : `Table top — net area (${result.area.toFixed(2)} m² × $${rate}/m²)`}
                 value={fmt(result.topPrice)}
                 muted
               />

@@ -60,6 +60,16 @@ describe('L-shape MFC colour catalogue', () => {
 })
 
 describe('L-shape MFC selection and quote', () => {
+  it('renders each MFC name on two separate lines with its code below', () => {
+    const { swatch } = renderMfc()
+    for (const colour of LSHAPE_MFC_COLOURS) {
+      const button = swatch(colour.code)
+      const lines = [...button.children[1].children].map(el => el.textContent)
+      expect(lines).toEqual(colour.name.split(' '))
+      expect(button.children[2]).toHaveTextContent(colour.code)
+    }
+  })
+
   it('greys out and disables exactly the unavailable options at each inclusive boundary', () => {
     const { swatch, print } = renderMfc()
     for (const [length, expected] of [

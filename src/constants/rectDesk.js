@@ -8,7 +8,7 @@ export const RECT_MATERIALS = {
   },
   solid: {
     label: 'Solid Wood',
-    tag: 'Side-Joint Construction',
+    tag: 'Side-Jointed & Single Slab',
     rateType: 'species',
   },
 }

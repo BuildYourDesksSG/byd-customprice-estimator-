@@ -82,7 +82,12 @@ export default function ColourSwatchGrid({ colours, selected, onSelect, showRate
                 fontFamily: T.font,
               }}
             >
-              {c.name}
+              {c.code ? (
+                <>
+                  <span style={{ display: 'block' }}>{c.name.split(' ')[0]}</span>
+                  <span style={{ display: 'block' }}>{c.name.split(' ').slice(1).join(' ')}</span>
+                </>
+              ) : c.name}
             </span>
             {c.code && (
               <span style={{ display: 'block', fontSize: 10.5, color: disabled ? '#777' : T.textMute, marginTop: 3 }}>

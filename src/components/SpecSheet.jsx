@@ -167,7 +167,9 @@ function RectSpec({ spec }) {
           <>
             <PriceRow label={`Frame (${spec.motorLabel})`} value={fmt(spec.framePrice)} muted />
             <PriceRow
-              label={`Table top (${spec.area.toFixed(2)} m² × $${spec.rate}/m²)`}
+              label={spec.rateUnit === 'm'
+                ? `Table top (${spec.chargeLength.toFixed(2)} m × $${spec.rate.toLocaleString('en-SG')}/m)`
+                : `Table top (${spec.area.toFixed(2)} m² × $${spec.rate}/m²)`}
               value={fmt(spec.topPrice)}
               muted
             />

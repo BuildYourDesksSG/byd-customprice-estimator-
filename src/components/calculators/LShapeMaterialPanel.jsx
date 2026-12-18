@@ -37,6 +37,7 @@ import SectionLabel from '../ui/SectionLabel'
 import RangeSlider from '../ui/RangeSlider'
 import PillSelect from '../ui/PillSelect'
 import ColourSwatchGrid from '../ui/ColourSwatchGrid'
+import SolidWoodSelector from '../ui/SolidWoodSelector'
 import CheckOption from '../ui/CheckOption'
 import PriceRow from '../ui/PriceRow'
 import InfoNotice from '../ui/InfoNotice'
@@ -313,29 +314,25 @@ export default function LShapeMaterialPanel({ materialKey }) {
       {/* Colour / Species */}
       <Card>
         <SectionLabel>{isSpecies ? 'Wood Species' : `${spec.label} Colour`}</SectionLabel>
-        <ColourSwatchGrid
-          colours={colours}
-          selected={colour}
-          onSelect={(id) => {
-            if (!isMfc || isLShapeMfcColourAvailable(id, l2)) setColour(id)
-          }}
-          showRate={isSpecies}
-          columns={isSpecies ? 4 : 5}
-          isDisabled={isMfc ? c => !isLShapeMfcColourAvailable(c.id, l2) : undefined}
-        />
+        {isSpecies ? (
+          <SolidWoodSelector colours={colours} selected={colour} onSelect={setColour} />
+        ) : (
+          <ColourSwatchGrid
+            colours={colours}
+            selected={colour}
+            onSelect={(id) => {
+              if (isLShapeMfcColourAvailable(id, l2)) setColour(id)
+            }}
+            columns={5}
+            isDisabled={c => !isLShapeMfcColourAvailable(c.id, l2)}
+          />
+        )}
         {isMfc && !canQuote && (
           <div style={{ marginTop: 14 }}>
             <InfoNotice>Please select another available MFC colour to continue.</InfoNotice>
           </div>
         )}
-        {isSpecies && (
-          <div style={{ marginTop: 14 }}>
-            <InfoNotice>
-              Solid wood is a natural material — grain pattern and exact shade vary piece to piece
-              and can&apos;t be guaranteed to match a sample.
-            </InfoNotice>
-          </div>
-        )}
+
       </Card>
 
       {/* Edge Style — Solid Wood only */}

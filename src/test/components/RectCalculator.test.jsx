@@ -135,7 +135,7 @@ describe('RectCalculator — Solid Wood category', () => {
     render(<RectCalculator />)
     fireEvent.click(screen.getByText('Solid Wood'))
     expect(screen.getByText('Wood Species')).toBeInTheDocument()
-    expect(screen.getByText('European Beech')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /European Beech/ })).toBeInTheDocument()
   })
 
   it('prices the table top using the species rate, not the flat MDF rate', () => {
