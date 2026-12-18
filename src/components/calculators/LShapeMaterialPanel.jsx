@@ -22,6 +22,8 @@ import { ASSEMBLY_STANDARD, ASSEMBLY_TWO_PERSON } from '../../constants/assembly
 import {
   ACCESSORY_CABLE_TRAY,
   ACCESSORY_DRAWER,
+  isDrawerDepthAvailable,
+  DRAWER_MIN_DEPTH,
   ACCESSORY_RETRACT_SOCKET,
   ACCESSORY_SLIDING_SOCKET,
   ACCESSORY_CASTOR_6PCS,
@@ -65,7 +67,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
   const [grommets, setGrommets] = useState(createGrommets)
   const [assembly, setAssembly] = useState(false)
   const [cableTray, setCableTray] = useState(0)
-  const [drawer, setDrawer] = useState(0)
+  const [drawerQuantity, setDrawer] = useState(0)
   const [retractSocket, setRetractSocket] = useState(0)
   const [slidingSocket, setSlidingSocket] = useState(0)
   const [castors, setCastors] = useState(0)
@@ -92,9 +94,13 @@ export default function LShapeMaterialPanel({ materialKey }) {
   const twoLegsAvailable = canUseLShapeTwoLegs(w1, l2, w2)
   const effectiveLegs = resolveLShapeFrameLegs(frameLegs, w1, l2, w2)
   const frame = LSHAPE_FRAMES[effectiveLegs]
+  // Yang confirmed: a drawer is permitted if either tabletop side is 60 cm or deeper.
+  const drawerAvailable = isDrawerDepthAvailable(w1, w2)
+  const drawer = drawerAvailable ? drawerQuantity : 0
   // Once dimensions require three legs, keep that selection until the user explicitly changes it.
   const updateDimension = (setter, next, nextW1, nextL2, nextW2) => {
     setter(next)
+    if (!isDrawerDepthAvailable(nextW1, nextW2)) setDrawer(0)
     setFrameLegs(prev => resolveLShapeFrameLegs(prev, nextW1, nextL2, nextW2))
   }
 
@@ -424,6 +430,8 @@ export default function LShapeMaterialPanel({ materialKey }) {
           />
           <CheckOption
             label='Slim Drawer Black/White'
+            disabled={!drawerAvailable}
+            disabledReason={`At least one side must be ${DRAWER_MIN_DEPTH} cm deep.`}
             price={ACCESSORY_DRAWER}
             checked={drawer}
             onChange={(v) => setDrawer(v ? Math.max(1, quantity(drawer)) : 0)}

@@ -1,5 +1,8 @@
 export const ACCESSORY_CABLE_TRAY = 49
 export const ACCESSORY_DRAWER = 39
+// At least one tabletop side must meet the minimum depth, in centimetres.
+export const DRAWER_MIN_DEPTH = 60
+export const isDrawerDepthAvailable = (...depths) => depths.some(depth => depth >= DRAWER_MIN_DEPTH)
 export const ACCESSORY_RETRACT_SOCKET = 129
 export const ACCESSORY_SLIDING_SOCKET = 149
 export const ACCESSORY_CASTOR_4PCS = 39.9 // standard rectangle desks

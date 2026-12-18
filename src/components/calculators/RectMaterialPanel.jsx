@@ -23,6 +23,8 @@ import { TOP_RATE, ASSEMBLY_STANDARD } from '../../constants/assembly'
 import {
   ACCESSORY_CABLE_TRAY,
   ACCESSORY_DRAWER,
+  isDrawerDepthAvailable,
+  DRAWER_MIN_DEPTH,
   ACCESSORY_RETRACT_SOCKET,
   ACCESSORY_SLIDING_SOCKET,
   ACCESSORY_CASTOR_4PCS,
@@ -145,7 +147,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
   // Independently configurable circle and rectangular grommet holes and caps.
   const [grommets, setGrommets] = useState(createGrommets)
   const [cableTray, setCableTray] = useState(0)
-  const [drawer, setDrawer] = useState(0)
+  const [drawerQuantity, setDrawer] = useState(0)
   const [retractSocket, setRetractSocket] = useState(0)
   const [slidingSocket, setSlidingSocket] = useState(0)
   const [castors, setCastors] = useState(0)
@@ -167,6 +169,12 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
   const effectiveMotor = forceCustomFrame ? 'custom' : motor
   const previouslyForced = useRef(false)
   const depthOk = depth >= RECT_DEPTH_MIN && depth <= RECT_DEPTH_MAX
+  const drawerAvailable = isDrawerDepthAvailable(depth)
+  const drawer = drawerAvailable ? drawerQuantity : 0
+  const updateDepth = (next) => {
+    setDepth(next)
+    if (!isDrawerDepthAvailable(next)) setDrawer(0)
+  }
   const singleOk = !forceCustomFrame && length >= RECT_LITE_MIN_LEN && length <= RECT_FRAMES.single.maxLen
   const dualOk = !forceCustomFrame && length >= 100 && length <= RECT_FRAMES.dual.maxLen
 
@@ -319,7 +327,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
           <RangeSlider
             label='Depth'
             value={depth}
-            set={setDepth}
+            set={updateDepth}
             min={RECT_DEPTH_MIN}
             max={RECT_DEPTH_MAX}
           />
@@ -498,6 +506,8 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
               />
               <CheckOption
                 label='Slim Drawer Black/White'
+                disabled={!drawerAvailable}
+                disabledReason={`Requires a minimum depth of ${DRAWER_MIN_DEPTH} cm.`}
                 price={ACCESSORY_DRAWER}
                 checked={drawer}
                 onChange={(v) => setDrawer(v ? Math.max(1, quantity(drawer)) : 0)}

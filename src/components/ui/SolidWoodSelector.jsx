@@ -1,8 +1,4 @@
-import { useId, useRef } from 'react'
-
 export default function SolidWoodSelector({ colours, selected, onSelect }) {
-  const photoRef = useRef(null)
-  const photoTitle = useId()
   const current = colours.find(wood => wood.id === selected)
   const groups = [
     { id: 'side-jointed', title: 'Side-Jointed Solid Wood' },
@@ -13,7 +9,6 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
     <div className='byd-wood-details' aria-live='polite'>
       <div className='byd-wood-details-header'>
         <strong>{wood.name}</strong>
-        <button type='button' onClick={() => photoRef.current?.showModal()}>View original photo</button>
       </div>
       <p>{wood.description}</p>
       <dl>
@@ -67,20 +62,6 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
         <p>All solid wood can dent, scratch or show marks from impact or pressure.</p>
       </div>
 
-      {current && (
-        <dialog
-          ref={photoRef}
-          className='byd-wood-dialog'
-          aria-labelledby={photoTitle}
-          onClick={event => { if (event.target === event.currentTarget) photoRef.current?.close() }}
-        >
-          <div className='byd-wood-dialog-header'>
-            <strong id={photoTitle}>{current.name}</strong>
-            <button type='button' onClick={() => photoRef.current?.close()} aria-label='Close original photo'>×</button>
-          </div>
-          <img src={current.original} alt={`${current.name} original photo`} loading='lazy' />
-        </dialog>
-      )}
     </div>
   )
 }
