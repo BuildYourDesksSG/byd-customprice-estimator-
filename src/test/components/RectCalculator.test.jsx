@@ -53,6 +53,28 @@ describe('RectCalculator — default render', () => {
   })
 })
 
+describe('RectCalculator — edge style section order', () => {
+  it.each([
+    ['MDF', 'MDF Colour', 'Waterfall™ Curve', '$594.60'],
+    ['Solid Wood', 'Wood Species', 'Style 02', '$648.50'],
+  ])('places the edge style after tabletop selection for %s without changing the estimate', (material, tabletopLabel, edgeOption, total) => {
+    render(<RectCalculator />)
+    if (material === 'Solid Wood') fireEvent.click(screen.getByText('Solid Wood'))
+
+    const tabletop = screen.getByText(tabletopLabel)
+    const edgeStyle = screen.getByText('Edge Style')
+    const grommet = screen.getByText('Grommet Add-ons')
+    expect(tabletop.compareDocumentPosition(edgeStyle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(edgeStyle.compareDocumentPosition(grommet) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+
+    const option = screen.getByText(edgeOption)
+    const originalBorder = option.parentElement.style.borderColor
+    fireEvent.click(option)
+    expect(option.parentElement.style.borderColor).not.toBe(originalBorder)
+    expect(screen.getByText(total)).toBeInTheDocument()
+  })
+})
+
 describe('RectCalculator — accessories add to total', () => {
   it('adding drawer increases total by $39.00', async () => {
     render(<RectCalculator />)

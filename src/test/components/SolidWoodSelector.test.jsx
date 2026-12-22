@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import RectMaterialPanel from '../../components/calculators/RectMaterialPanel'
 import LShapeMaterialPanel from '../../components/calculators/LShapeMaterialPanel'
-import { ALL_SOLID_WOOD_SPECIES, SOLID_WOOD_SPECIES, SINGLE_SLAB_SPECIES } from '../../constants/solidWood'
+import { ALL_SOLID_WOOD_SPECIES, SOLID_WOOD_SPECIES, SINGLE_SLAB_SPECIES, SINGLE_SLAB_EDGE_STYLES } from '../../constants/solidWood'
 
 vi.mock('react-to-print', () => ({ useReactToPrint: () => vi.fn() }))
 
@@ -73,6 +73,75 @@ describe('Rectangular Solid Wood estimate', () => {
     fireEvent.click(screen.getByRole('button',{ name: /European Beech/ }))
     expect(screen.getByText(/Table top — net area/)).toHaveTextContent('0.98 m² × $275/m²')
     expect(screen.getByText('Estimated Total', { exact: true }).nextElementSibling).toHaveTextContent('$648.50')
+  })
+})
+
+describe('Single-slab edge styles', () => {
+  it('uses the two supplied edge assets', () => {
+    expect(SINGLE_SLAB_EDGE_STYLES.map(edge => edge.label)).toEqual(['Natural Live Edge', 'Straight Edge'])
+    for (const edge of SINGLE_SLAB_EDGE_STYLES) {
+      expect(existsSync(resolve('public', edge.image))).toBe(true)
+    }
+  })
+
+  it.each([
+    ['Suar Single Slab', '$1,387.00'],
+    ['Walnut Single Slab', '$3,319.00'],
+  ])('offers exactly two included edge options for %s and prints the chosen style', (name, total) => {
+    const { container } = render(<RectMaterialPanel materialKey='solid' />)
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(name) }))
+    const natural = screen.getByRole('button', { name: 'Natural Live Edge' })
+    const straight = screen.getByRole('button', { name: 'Straight Edge' })
+    const grid = within(container.querySelector('.byd-slab-edge-grid'))
+    expect(grid.getAllByRole('button')).toHaveLength(2)
+    expect(natural).toHaveAttribute('aria-pressed', 'true')
+    expect(straight).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.queryByText('Style 01')).not.toBeInTheDocument()
+    expect(screen.getByText('Both edge styles are included in the price.')).toBeInTheDocument()
+    expect(screen.getByText('Estimated Total', { exact: true }).nextElementSibling).toHaveTextContent(total)
+
+    fireEvent.click(straight)
+    expect(straight).toHaveAttribute('aria-pressed', 'true')
+    expect(natural).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByText('Estimated Total', { exact: true }).nextElementSibling).toHaveTextContent(total)
+    fireEvent.click(screen.getByRole('button', { name: 'Print / Save as PDF' }))
+    const pdf = within(container.querySelector('.byd-print-spec'))
+    expect(pdf.getByText('Edge Style').nextElementSibling).toHaveTextContent('Straight Edge')
+    fireEvent.click(natural)
+    expect(pdf.getByText('Edge Style').nextElementSibling).toHaveTextContent('Natural Live Edge')
+    const totals = screen.getAllByText('Estimated Total', { exact: true })
+    expect(totals).toHaveLength(2)
+    for (const label of totals) expect(label.nextElementSibling).toHaveTextContent(total)
+  })
+
+  it('retains valid independent choices when switching between categories and species', () => {
+    const { container } = render(<RectMaterialPanel materialKey='solid' />)
+    fireEvent.click(screen.getByText('Style 03'))
+    fireEvent.click(screen.getByRole('button', { name: /Suar Single Slab/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Straight Edge' }))
+    fireEvent.click(screen.getByRole('button', { name: /Walnut Single Slab/ }))
+    expect(screen.getByRole('button', { name: 'Straight Edge' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getByRole('button', { name: /European Beech/ }))
+    expect(container.querySelector('.byd-edge-grid').children).toHaveLength(6)
+    expect(screen.queryByRole('button', { name: 'Straight Edge' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Print / Save as PDF' }))
+    const pdf = within(container.querySelector('.byd-print-spec'))
+    expect(pdf.getByText('Edge Style').nextElementSibling).toHaveTextContent('Style 03')
+    fireEvent.click(screen.getByRole('button', { name: /Suar Single Slab/ }))
+    expect(screen.getByRole('button', { name: 'Straight Edge' })).toHaveAttribute('aria-pressed', 'true')
+    expect(pdf.getByText('Edge Style').nextElementSibling).toHaveTextContent('Straight Edge')
+  })
+
+  it('leaves MDF and L-shaped solid wood on their existing edge catalogues', () => {
+    const rect = render(<RectMaterialPanel materialKey='mdf' />)
+    expect(rect.container.querySelector('.byd-edge-grid').children).toHaveLength(3)
+    expect(screen.getByText('Standard Edge')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Natural Live Edge' })).not.toBeInTheDocument()
+    rect.unmount()
+    render(<LShapeMaterialPanel materialKey='solid' />)
+    for (let n = 1; n <= 6; n++) expect(screen.getByText(`Style 0${n}`)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Natural Live Edge' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Straight Edge' })).not.toBeInTheDocument()
   })
 })
 

@@ -146,3 +146,10 @@ const catalogue = [
 export const SOLID_WOOD_SPECIES = catalogue.filter(wood => wood.category === 'side-jointed')
 export const SINGLE_SLAB_SPECIES = catalogue.filter(wood => wood.category === 'single-slab')
 export const ALL_SOLID_WOOD_SPECIES = [...SOLID_WOOD_SPECIES, ...SINGLE_SLAB_SPECIES]
+
+// Single-slab edge choices supplied by Yang, 22 Dec 2026.
+// Both are included in the tabletop rate; these are reference profiles only.
+export const SINGLE_SLAB_EDGE_STYLES = [
+  { id: 'natural-live-edge', label: 'Natural Live Edge', image: 'images/edges/single-slab-natural-live-edge.webp' },
+  { id: 'straight-edge', label: 'Straight Edge', image: 'images/edges/single-slab-straight-edge.webp' },
+]

@@ -18,7 +18,7 @@ import {
   FRAME_COLOURS,
   grommetAddonPrice,
 } from '../../constants/rectDesk'
-import { ALL_SOLID_WOOD_SPECIES } from '../../constants/solidWood'
+import { ALL_SOLID_WOOD_SPECIES, SINGLE_SLAB_EDGE_STYLES } from '../../constants/solidWood'
 import { TOP_RATE, ASSEMBLY_STANDARD } from '../../constants/assembly'
 import {
   ACCESSORY_CABLE_TRAY,
@@ -132,7 +132,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
   // Solid Wood prices per species and unit; MDF uses the flat TOP_RATE.
   const isSpecies = materialKey === 'solid'
   const colours = isSpecies ? ALL_SOLID_WOOD_SPECIES : MDF_COLOURS
-  const edges = isSpecies ? WOOD_EDGE_STYLES : MDF_EDGES
+  const standardEdges = isSpecies ? WOOD_EDGE_STYLES : MDF_EDGES
 
   const [internalLength, setInternalLength] = useState(140)
   const length = suppliedLength ?? internalLength
@@ -142,7 +142,9 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
   const [motor, setMotor] = useState('dual')
   const [frameColour, setFrameColour] = useState(FRAME_COLOURS[0])
   const [colour, setColour] = useState(colours[0].id)
-  const [edge, setEdge] = useState(edges[0].id)
+  // Keep independent valid selections when switching between joined wood and single slabs.
+  const [standardEdge, setStandardEdge] = useState(standardEdges[0].id)
+  const [slabEdge, setSlabEdge] = useState(SINGLE_SLAB_EDGE_STYLES[0].id)
   const [assembly, setAssembly] = useState(false)
   // Independently configurable circle and rectangular grommet holes and caps.
   const [grommets, setGrommets] = useState(createGrommets)
@@ -218,6 +220,11 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
   const rate = isSpecies ? (selectedWood?.rate ?? 0) : TOP_RATE
   const rateUnit = selectedWood?.unit ?? 'm²'
   const isSingleSlab = rateUnit === 'm'
+  const edges = isSingleSlab ? SINGLE_SLAB_EDGE_STYLES : standardEdges
+  const edge = isSingleSlab ? slabEdge : standardEdge
+  const setEdge = isSingleSlab ? setSlabEdge : setStandardEdge
+  const EdgeChoice = isSingleSlab ? 'button' : 'div'
+  const EdgeLabel = isSingleSlab ? 'span' : 'div'
   const chargeLength = length / 100
 
   const result = useMemo(() => {
@@ -271,48 +278,6 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
 
   return (
     <div style={{ display: 'grid', gap: 20 }}>
-      {/* Edge Style */}
-      <Card>
-        <SectionLabel>Edge Style</SectionLabel>
-        <div
-          className='byd-edge-grid'
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3,minmax(0,1fr))',
-            gap: 10,
-          }}
-        >
-          {edges.map((e) => (
-            <div
-              key={e.id}
-              onClick={() => setEdge(e.id)}
-              style={{
-                cursor: 'pointer',
-                border: `1.5px solid ${edge === e.id ? '#C8551F' : T.border}`,
-                background: edge === e.id ? T.brandTint : T.bg,
-                borderRadius: 12,
-                padding: 10,
-                minWidth: 0,
-                transition: 'border-color 0.15s, background 0.15s, box-shadow 0.15s',
-                boxShadow: edge === e.id ? `0 0 0 1px ${T.brand}25` : '0 0 0 1px transparent',
-              }}
-            >
-              <EdgeThumb id={e.id} active={edge === e.id} image={e.image} label={e.label} />
-              <div
-                style={{
-                  fontWeight: 600,
-                  fontSize: 13.5,
-                  textAlign: 'center',
-                  color: edge === e.id ? T.brand : T.text,
-                }}
-              >
-                {e.label}
-              </div>
-            </div>
-          ))}
-        </div>
-      </Card>
-
       {/* Size */}
       <Card>
         <SectionLabel>Size</SectionLabel>
@@ -465,18 +430,97 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
         </Card>
       )}
 
-      {/* Colour + Edge + Grommet + Accessories */}
+      {/* Colour / Species */}
+      {!tooShort && !tooLong && depthOk && (
+        <Card>
+          <SectionLabel>{isSpecies ? 'Wood Species' : 'MDF Colour'}</SectionLabel>
+          {isSpecies ? (
+            <SolidWoodSelector colours={colours} selected={colour} onSelect={setColour} />
+          ) : (
+            <ColourSwatchGrid colours={colours} selected={colour} onSelect={setColour} columns={5} />
+          )}
+        </Card>
+      )}
+
+      {/* Edge Style */}
+      <Card>
+        <SectionLabel>Edge Style</SectionLabel>
+        <div
+          className={isSingleSlab ? 'byd-slab-edge-grid' : 'byd-edge-grid'}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: `repeat(${isSingleSlab ? 2 : 3},minmax(0,1fr))`,
+            gap: 10,
+          }}
+        >
+          {edges.map((e) => (
+            <EdgeChoice
+              key={e.id}
+              {...(isSingleSlab ? { type: 'button', 'aria-pressed': edge === e.id } : {})}
+              onClick={() => setEdge(e.id)}
+              style={{
+                cursor: 'pointer',
+                ...(isSingleSlab ? {
+                  fontFamily: 'inherit',
+                  textAlign: 'center',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'stretch',
+                  justifyContent: 'flex-start',
+                } : {}),
+                border: `1.5px solid ${edge === e.id ? '#C8551F' : T.border}`,
+                background: edge === e.id ? T.brandTint : T.bg,
+                borderRadius: 12,
+                padding: 10,
+                minWidth: 0,
+                transition: 'border-color 0.15s, background 0.15s, box-shadow 0.15s',
+                boxShadow: edge === e.id ? `0 0 0 1px ${T.brand}25` : '0 0 0 1px transparent',
+              }}
+            >
+              {isSingleSlab ? (
+                <img
+                  src={e.image}
+                  alt=''
+                  loading='lazy'
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    aspectRatio: '2 / 1',
+                    flexShrink: 0,
+                    objectFit: 'cover',
+                    // Keep the full tabletop; the embedded caption is replaced by the accessible label below.
+                    objectPosition: 'center 32%',
+                    borderRadius: 8,
+                    marginBottom: 8,
+                  }}
+                />
+              ) : (
+                <EdgeThumb id={e.id} active={edge === e.id} image={e.image} label={e.label} />
+              )}
+              <EdgeLabel
+                style={{
+                  display: 'block',
+                  fontWeight: 600,
+                  fontSize: 13.5,
+                  textAlign: 'center',
+                  color: edge === e.id ? T.brand : T.text,
+                }}
+              >
+                {e.label}
+              </EdgeLabel>
+            </EdgeChoice>
+          ))}
+        </div>
+        {isSingleSlab && (
+          <p style={{ margin: '10px 0 0', color: T.textMute, fontSize: 12 }}>
+            Both edge styles are included in the price.
+          </p>
+        )}
+      </Card>
+
+      {/* Grommet + Accessories */}
       {!tooShort && !tooLong && depthOk && (
         <>
-          <Card>
-            <SectionLabel>{isSpecies ? 'Wood Species' : 'MDF Colour'}</SectionLabel>
-            {isSpecies ? (
-              <SolidWoodSelector colours={colours} selected={colour} onSelect={setColour} />
-            ) : (
-              <ColourSwatchGrid colours={colours} selected={colour} onSelect={setColour} columns={5} />
-            )}
-          </Card>
-
           <Card>
             <SectionLabel>Grommet Add-ons</SectionLabel>
             <MultiGrommetPicker grommets={grommets} setGrommets={setGrommets} />
