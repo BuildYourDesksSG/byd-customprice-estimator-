@@ -5,9 +5,11 @@ import { quantity } from '../../utils/quantity'
 
 // One shared option row for grommet caps and accessories. Keep the existing
 // brand checkbox and card treatment; quantity is independent of card clicks.
-export default function CheckOption({ label, price, checked, onChange, image, qty, onQuantityChange, disabled = false, disabledReason }) {
+export default function CheckOption({ label, price, checked, onChange, image, imageFit = 'cover', description, qty, onQuantityChange, disabled = false, disabledReason }) {
   const hasQuantity = typeof onQuantityChange === 'function'
   const reasonId = useId()
+  const descriptionId = description ? reasonId + '-description' : undefined
+  const describedBy = [descriptionId, disabled && disabledReason ? reasonId : undefined].filter(Boolean).join(' ') || undefined
   const count = hasQuantity && !disabled ? quantity(qty) : 0
   const selected = !disabled && (hasQuantity ? count > 0 : Boolean(checked))
   const toggle = () => { if (!disabled) onChange(!selected) }
@@ -37,16 +39,17 @@ export default function CheckOption({ label, price, checked, onChange, image, qt
       background: disabled ? '#f2f2f2' : selected ? T.brandTint : T.bg, transition: 'all 0.15s',
       filter: disabled ? 'grayscale(1)' : undefined, opacity: disabled ? 0.72 : undefined,
     }}>
-      <div className='byd-option__label-group' role='checkbox' aria-checked={selected} aria-label={label} aria-disabled={disabled || undefined} aria-describedby={disabled && disabledReason ? reasonId : undefined} tabIndex={disabled ? -1 : 0}
+      <div className='byd-option__label-group' role='checkbox' aria-checked={selected} aria-label={label} aria-disabled={disabled || undefined} aria-describedby={describedBy} tabIndex={disabled ? -1 : 0}
         onClick={toggle}
         onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle() } }}
         style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, cursor: disabled ? 'not-allowed' : 'pointer' }}>
         {image ? <img src={image} alt='' width={72} height={48}
           onError={(e) => { e.currentTarget.style.display = 'none' }}
-          style={{ width: 72, height: 48, borderRadius: 8, objectFit: 'cover', flexShrink: 0, border: `1px solid ${T.border}` }} /> : null}
+          style={{ width: 72, height: 48, borderRadius: 8, objectFit: imageFit, background: imageFit === 'contain' ? '#fff' : undefined, flexShrink: 0, border: `1px solid ${T.border}` }} /> : null}
         {checkbox}
         <span className='byd-option__label' style={{ fontSize: 13.5, color: T.text, fontWeight: 500, fontFamily: T.font, minWidth: 0 }}>
           {label}{hasQuantity ? <span style={{ color: T.textMute, marginLeft: 5 }}>({count})</span> : null}
+          {description && <span id={descriptionId} style={{ display: 'block', fontSize: 11.5, lineHeight: 1.35, marginTop: 3, color: T.textMute }}>{description}</span>}
           {disabled && disabledReason && <span id={reasonId} style={{ display: 'block', fontSize: 11, lineHeight: 1.35, marginTop: 3, color: T.textMute }}>{disabledReason}</span>}
         </span>
       </div>

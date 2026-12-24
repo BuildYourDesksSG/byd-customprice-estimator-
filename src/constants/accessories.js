@@ -23,6 +23,30 @@ export const ACCESSORY_ANTI_WOBBLE = 14.9 // #24 Anti-Wobble Stabilizer (3D prin
 
 // Shared new-add-on catalogue (#14, #23, #24). Images: uniform white-bg PNGs.
 export const ADDONS_CATALOG = [
+  {
+    id: 'wirelessChargingHG41',
+    label: 'Wireless Charging Module (HG41)',
+    description: '15W with 1.5m wire extension',
+    price: 49,
+    image: 'images/accessories/wireless-charging-hg41.webp',
+    imageFit: 'contain',
+  },
+  {
+    id: 'slidingSocketV2HG13',
+    label: 'Sliding Socket v.2 (HG13)',
+    description: 'Wireless Charging + 3 sockets + USB A+C',
+    price: 129,
+    image: 'images/accessories/sliding-socket-v2-hg13.webp',
+    imageFit: 'contain',
+  },
+  {
+    id: 'slidingSocketV3HG23',
+    label: 'Sliding Socket v.3 (HG23)',
+    description: '3 sockets + USB A+C',
+    price: 99,
+    image: 'images/accessories/sliding-socket-v3-hg23.webp',
+    imageFit: 'contain',
+  },
   { id: 'monitorSingle', label: 'Single Monitor Arm', price: ACCESSORY_MONITOR_ARM_SINGLE, image: 'images/accessories/monitor-arm-single.png' },
   { id: 'monitorDual', label: 'Dual Monitor Arm', price: ACCESSORY_MONITOR_ARM_DUAL, image: 'images/accessories/monitor-arm-dual.png' },
   { id: 'cpuMount', label: 'CPU Mount', price: ACCESSORY_CPU_MOUNT, image: 'images/accessories/cpu-mount.png' },

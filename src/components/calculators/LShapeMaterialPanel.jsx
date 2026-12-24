@@ -497,6 +497,8 @@ export default function LShapeMaterialPanel({ materialKey }) {
                   qty={quantity(addons[a.id])}
                   onQuantityChange={(v) => setAddons((prev) => ({ ...prev, [a.id]: v }))}
               image={a.image}
+              imageFit={a.imageFit}
+              description={a.description}
             />
           ))}
         </div>
