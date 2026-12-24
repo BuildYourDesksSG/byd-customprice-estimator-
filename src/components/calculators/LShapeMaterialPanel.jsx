@@ -206,9 +206,10 @@ export default function LShapeMaterialPanel({ materialKey }) {
       <Card>
         <SectionLabel>Main Side (L1)</SectionLabel>
         <div style={{ display: 'grid', gap: 18 }}>
-          <RangeSlider label='Length' value={l1} set={setL1} min={LSHAPE_L1_MIN} max={spec.l1max} />
+          <RangeSlider label='Length' accessibleLabel='L1 Length' value={l1} set={setL1} min={LSHAPE_L1_MIN} max={spec.l1max} />
           <RangeSlider
             label='Width'
+            accessibleLabel='L1 Width'
             value={w1}
             set={next => updateDimension(setW1, next, next, l2, w2)}
             min={LSHAPE_WIDTH_MIN}
@@ -223,6 +224,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
         <div style={{ display: 'grid', gap: 18, marginBottom: 14 }}>
           <RangeSlider
             label='Length'
+            accessibleLabel='L2 Length'
             value={l2}
             set={updateL2}
             min={LSHAPE_L2_MIN}
@@ -230,6 +232,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
           />
           <RangeSlider
             label='Width'
+            accessibleLabel='L2 Width'
             value={w2}
             set={next => updateDimension(setW2, next, w1, l2, next)}
             min={LSHAPE_WIDTH_MIN}

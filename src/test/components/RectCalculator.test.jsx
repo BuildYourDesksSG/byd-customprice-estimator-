@@ -8,8 +8,10 @@ import RectCalculator from '../../components/calculators/RectCalculator'
 describe('RectCalculator — default render', () => {
   it('renders size fields', () => {
     render(<RectCalculator />)
-    expect(screen.getByDisplayValue('140')).toBeInTheDocument()
-    expect(screen.getByDisplayValue('70')).toBeInTheDocument()
+    expect(screen.getByRole('spinbutton', { name: 'Length (cm)' })).toHaveValue(140)
+    expect(screen.getByRole('slider', { name: 'Length' })).toHaveValue('140')
+    expect(screen.getByRole('spinbutton', { name: 'Depth (cm)' })).toHaveValue(70)
+    expect(screen.getByRole('slider', { name: 'Depth' })).toHaveValue('70')
   })
 
   it('shows dual frame selected by default at 140cm', () => {
@@ -109,7 +111,7 @@ describe('RectCalculator — accessories add to total', () => {
 describe('RectCalculator — frame selection', () => {
   it('shows only T-03 Single when length is 90–99cm', async () => {
     render(<RectCalculator />)
-    fireEvent.change(screen.getByDisplayValue('140'), { target: { value: '95' } })
+    fireEvent.change(screen.getByRole('slider', { name: 'Length' }), { target: { value: '95' } })
     await waitFor(() => {
       expect(screen.getByText('Build Your Desks\u2122 Lite')).toBeInTheDocument()
       expect(screen.queryByText('Build Your Desks\u2122 Pro')).not.toBeInTheDocument()
@@ -118,7 +120,7 @@ describe('RectCalculator — frame selection', () => {
 
   it('shows both frames when length is 100–160cm', async () => {
     render(<RectCalculator />)
-    fireEvent.change(screen.getByDisplayValue('140'), { target: { value: '120' } })
+    fireEvent.change(screen.getByRole('slider', { name: 'Length' }), { target: { value: '120' } })
     await waitFor(() => {
       expect(screen.getByText('Build Your Desks\u2122 Lite')).toBeInTheDocument()
       expect(screen.getByText('Build Your Desks\u2122 Pro')).toBeInTheDocument()
@@ -127,7 +129,7 @@ describe('RectCalculator — frame selection', () => {
 
   it('shows Pro only when length is 161–180cm', async () => {
     render(<RectCalculator />)
-    fireEvent.change(screen.getByDisplayValue('140'), { target: { value: '165' } })
+    fireEvent.change(screen.getByRole('slider', { name: 'Length' }), { target: { value: '165' } })
     await waitFor(() => {
       expect(screen.queryByText('Build Your Desks\u2122 Lite')).not.toBeInTheDocument()
       expect(screen.getByText('Build Your Desks\u2122 Pro')).toBeInTheDocument()
@@ -135,7 +137,7 @@ describe('RectCalculator — frame selection', () => {
   })
   it('hides Lite/Pro and automatically uses Custom Frame above 180cm', async () => {
     render(<RectCalculator />)
-    fireEvent.change(screen.getByDisplayValue('140'), { target: { value: '181' } })
+    fireEvent.change(screen.getByRole('slider', { name: 'Length' }), { target: { value: '181' } })
     await waitFor(() => {
       expect(screen.queryByText('Build Your Desks\u2122 Lite')).not.toBeInTheDocument()
       expect(screen.queryByText('Build Your Desks\u2122 Pro')).not.toBeInTheDocument()
