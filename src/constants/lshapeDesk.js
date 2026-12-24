@@ -2,6 +2,7 @@ import { TOP_RATE } from './assembly'
 export const LSHAPE_FRAMES = {
   2: { label: '2-Leg L-Shape', price: 599 },
   3: { label: '3-Leg L-Shape', price: 699 },
+  others: { label: 'Others L-Shape', price: null },
 }
 
 export function canUseLShapeTwoLegs(w1, l2, w2) {
@@ -9,6 +10,7 @@ export function canUseLShapeTwoLegs(w1, l2, w2) {
 }
 
 export function resolveLShapeFrameLegs(legs, w1, l2, w2) {
+  if (legs === 'others') return 'others'
   return legs === 2 && canUseLShapeTwoLegs(w1, l2, w2) ? 2 : 3
 }
 export const LSHAPE_L1_MIN = 120

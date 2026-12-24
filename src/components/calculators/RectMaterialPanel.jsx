@@ -35,10 +35,12 @@ import {
   OTHER_ADDONS_CATALOG,
 } from '../../constants/accessories'
 import { fmt } from '../../utils/helpers'
+import { parseManualFramePrice } from '../../utils/framePricing'
 import { quantity, quantityLabel } from '../../utils/quantity'
 import Card from '../ui/Card'
 import SectionLabel from '../ui/SectionLabel'
 import RangeSlider from '../ui/RangeSlider'
+import ManualFramePriceInput from '../ui/ManualFramePriceInput'
 import ColourSwatchGrid from '../ui/ColourSwatchGrid'
 import SolidWoodSelector from '../ui/SolidWoodSelector'
 import PillSelect from '../ui/PillSelect'
@@ -143,6 +145,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
   const maxLength = materialKey === 'mdf' ? RECT_MDF_MAX_LEN : RECT_MAX_LEN
   const [depth, setDepth] = useState(70)
   const [motor, setMotor] = useState('dual')
+  const [customFramePriceInput, setCustomFramePriceInput] = useState(String(RECT_CUSTOM_FRAME.price))
   const [frameColour, setFrameColour] = useState(FRAME_COLOURS[0])
   const [colour, setColour] = useState(colours[0].id)
   // Keep independent valid selections when switching between joined wood and single slabs.
@@ -172,6 +175,8 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
   const tooLong = length > maxLength
   const forceCustomFrame = length < RECT_LITE_MIN_LEN || length > RECT_CUSTOM_THRESHOLD || depth < 60
   const effectiveMotor = forceCustomFrame ? 'custom' : motor
+  const customFramePrice = parseManualFramePrice(customFramePriceInput)
+  const framePriceValid = effectiveMotor !== 'custom' || customFramePrice !== null
   const previouslyForced = useRef(false)
   const depthOk = depth >= RECT_DEPTH_MIN && depth <= RECT_DEPTH_MAX
   const drawerAvailable = isDrawerDepthAvailable(depth)
@@ -232,13 +237,13 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
 
   const result = useMemo(() => {
     if (tooShort || tooLong || !depthOk) return null
-    const frame = effectiveMotor === 'custom' ? RECT_CUSTOM_FRAME : RECT_FRAMES[effectiveMotor]
+    const frame = effectiveMotor === 'custom' ? { ...RECT_CUSTOM_FRAME, price: customFramePrice } : RECT_FRAMES[effectiveMotor]
     if (!frame) return null
     const area = (length / 100) * (depth / 100)
     const topPrice = (isSingleSlab ? chargeLength : area) * rate
-    const total = frame.price + topPrice + assemblyFee + grommetCost + accCost
+    const total = frame.price === null ? null : frame.price + topPrice + assemblyFee + grommetCost + accCost
     return { frame, area, topPrice, total }
-  }, [length, depth, motor, rate, isSingleSlab, chargeLength, tooShort, tooLong, depthOk, assemblyFee, grommetCost, accCost, effectiveMotor])
+  }, [length, depth, rate, isSingleSlab, chargeLength, tooShort, tooLong, depthOk, assemblyFee, grommetCost, accCost, effectiveMotor, customFramePrice])
 
   const colourName = colours.find((c) => c.id === colour)?.name ?? colour
   const edgeName = edges.find((e) => e.id === edge)?.label ?? edge
@@ -404,9 +409,11 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
             )}
             <div onClick={() => setMotor('custom')} style={{ cursor: 'pointer', border: `1.5px solid ${effectiveMotor === 'custom' ? '#C8551F' : T.border}`, background: effectiveMotor === 'custom' ? T.brandTint : T.bg, borderRadius: 12, padding: 14, minWidth: 0 }}>
                 <div style={{ fontWeight: 600, fontSize: 13.5 }}>{RECT_CUSTOM_FRAME.name}</div>
-                <div style={{ fontSize: 12, color: T.textMute, marginTop: 3 }}>Frame: {fmt(RECT_CUSTOM_FRAME.price)}</div>
+                <div style={{ fontSize: 12, color: T.textMute, marginTop: 3 }}>{effectiveMotor === 'custom' && customFramePrice !== null ? `Frame: ${fmt(customFramePrice)}` : 'Manual pricing'}</div>
               </div>
           </div>
+
+          {effectiveMotor === 'custom' && <ManualFramePriceInput value={customFramePriceInput} onChange={setCustomFramePriceInput} />}
 
           <p style={{ margin: '12px 0 0', fontSize: 13, lineHeight: 1.6, color: T.textMute }}>
             Looking for more designs?{' '}
@@ -617,7 +624,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
       {/* Estimate */}
       {result && (
         <>
-          {isPrinting && (
+          {isPrinting && framePriceValid && (
             <div style={{ display: 'none' }}>
               <div ref={printRef}>
                 <SpecSheet spec={rectSpec} />
@@ -635,7 +642,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
             <>
               <PriceRow
                 label={`Frame (${result.frame.name})`}
-                value={fmt(result.frame.price)}
+                value={framePriceValid ? fmt(result.frame.price) : 'Enter price'}
                 muted
               />
               <PriceRow
@@ -707,7 +714,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
               <span
                 style={{ fontSize: 30, fontWeight: 700, color: T.brand, letterSpacing: '-0.02em' }}
               >
-                {fmt(result.total)}
+                {framePriceValid ? fmt(result.total) : '—'}
               </span>
             </div>
           </Card>
@@ -729,11 +736,11 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 Save or print your estimate
               </div>
               <div style={{ fontSize: 12, color: T.textMute, lineHeight: 1.5 }}>
-                Click the button, then choose &ldquo;Save as PDF&rdquo; or select a printer. Send
-                the PDF or a printed copy to the BuildYourDesks team.
+                {framePriceValid ? (<>Click the button, then choose &ldquo;Save as PDF&rdquo; or select a printer. Send
+                the PDF or a printed copy to the BuildYourDesks team.</>) : 'Enter a valid frame price before printing or saving your estimate.'}
               </div>
             </div>
-            <button onClick={() => setIsPrinting(true)} style={PRINT_BTN}>
+            <button type='button' disabled={!framePriceValid} onClick={() => { if (framePriceValid) setIsPrinting(true) }} style={{ ...PRINT_BTN, opacity: framePriceValid ? 1 : 0.5, cursor: framePriceValid ? 'pointer' : 'not-allowed' }}>
               Print / Save as PDF
             </button>
           </div>

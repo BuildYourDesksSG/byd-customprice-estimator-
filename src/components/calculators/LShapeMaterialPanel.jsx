@@ -34,11 +34,13 @@ import {
   OTHER_ADDONS_CATALOG,
 } from '../../constants/accessories'
 import { fmt, clamp } from '../../utils/helpers'
+import { parseManualFramePrice } from '../../utils/framePricing'
 import { quantity, quantityLabel } from '../../utils/quantity'
 import Card from '../ui/Card'
 import SpecSheet, { PAGE_STYLE } from '../SpecSheet'
 import SectionLabel from '../ui/SectionLabel'
 import RangeSlider from '../ui/RangeSlider'
+import ManualFramePriceInput from '../ui/ManualFramePriceInput'
 import PillSelect from '../ui/PillSelect'
 import ColourSwatchGrid from '../ui/ColourSwatchGrid'
 import SolidWoodSelector from '../ui/SolidWoodSelector'
@@ -64,6 +66,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
   const [w2, setW2] = useState(clamp(60, LSHAPE_WIDTH_MIN, LSHAPE_WIDTH_MAX))
   const [orientation, setOrientation] = useState('Left')
   const [frameLegs, setFrameLegs] = useState(3)
+  const [otherFramePriceInput, setOtherFramePriceInput] = useState('')
   const [frameColour, setFrameColour] = useState(FRAME_COLOURS[0])
   const [colour, setColour] = useState(colours[0].id)
   const [edgeStyle, setEdgeStyle] = useState(WOOD_EDGE_STYLES[0].id)
@@ -96,7 +99,10 @@ export default function LShapeMaterialPanel({ materialKey }) {
 
   const twoLegsAvailable = canUseLShapeTwoLegs(w1, l2, w2)
   const effectiveLegs = resolveLShapeFrameLegs(frameLegs, w1, l2, w2)
+  const otherFramePrice = parseManualFramePrice(otherFramePriceInput)
   const frame = LSHAPE_FRAMES[effectiveLegs]
+  const framePrice = effectiveLegs === 'others' ? otherFramePrice : frame.price
+  const framePriceValid = framePrice !== null
   // Yang confirmed: a drawer is permitted if either tabletop side is 60 cm or deeper.
   const drawerAvailable = isDrawerDepthAvailable(w1, w2)
   const drawer = drawerAvailable ? drawerQuantity : 0
@@ -116,7 +122,8 @@ export default function LShapeMaterialPanel({ materialKey }) {
   const selectedMfcColour = isMfc
     ? colours.find(c => c.id === colour && isLShapeMfcColourAvailable(c.id, l2))
     : undefined
-  const canQuote = !isMfc || Boolean(selectedMfcColour)
+  const mfcColourValid = !isMfc || Boolean(selectedMfcColour)
+  const canQuote = mfcColourValid && framePriceValid
 
   const rate = isSpecies ? SOLID_WOOD_SPECIES.find((s) => s.id === colour)?.rate || 0 : spec.rate
   const assemblyFee = assembly
@@ -141,7 +148,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
       quantity(riserSmall) * ACCESSORY_RISER_SMALL +
       quantity(riserLarge) * ACCESSORY_RISER_LARGE +
       ADDONS_CATALOG.reduce((sum, a) => sum + quantity(addons[a.id]) * a.price, 0)
-    const total = frame.price + topPrice + assemblyFee + grommetCost + accCost
+    const total = framePrice === null ? null : framePrice + topPrice + assemblyFee + grommetCost + accCost
     return { a1, a2, area, topPrice, grommetCost, accCost, total }
   }, [
     l1,
@@ -149,7 +156,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
     w1,
     w2,
     rate,
-    frame.price,
+    framePrice,
     grommets,
     assemblyFee,
     cableTray,
@@ -176,7 +183,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
     w2,
     orientation,
     frameLabel: frame.label,
-    framePrice: frame.price,
+    framePrice,
     frameColour,
     speciesOrColourName,
     mfcColourCode: selectedMfcColour?.code,
@@ -242,9 +249,9 @@ export default function LShapeMaterialPanel({ materialKey }) {
             max={LSHAPE_WIDTH_MAX}
           />
         </div>
-        {isMfc && (l2 > 120 || !canQuote) && (
+        {isMfc && (l2 > 120 || !mfcColourValid) && (
           <InfoNotice>
-            {!canQuote ? (
+            {!mfcColourValid ? (
               <div role='alert' style={{ color: '#C62828', fontWeight: 700 }}>
                 Please select an available MFC colour for the current L2 length below.
               </div>
@@ -289,7 +296,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
       <Card>
         <SectionLabel>Frame</SectionLabel>
         <div role='group' aria-label='Frame type' style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: 12 }}>
-          {[2, 3].filter(legs => legs === 3 || twoLegsAvailable).map(legs => {
+          {[2, 3, 'others'].filter(legs => legs !== 2 || twoLegsAvailable).map(legs => {
             const option = LSHAPE_FRAMES[legs]
             const active = effectiveLegs === legs
             return (
@@ -299,12 +306,13 @@ export default function LShapeMaterialPanel({ materialKey }) {
                   border: `1.5px solid ${active ? '#C8551F' : T.border}`,
                   background: active ? T.brandTint : T.bg, borderRadius: 12, padding: 14,
                   color: active ? T.brand : T.text, minWidth: 0 }}>
-                <div style={{ fontSize: 13.5, fontWeight: 600 }}>L-Shape {legs} Legs</div>
-                <div style={{ fontSize: 12, color: T.textMute, marginTop: 3 }}>Frame: {fmt(option.price)}</div>
+                <div style={{ fontSize: 13.5, fontWeight: 600 }}>{legs === 'others' ? option.label : `L-Shape ${legs} Legs`}</div>
+                <div style={{ fontSize: 12, color: T.textMute, marginTop: 3 }}>{legs === 'others' ? (active && otherFramePrice !== null ? `Frame: ${fmt(otherFramePrice)}` : 'Manual pricing') : `Frame: ${fmt(option.price)}`}</div>
               </button>
             )
           })}
         </div>
+        {effectiveLegs === 'others' && <ManualFramePriceInput value={otherFramePriceInput} onChange={setOtherFramePriceInput} />}
         <p style={{ margin: '12px 0 0', fontSize: 13, lineHeight: 1.6, color: T.textMute }}>
           Looking for more designs?{' '}
           <a href="https://frames.buildyourdesks.com/" target="_blank" rel="noopener noreferrer"
@@ -314,7 +322,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
         </p>
         {!twoLegsAvailable && <div style={{ marginTop: 12 }}>
           <InfoNotice>
-            This size requires a 3-leg frame. The 2-leg frame is available only when L1 width is 70cm or less, L2 length 110cm or less and L2 width 50cm or less.
+            This size requires at least a 3-leg frame. The 2-leg frame is available only when L1 width is 70cm or less, L2 length 110cm or less and L2 width 50cm or less.
           </InfoNotice>
         </div>}
         <div style={{ marginTop: 16 }}>
@@ -339,7 +347,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
             isDisabled={c => !isLShapeMfcColourAvailable(c.id, l2)}
           />
         )}
-        {isMfc && !canQuote && (
+        {isMfc && !mfcColourValid && (
           <div style={{ marginTop: 14 }}>
             <InfoNotice>Please select another available MFC colour to continue.</InfoNotice>
           </div>
@@ -517,7 +525,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
             )}
           </>
         )}
-        <PriceRow label={`Frame (${frame.label} · ${frameColour})`} value={fmt(frame.price)} muted />
+        <PriceRow label={`Frame (${frame.label} · ${frameColour})`} value={framePriceValid ? fmt(framePrice) : 'Enter price'} muted />
         {materialKey === 'solid' ? (
           <>
             <PriceRow
@@ -578,7 +586,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
         ))}
         <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 14 }}>
           <span style={{ fontSize: 16, fontWeight: 700, color: T.brand }}>Total</span>
-          <span style={{ fontSize: 24, fontWeight: 700, color: T.brand }}>{fmt(result.total)}</span>
+          <span style={{ fontSize: 24, fontWeight: 700, color: T.brand }}>{framePriceValid ? fmt(result.total) : '—'}</span>
         </div>
       </Card>
       <div
@@ -602,7 +610,8 @@ export default function LShapeMaterialPanel({ materialKey }) {
             {canQuote ? (
               <>Click the button, then choose &ldquo;Save as PDF&rdquo; or select a printer. Send the
               PDF or a printed copy to the BuildYourDesks team.</>
-            ) : 'Select an available MFC colour before printing or saving your estimate.'}
+            ) : !mfcColourValid ? 'Select an available MFC colour before printing or saving your estimate.'
+                : 'Enter a valid frame price before printing or saving your estimate.'}
           </div>
         </div>
         <button
