@@ -39,6 +39,18 @@ describe('December 24 power accessories', () => {
     const { container } = render(<Panel materialKey={materialKey} />)
     const base = total(totalLabel)
     expect(option('Sliding Socket Black/Silver')).toBeInTheDocument()
+    // The power accessories must appear immediately before Castor Wheels,
+    // with no unrelated rows between the original socket and new options.
+    const accessoryList = option('Sliding Socket Black/Silver').closest('.byd-option').parentElement
+    const labels = within(accessoryList).getAllByRole('checkbox').map(el => el.getAttribute('aria-label'))
+    const start = labels.indexOf('Sliding Socket Black/Silver')
+    const castorCount = _name.startsWith('Rectangular') ? '4' : '6'
+    expect(labels.slice(start, start + 5)).toEqual([
+      'Sliding Socket Black/Silver',
+      ...products.map(product => product.label),
+      `Castor Wheels Black/White (${castorCount}pcs)`,
+    ])
+
     for (const { label, description, price, image } of products) {
       const row = option(label).closest('.byd-option')
       expect(within(row).getByText(description)).toBeInTheDocument()

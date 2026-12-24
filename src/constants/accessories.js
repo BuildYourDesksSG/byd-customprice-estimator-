@@ -21,8 +21,8 @@ export const ACCESSORY_ERGO_CHAIR = 199 // Ergonomic Chair (Ergo 608)
 export const ACCESSORY_FRAME_STABILIZER = 69.9 // #23
 export const ACCESSORY_ANTI_WOBBLE = 14.9 // #24 Anti-Wobble Stabilizer (3D printed)
 
-// Shared new-add-on catalogue (#14, #23, #24). Images: uniform white-bg PNGs.
-export const ADDONS_CATALOG = [
+// Keep the new power accessories together next to the original sockets.
+export const POWER_ADDONS_CATALOG = [
   {
     id: 'wirelessChargingHG41',
     label: 'Wireless Charging Module (HG41)',
@@ -47,6 +47,9 @@ export const ADDONS_CATALOG = [
     image: 'images/accessories/sliding-socket-v3-hg23.webp',
     imageFit: 'contain',
   },
+]
+
+export const OTHER_ADDONS_CATALOG = [
   { id: 'monitorSingle', label: 'Single Monitor Arm', price: ACCESSORY_MONITOR_ARM_SINGLE, image: 'images/accessories/monitor-arm-single.png' },
   { id: 'monitorDual', label: 'Dual Monitor Arm', price: ACCESSORY_MONITOR_ARM_DUAL, image: 'images/accessories/monitor-arm-dual.png' },
   { id: 'cpuMount', label: 'CPU Mount', price: ACCESSORY_CPU_MOUNT, image: 'images/accessories/cpu-mount.png' },
@@ -56,3 +59,6 @@ export const ADDONS_CATALOG = [
   { id: 'frameStabilizer', label: 'Frame Stabilizer', price: ACCESSORY_FRAME_STABILIZER, image: 'images/accessories/frame-stabilizer.png' },
   { id: 'antiWobble', label: 'Anti-Wobble Stabilizer (3D Printed)', price: ACCESSORY_ANTI_WOBBLE, image: 'images/accessories/anti-wobble.png' },
 ]
+
+// Combined catalogue remains the single pricing and quotation source.
+export const ADDONS_CATALOG = [...POWER_ADDONS_CATALOG, ...OTHER_ADDONS_CATALOG]

@@ -30,6 +30,8 @@ import {
   ACCESSORY_RISER_SMALL,
   ACCESSORY_RISER_LARGE,
   ADDONS_CATALOG,
+  POWER_ADDONS_CATALOG,
+  OTHER_ADDONS_CATALOG,
 } from '../../constants/accessories'
 import { fmt, clamp } from '../../utils/helpers'
 import { quantity, quantityLabel } from '../../utils/quantity'
@@ -41,6 +43,7 @@ import PillSelect from '../ui/PillSelect'
 import ColourSwatchGrid from '../ui/ColourSwatchGrid'
 import SolidWoodSelector from '../ui/SolidWoodSelector'
 import CheckOption from '../ui/CheckOption'
+import AddonOptions from '../ui/AddonOptions'
 import PriceRow from '../ui/PriceRow'
 import InfoNotice from '../ui/InfoNotice'
 import MultiGrommetPicker from '../ui/MultiGrommetPicker'
@@ -460,6 +463,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
                 onQuantityChange={setSlidingSocket}
             image='images/accessories/sliding-socket.jpg'
           />
+          <AddonOptions catalog={POWER_ADDONS_CATALOG} addons={addons} setAddons={setAddons} />
           <CheckOption
             label='Castor Wheels Black/White (6pcs)'
             price={ACCESSORY_CASTOR_6PCS}
@@ -487,20 +491,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
                 onQuantityChange={setRiserLarge}
             image='images/accessories/riser-large.jpg'
           />
-          {ADDONS_CATALOG.map((a) => (
-            <CheckOption
-              key={a.id}
-              label={a.label}
-              price={a.price}
-              checked={!!addons[a.id]}
-              onChange={(v) => setAddons((prev) => ({ ...prev, [a.id]: v ? Math.max(1, quantity(prev[a.id])) : 0 }))}
-                  qty={quantity(addons[a.id])}
-                  onQuantityChange={(v) => setAddons((prev) => ({ ...prev, [a.id]: v }))}
-              image={a.image}
-              imageFit={a.imageFit}
-              description={a.description}
-            />
-          ))}
+          <AddonOptions catalog={OTHER_ADDONS_CATALOG} addons={addons} setAddons={setAddons} />
         </div>
       </Card>
 

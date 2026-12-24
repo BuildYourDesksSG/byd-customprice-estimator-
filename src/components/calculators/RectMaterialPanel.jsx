@@ -31,6 +31,8 @@ import {
   ACCESSORY_RISER_SMALL,
   ACCESSORY_RISER_LARGE,
   ADDONS_CATALOG,
+  POWER_ADDONS_CATALOG,
+  OTHER_ADDONS_CATALOG,
 } from '../../constants/accessories'
 import { fmt } from '../../utils/helpers'
 import { quantity, quantityLabel } from '../../utils/quantity'
@@ -41,6 +43,7 @@ import ColourSwatchGrid from '../ui/ColourSwatchGrid'
 import SolidWoodSelector from '../ui/SolidWoodSelector'
 import PillSelect from '../ui/PillSelect'
 import CheckOption from '../ui/CheckOption'
+import AddonOptions from '../ui/AddonOptions'
 import MultiGrommetPicker from '../ui/MultiGrommetPicker'
 import { createGrommets, activeGrommets, grommetCapCost } from '../../utils/grommets'
 import PriceRow from '../ui/PriceRow'
@@ -577,6 +580,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 onQuantityChange={setSlidingSocket}
                 image='images/accessories/sliding-socket.jpg'
               />
+              <AddonOptions catalog={POWER_ADDONS_CATALOG} addons={addons} setAddons={setAddons} />
               <CheckOption
                 label='Castor Wheels Black/White (4pcs)'
                 price={ACCESSORY_CASTOR_4PCS}
@@ -604,20 +608,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 onQuantityChange={setRiserLarge}
                 image='images/accessories/riser-large.jpg'
               />
-              {ADDONS.map((a) => (
-                <CheckOption
-                  key={a.id}
-                  label={a.label}
-                  price={a.price}
-                  checked={!!addons[a.id]}
-                  onChange={(v) => setAddons((prev) => ({ ...prev, [a.id]: v ? Math.max(1, quantity(prev[a.id])) : 0 }))}
-                  qty={quantity(addons[a.id])}
-                  onQuantityChange={(v) => setAddons((prev) => ({ ...prev, [a.id]: v }))}
-                  image={a.image}
-                  imageFit={a.imageFit}
-                  description={a.description}
-                />
-              ))}
+              <AddonOptions catalog={OTHER_ADDONS_CATALOG} addons={addons} setAddons={setAddons} />
             </div>
           </Card>
         </>
