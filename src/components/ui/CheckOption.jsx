@@ -55,8 +55,8 @@ export default function CheckOption({ label, price, checked, onChange, image, im
       {galleryImages.length > 0 ? <button type='button' className='byd-option__image-button'
         aria-label={`Open ${label} image gallery`}
         onClick={(event) => { event.stopPropagation(); setViewerIndex(0) }}
-        style={{ width: 72, height: 48, borderRadius: 8, overflow: 'hidden', padding: 0, cursor: 'zoom-in', background: '#fff', border: `1px solid ${T.border}`, display: 'block' }}>
-        <img src={galleryImages[0]} alt='' width={72} height={48}
+        style={{ width: 72, height: 72, aspectRatio: '1 / 1', borderRadius: 8, overflow: 'hidden', padding: 0, cursor: 'zoom-in', background: '#fff', border: `1px solid ${T.border}`, display: 'block' }}>
+        <img src={galleryImages[0]} alt='' width={72} height={72}
           onError={(e) => { e.currentTarget.style.display = 'none' }}
           style={{ width: '100%', height: '100%', objectFit: imageFit, display: 'block' }} />
       </button> : null}

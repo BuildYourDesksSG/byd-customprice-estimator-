@@ -14,7 +14,7 @@ export default function AddonOptions({ catalog, addons, setAddons }) {
       onQuantityChange={(v) => setAddons((prev) => ({ ...prev, [a.id]: v }))}
       image={a.image ?? a.images?.[0]}
       images={a.images}
-      imageFit={a.imageFit}
+      imageFit={a.imageFit ?? 'contain'}
       description={a.description}
     />
   ))
