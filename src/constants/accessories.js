@@ -64,6 +64,12 @@ export const CLAMP_POWER_SOCKET_CATALOG = [
     description: '3 Sockets + USB A+C + Ext. C',
     price: 89,
     image: 'images/accessories/desk-clamp-power-socket.webp',
+    images: [
+      'images/accessories/desk-clamp-power-socket-black-charge.webp',
+      'images/accessories/desk-clamp-power-socket-white.webp',
+      'images/accessories/desk-clamp-power-socket-tablet.webp',
+      'images/accessories/desk-clamp-power-socket-clamp-detail.webp',
+    ],
     imageFit: 'contain',
   },
 ]
