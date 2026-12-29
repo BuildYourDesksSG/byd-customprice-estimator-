@@ -7,7 +7,7 @@ export const ACCESSORY_RETRACT_SOCKET = 129
 export const ACCESSORY_SLIDING_SOCKET = 149
 export const ACCESSORY_CASTOR_4PCS = 39.9 // standard rectangle desks
 export const ACCESSORY_CASTOR_6PCS = 59.9 // L-shape desks (3-leg base needs 6 wheels)
-export const ACCESSORY_RISER_SMALL = 69 // 600×200×120mm
+export const ACCESSORY_RISER_SMALL = 69 // 800×200×120mm
 export const ACCESSORY_RISER_LARGE = 89 // 1000×200×120mm
 
 // 🔴 New Add-Ons (#14, #23, #24). Images expected as white-bg PNGs in
@@ -73,7 +73,7 @@ export const OTHER_ADDONS_CATALOG = [
   { id: 'monitorDual', label: 'Dual Monitor Arm', price: ACCESSORY_MONITOR_ARM_DUAL, image: 'images/accessories/monitor-arm-dual.webp' },
   { id: 'cpuMount', label: 'CPU Mount', price: ACCESSORY_CPU_MOUNT, image: 'images/accessories/cpu-mount.png' },
   { id: 'cableOrganiser', label: 'Cable Organiser Pack', price: ACCESSORY_CABLE_ORGANISER, image: 'images/accessories/cable-organiser.webp' },
-  { id: 'warranty', label: 'Extended Warranty (3+2 Yrs)', price: ACCESSORY_WARRANTY, image: 'images/accessories/warranty.png' },
+  { id: 'warranty', label: 'Extended Warranty (3+2 Yrs)', price: ACCESSORY_WARRANTY, image: 'images/accessories/warranty.webp' },
   { id: 'ergoChair', label: 'Ergonomic Chair (Ergo 608)', price: ACCESSORY_ERGO_CHAIR, image: 'images/accessories/ergo-chair.webp' },
   { id: 'frameStabilizer', label: 'Frame Stabilizer', price: ACCESSORY_FRAME_STABILIZER, image: 'images/accessories/frame-stabilizer.png' },
   { id: 'antiWobble', label: 'Anti-Wobble Stabilizer (3D Printed)', price: ACCESSORY_ANTI_WOBBLE, image: 'images/accessories/anti-wobble.webp' },
