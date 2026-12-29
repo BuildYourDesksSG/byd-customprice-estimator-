@@ -105,22 +105,48 @@ body {
   overflow-x: hidden;
 }
 
-/* Product quantities: desktop stays on one row; small screens use an orderly second row. */
+/* Product quantities: compact two-row layout on phones, with the image and label together. */
 .byd-option__qty-input::-webkit-inner-spin-button,
 .byd-option__qty-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .byd-option__qty-button:disabled { opacity: .4; cursor: not-allowed !important; }
 @media (max-width: 620px) {
   .byd-option--quantity {
-    grid-template-columns: minmax(0, 1fr) auto !important;
     column-gap: 10px !important;
     row-gap: 8px !important;
+    align-items: center !important;
   }
-  .byd-option--quantity .byd-option__label-group { grid-column: 1 / -1; }
-  .byd-option--quantity .byd-option__quantity { grid-column: 1; grid-row: 2; justify-self: end; }
-  .byd-option--quantity .byd-option__price { grid-column: 2; grid-row: 2; justify-self: end; }
-  .byd-option--quantity .byd-option__label-group { gap: 8px !important; }
+  .byd-option--quantity.byd-option--image {
+    grid-template-columns: 56px minmax(110px, 1fr) max-content !important;
+  }
+  .byd-option--quantity.byd-option--image .byd-option__image-button {
+    grid-column: 1;
+    grid-row: 1;
+    width: 56px !important;
+    height: 56px !important;
+  }
+  .byd-option--quantity.byd-option--image .byd-option__label-group {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    gap: 8px !important;
+  }
+  .byd-option--quantity.byd-option--image .byd-option__quantity {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+  .byd-option--quantity.byd-option--image .byd-option__price {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+  }
+  .byd-option--quantity:not(.byd-option--image) {
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+  }
+  .byd-option--quantity:not(.byd-option--image) .byd-option__label-group { grid-column: 1; grid-row: 1; }
+  .byd-option--quantity:not(.byd-option--image) .byd-option__quantity { grid-column: 2; grid-row: 1; justify-self: end; }
+  .byd-option--quantity:not(.byd-option--image) .byd-option__price { grid-column: 3; grid-row: 1; justify-self: end; }
   .byd-option--quantity .byd-option__label { overflow-wrap: anywhere; }
-  .byd-option--quantity img { width: 52px !important; height: 42px !important; }
+  .byd-option--image .byd-option__image-button img { width: 100% !important; height: 100% !important; object-fit: contain !important; }
 }
 
 /* BYD Price Estimator — compact MDF edge styles, preserving full source illustrations. */
