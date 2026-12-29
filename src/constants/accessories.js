@@ -52,7 +52,7 @@ export const POWER_ADDONS_CATALOG = [
 export const CLAMP_POWER_SOCKET_CATALOG = [
   {
     id: 'deskClampPowerSocket',
-    label: 'Desk Clamp Power Socket',
+    label: 'Desk Clamp Power Socket Black/White/Grey',
     description: '3 Sockets + USB A+C + Ext. C',
     price: 89,
     image: 'images/accessories/desk-clamp-power-socket.webp',
