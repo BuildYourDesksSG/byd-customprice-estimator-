@@ -70,9 +70,9 @@ export const CLAMP_POWER_SOCKET_CATALOG = [
 
 export const OTHER_ADDONS_CATALOG = [
   { id: 'monitorSingle', label: 'Single Monitor Arm', price: ACCESSORY_MONITOR_ARM_SINGLE, image: 'images/accessories/monitor-arm-single.png' },
-  { id: 'monitorDual', label: 'Dual Monitor Arm', price: ACCESSORY_MONITOR_ARM_DUAL, image: 'images/accessories/monitor-arm-dual.png' },
+  { id: 'monitorDual', label: 'Dual Monitor Arm', price: ACCESSORY_MONITOR_ARM_DUAL, image: 'images/accessories/monitor-arm-dual.webp' },
   { id: 'cpuMount', label: 'CPU Mount', price: ACCESSORY_CPU_MOUNT, image: 'images/accessories/cpu-mount.png' },
-  { id: 'cableOrganiser', label: 'Cable Organiser Pack', price: ACCESSORY_CABLE_ORGANISER, image: 'images/accessories/cable-organiser.png' },
+  { id: 'cableOrganiser', label: 'Cable Organiser Pack', price: ACCESSORY_CABLE_ORGANISER, image: 'images/accessories/cable-organiser.webp' },
   { id: 'warranty', label: 'Extended Warranty (3+2 Yrs)', price: ACCESSORY_WARRANTY, image: 'images/accessories/warranty.png' },
   { id: 'ergoChair', label: 'Ergonomic Chair (Ergo 608)', price: ACCESSORY_ERGO_CHAIR, image: 'images/accessories/ergo-chair.png' },
   { id: 'frameStabilizer', label: 'Frame Stabilizer', price: ACCESSORY_FRAME_STABILIZER, image: 'images/accessories/frame-stabilizer.png' },
