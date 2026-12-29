@@ -32,6 +32,14 @@ export const POWER_ADDONS_CATALOG = [
     imageFit: 'contain',
   },
   {
+    id: 'embeddedRoundSocket',
+    label: 'Embedded Round Socket Black/White',
+    description: '1 Sockets + USB A+C + Ext. C',
+    price: 69,
+    image: 'images/accessories/embedded-round-socket.webp',
+    imageFit: 'contain',
+  },
+  {
     id: 'slidingSocketV2HG13',
     label: 'Sliding Socket v.2 (HG-008) White/Grey/Black',
     description: 'Wireless Charging + 3 sockets + USB A+C',
