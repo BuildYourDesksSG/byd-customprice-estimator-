@@ -41,7 +41,7 @@ export const POWER_ADDONS_CATALOG = [
   },
   {
     id: 'slidingSocketV3HG23',
-    label: 'Sliding Socket v.3 (HG23) 3 colors',
+    label: 'Sliding Socket v.3 (HG23) Silver/Grey/Black',
     description: '3 sockets + USB A+C',
     price: 99,
     image: 'images/accessories/sliding-socket-v3-hg23.webp',
