@@ -9,6 +9,7 @@ vi.mock('react-to-print', () => ({ useReactToPrint: () => vi.fn() }))
 // Explicit customer-approved values, independent of the catalogue.
 const products = [
   { id: 'wirelessChargingHG41', label: 'Wireless Charging Module (HG41)', description: '15W with 1.5m wire extension', price: 49, image: 'images/accessories/wireless-charging-hg41.webp' },
+  { id: 'embeddedRoundSocket', label: 'Embedded Round Socket Black/White', description: '1 Sockets + USB A+C + Ext. C', price: 69, image: 'images/accessories/embedded-round-socket.webp' },
   { id: 'slidingSocketV2HG13', label: 'Sliding Socket v.2 (HG-008) White/Grey/Black', description: 'Wireless Charging + 3 sockets + USB A+C', price: 129, image: 'images/accessories/sliding-socket-v2-hg13.webp' },
   { id: 'slidingSocketV3HG23', label: 'Sliding Socket v.3 (HG23) Silver/Grey/Black', description: '3 sockets + USB A+C', price: 99, image: 'images/accessories/sliding-socket-v3-hg23.webp' },
 ]
@@ -63,14 +64,14 @@ describe('December 24 power accessories', () => {
       expect(qtyField(label)).toHaveValue(1)
       expect(option(label)).toHaveAttribute('aria-checked', 'true')
     }
-    expect(total(totalLabel) - base).toBeCloseTo(277)
+    expect(total(totalLabel) - base).toBeCloseTo(346)
 
     fireEvent.click(screen.getByRole('button', { name: 'Increase ' + products[0].label + ' quantity', exact: true }))
-    expect(total(totalLabel) - base).toBeCloseTo(326)
+    expect(total(totalLabel) - base).toBeCloseTo(395)
     fireEvent.change(qtyField(products[1].label), { target: { value: '3' } })
-    expect(total(totalLabel) - base).toBeCloseTo(584)
+    expect(total(totalLabel) - base).toBeCloseTo(533)
     fireEvent.click(option(products[2].label))
-    expect(total(totalLabel) - base).toBeCloseTo(485)
+    expect(total(totalLabel) - base).toBeCloseTo(404)
     expect(qtyField(products[2].label)).toHaveValue(0)
     expect(estimate(products[2].label + ' × 1')).toBeUndefined()
     fireEvent.click(option(products[2].label))
@@ -79,7 +80,7 @@ describe('December 24 power accessories', () => {
     // Quantity and accessory price must also be carried through to the PDF.
     fireEvent.click(screen.getByRole('button', { name: 'Print / Save as PDF' }))
     const pdf = within(container.querySelector('.byd-print-spec'))
-    const counts = [2, 3, 1]
+    const counts = [2, 3, 1, 1]
     products.forEach(({label, price}, i) => {
       const line = pdf.getByText(label + ' × ' + counts[i])
       expect(line.nextElementSibling).toHaveTextContent(priceText(price * counts[i]))
