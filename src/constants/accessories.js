@@ -33,7 +33,7 @@ export const POWER_ADDONS_CATALOG = [
   },
   {
     id: 'slidingSocketV2HG13',
-    label: 'Sliding Socket v.2 (HG-008) · 3 colors',
+    label: 'Sliding Socket v.2 (HG-008) Black/White/Grey',
     description: 'Wireless Charging + 3 sockets + USB A+C',
     price: 129,
     image: 'images/accessories/sliding-socket-v2-hg13.webp',
