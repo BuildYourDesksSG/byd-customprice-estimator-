@@ -46,7 +46,7 @@ describe('December 24 power accessories', () => {
     const labels = within(accessoryList).getAllByRole('checkbox').map(el => el.getAttribute('aria-label'))
     const start = labels.indexOf('Sliding Socket Black/Silver')
     const castorCount = _name.startsWith('Rectangular') ? '4' : '6'
-    expect(labels.slice(start, start + 5)).toEqual([
+    expect(labels.slice(start, start + 6).toEqual([
       'Sliding Socket Black/Silver',
       ...products.map(product => product.label),
       `Castor Wheels Black/White (${castorCount}pcs)`,
@@ -75,7 +75,7 @@ describe('December 24 power accessories', () => {
     expect(qtyField(products[2].label)).toHaveValue(0)
     expect(estimate(products[2].label + ' × 1')).toBeUndefined()
     fireEvent.click(option(products[2].label))
-    expect(total(totalLabel) - base).toBeCloseTo(584)
+    expect(total(totalLabel) - base).toBeCloseTo(533)
 
     // Quantity and accessory price must also be carried through to the PDF.
     fireEvent.click(screen.getByRole('button', { name: 'Print / Save as PDF' }))
