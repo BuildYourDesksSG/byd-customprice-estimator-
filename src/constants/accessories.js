@@ -49,6 +49,17 @@ export const POWER_ADDONS_CATALOG = [
   },
 ]
 
+export const CLAMP_POWER_SOCKET_CATALOG = [
+  {
+    id: 'deskClampPowerSocket',
+    label: 'Desk Clamp Power Socket',
+    description: '3 Sockets + USB A+C + Ext. C',
+    price: 89,
+    image: 'images/accessories/desk-clamp-power-socket.webp',
+    imageFit: 'contain',
+  },
+]
+
 export const OTHER_ADDONS_CATALOG = [
   { id: 'monitorSingle', label: 'Single Monitor Arm', price: ACCESSORY_MONITOR_ARM_SINGLE, image: 'images/accessories/monitor-arm-single.png' },
   { id: 'monitorDual', label: 'Dual Monitor Arm', price: ACCESSORY_MONITOR_ARM_DUAL, image: 'images/accessories/monitor-arm-dual.png' },
