@@ -9,7 +9,7 @@ vi.mock('react-to-print', () => ({ useReactToPrint: () => vi.fn() }))
 // Explicit customer-approved values, independent of the catalogue.
 const products = [
   { id: 'wirelessChargingHG41', label: 'Wireless Charging Module (HG41)', description: '15W with 1.5m wire extension', price: 49, image: 'images/accessories/wireless-charging-hg41.webp' },
-  { id: 'slidingSocketV2HG13', label: 'Sliding Socket v.2 (HG-008) Black/White/Grey', description: 'Wireless Charging + 3 sockets + USB A+C', price: 129, image: 'images/accessories/sliding-socket-v2-hg13.webp' },
+  { id: 'slidingSocketV2HG13', label: 'Sliding Socket v.2 (HG-008) White/Grey/Black', description: 'Wireless Charging + 3 sockets + USB A+C', price: 129, image: 'images/accessories/sliding-socket-v2-hg13.webp' },
   { id: 'slidingSocketV3HG23', label: 'Sliding Socket v.3 (HG23) Silver/Grey/Black', description: '3 sockets + USB A+C', price: 99, image: 'images/accessories/sliding-socket-v3-hg23.webp' },
 ]
 
