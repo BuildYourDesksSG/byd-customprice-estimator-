@@ -1,12 +1,25 @@
-import { useId } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { T } from '../../constants/tokens'
 import { fmt } from '../../utils/helpers'
 import { quantity } from '../../utils/quantity'
 
 // One shared option row for grommet caps and accessories. Keep the existing
 // brand checkbox and card treatment; quantity is independent of card clicks.
-export default function CheckOption({ label, price, checked, onChange, image, imageFit = 'cover', description, qty, onQuantityChange, disabled = false, disabledReason }) {
+export default function CheckOption({ label, price, checked, onChange, image, images, imageFit = 'cover', description, qty, onQuantityChange, disabled = false, disabledReason }) {
   const hasQuantity = typeof onQuantityChange === 'function'
+  const galleryImages = Array.isArray(images) && images.length ? images : image ? [image] : []
+  const [viewerIndex, setViewerIndex] = useState(null)
+  const galleryOpen = viewerIndex !== null
+  useEffect(() => {
+    if (!galleryOpen) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setViewerIndex(null)
+      if (event.key === 'ArrowLeft') setViewerIndex((index) => (index - 1 + galleryImages.length) % galleryImages.length)
+      if (event.key === 'ArrowRight') setViewerIndex((index) => (index + 1) % galleryImages.length)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [galleryOpen, galleryImages.length])
   const reasonId = useId()
   const descriptionId = description ? reasonId + '-description' : undefined
   const describedBy = [descriptionId, disabled && disabledReason ? reasonId : undefined].filter(Boolean).join(' ') || undefined
@@ -32,20 +45,25 @@ export default function CheckOption({ label, price, checked, onChange, image, im
 
   return (
     <div className={`byd-option${hasQuantity ? ' byd-option--quantity' : ''}${disabled ? ' byd-option--disabled' : ''}`} style={{
-      display: 'grid', gridTemplateColumns: hasQuantity ? 'minmax(0, 1fr) auto auto' : 'minmax(0, 1fr) auto',
+      display: 'grid', gridTemplateColumns: `${galleryImages.length ? '72px ' : ''}minmax(0, 1fr) ${hasQuantity ? 'auto auto' : 'auto'}`,
       gap: 12, alignItems: 'center', minWidth: 0,
-      padding: image ? '6px 12px 6px 6px' : '13px 16px', borderRadius: 12,
+      padding: galleryImages.length ? '6px 12px 6px 6px' : '13px 16px', borderRadius: 12,
       border: `1.5px solid ${selected ? '#C8551F' : T.border}`,
       background: disabled ? '#f2f2f2' : selected ? T.brandTint : T.bg, transition: 'all 0.15s',
       filter: disabled ? 'grayscale(1)' : undefined, opacity: disabled ? 0.72 : undefined,
     }}>
+      {galleryImages.length > 0 ? <button type='button' className='byd-option__image-button'
+        aria-label={`Open ${label} image gallery`}
+        onClick={(event) => { event.stopPropagation(); setViewerIndex(0) }}
+        style={{ width: 72, height: 48, borderRadius: 8, overflow: 'hidden', padding: 0, cursor: 'zoom-in', background: '#fff', border: `1px solid ${T.border}`, display: 'block' }}>
+        <img src={galleryImages[0]} alt='' width={72} height={48}
+          onError={(e) => { e.currentTarget.style.display = 'none' }}
+          style={{ width: '100%', height: '100%', objectFit: imageFit, display: 'block' }} />
+      </button> : null}
       <div className='byd-option__label-group' role='checkbox' aria-checked={selected} aria-label={label} aria-disabled={disabled || undefined} aria-describedby={describedBy} tabIndex={disabled ? -1 : 0}
         onClick={toggle}
         onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle() } }}
         style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, cursor: disabled ? 'not-allowed' : 'pointer' }}>
-        {image ? <img src={image} alt='' width={72} height={48}
-          onError={(e) => { e.currentTarget.style.display = 'none' }}
-          style={{ width: 72, height: 48, borderRadius: 8, objectFit: imageFit, background: imageFit === 'contain' ? '#fff' : undefined, flexShrink: 0, border: `1px solid ${T.border}` }} /> : null}
         {checkbox}
         <span className='byd-option__label' style={{ fontSize: 13.5, color: T.text, fontWeight: 500, fontFamily: T.font, minWidth: 0 }}>
           {label}{hasQuantity ? <span style={{ color: T.textMute, marginLeft: 5 }}>({count})</span> : null}
@@ -73,8 +91,43 @@ export default function CheckOption({ label, price, checked, onChange, image, im
         fontFamily: T.font, whiteSpace: 'nowrap', textAlign: 'right', minWidth: 56 }}>
         +{fmt(price)}
       </span>
+      {galleryOpen ? (
+        <div role='presentation' onClick={() => setViewerIndex(null)} style={{
+          position: 'fixed', inset: 0, zIndex: 1200, background: 'rgba(0,0,0,0.78)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
+        }}>
+          <div role='dialog' aria-modal='true' aria-label={`${label} image gallery`}
+            onClick={(event) => event.stopPropagation()}
+            style={{ position: 'relative', width: 'min(960px, 96vw)', maxHeight: '94vh', borderRadius: 14,
+              background: '#fff', padding: 14, boxSizing: 'border-box', display: 'flex',
+              flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+            <button type='button' aria-label='Close image viewer' onClick={() => setViewerIndex(null)}
+              style={{ position: 'absolute', top: 8, right: 8, zIndex: 2, width: 36, height: 36,
+                border: 'none', borderRadius: 18, background: 'rgba(35,35,35,0.75)', color: '#fff',
+                fontSize: 24, lineHeight: 1, cursor: 'pointer' }}>×</button>
+            <img src={galleryImages[viewerIndex]} alt={label}
+              style={{ width: '100%', maxHeight: 'calc(94vh - 68px)', objectFit: 'contain', display: 'block' }} />
+            {galleryImages.length > 1 ? (
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18 }}>
+                <button type='button' aria-label='Previous image'
+                  onClick={() => setViewerIndex((viewerIndex - 1 + galleryImages.length) % galleryImages.length)}
+                  style={viewerNavButton}>‹</button>
+                <span aria-live='polite' style={{ color: T.text, fontSize: 13 }}>{viewerIndex + 1} / {galleryImages.length}</span>
+                <button type='button' aria-label='Next image'
+                  onClick={() => setViewerIndex((viewerIndex + 1) % galleryImages.length)}
+                  style={viewerNavButton}>›</button>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
     </div>
   )
+}
+
+const viewerNavButton = {
+  width: 36, height: 36, border: `1px solid ${T.border}`, borderRadius: 18,
+  background: T.bg, color: T.text, fontSize: 24, lineHeight: 1, cursor: 'pointer',
 }
 
 const qtyButtonStyle = {
