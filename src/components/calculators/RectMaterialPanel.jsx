@@ -607,7 +607,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 onChange={(v) => setRiserSmall(v ? Math.max(1, quantity(riserSmall)) : 0)}
                 qty={quantity(riserSmall)}
                 onQuantityChange={setRiserSmall}
-                image='images/accessories/riser-small.jpg'
+                image='images/accessories/riser-small.webp'
               />
               <CheckOption
                 label='Desk Top Riser Walnut (1000×200×120mm)'
@@ -616,7 +616,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 onChange={(v) => setRiserLarge(v ? Math.max(1, quantity(riserLarge)) : 0)}
                 qty={quantity(riserLarge)}
                 onQuantityChange={setRiserLarge}
-                image='images/accessories/riser-large.jpg'
+                image='images/accessories/riser-large.webp'
               />
               <AddonOptions catalog={OTHER_ADDONS_CATALOG} addons={addons} setAddons={setAddons} />
             </div>
