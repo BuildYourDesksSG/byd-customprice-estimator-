@@ -74,9 +74,9 @@ export const OTHER_ADDONS_CATALOG = [
   { id: 'cpuMount', label: 'CPU Mount', price: ACCESSORY_CPU_MOUNT, image: 'images/accessories/cpu-mount.png' },
   { id: 'cableOrganiser', label: 'Cable Organiser Pack', price: ACCESSORY_CABLE_ORGANISER, image: 'images/accessories/cable-organiser.webp' },
   { id: 'warranty', label: 'Extended Warranty (3+2 Yrs)', price: ACCESSORY_WARRANTY, image: 'images/accessories/warranty.png' },
-  { id: 'ergoChair', label: 'Ergonomic Chair (Ergo 608)', price: ACCESSORY_ERGO_CHAIR, image: 'images/accessories/ergo-chair.png' },
+  { id: 'ergoChair', label: 'Ergonomic Chair (Ergo 608)', price: ACCESSORY_ERGO_CHAIR, image: 'images/accessories/ergo-chair.webp' },
   { id: 'frameStabilizer', label: 'Frame Stabilizer', price: ACCESSORY_FRAME_STABILIZER, image: 'images/accessories/frame-stabilizer.png' },
-  { id: 'antiWobble', label: 'Anti-Wobble Stabilizer (3D Printed)', price: ACCESSORY_ANTI_WOBBLE, image: 'images/accessories/anti-wobble.png' },
+  { id: 'antiWobble', label: 'Anti-Wobble Stabilizer (3D Printed)', price: ACCESSORY_ANTI_WOBBLE, image: 'images/accessories/anti-wobble.webp' },
 ]
 
 // Combined catalogue remains the single pricing and quotation source.
