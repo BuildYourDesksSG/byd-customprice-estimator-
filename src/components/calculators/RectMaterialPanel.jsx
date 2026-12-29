@@ -32,6 +32,7 @@ import {
   ACCESSORY_RISER_LARGE,
   ADDONS_CATALOG,
   POWER_ADDONS_CATALOG,
+  CLAMP_POWER_SOCKET_CATALOG,
   OTHER_ADDONS_CATALOG,
 } from '../../constants/accessories'
 import { fmt } from '../../utils/helpers'
@@ -569,6 +570,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 onQuantityChange={setDrawer}
                 image='images/accessories/slim-drawer.jpg'
               />
+              <AddonOptions catalog={CLAMP_POWER_SOCKET_CATALOG} addons={addons} setAddons={setAddons} />
               <CheckOption
                 label='Retractable Socket Black/White'
                 price={ACCESSORY_RETRACT_SOCKET}
