@@ -558,6 +558,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 qty={quantity(cableTray)}
                 onQuantityChange={setCableTray}
                 image='images/accessories/cable-tray.jpg'
+                images={['images/accessories/cable-tray-black-installation.webp', 'images/accessories/cable-tray-white-installation.webp']}
               />
               <CheckOption
                 label='Slim Drawer Black/White'

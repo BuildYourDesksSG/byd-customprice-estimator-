@@ -7,7 +7,7 @@ import { quantity } from '../../utils/quantity'
 // brand checkbox and card treatment; quantity is independent of card clicks.
 export default function CheckOption({ label, price, checked, onChange, image, images, imageFit = 'contain', description, qty, onQuantityChange, disabled = false, disabledReason }) {
   const hasQuantity = typeof onQuantityChange === 'function'
-  const galleryImages = Array.isArray(images) && images.length ? images : image ? [image] : []
+  const galleryImages = [...(image ? [image] : []), ...(Array.isArray(images) ? images : [])].filter((src, index, all) => src && all.indexOf(src) === index)
   const [viewerIndex, setViewerIndex] = useState(null)
   const galleryOpen = viewerIndex !== null
   useEffect(() => {
