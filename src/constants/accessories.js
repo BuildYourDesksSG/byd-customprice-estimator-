@@ -72,4 +72,4 @@ export const OTHER_ADDONS_CATALOG = [
 ]
 
 // Combined catalogue remains the single pricing and quotation source.
-export const ADDONS_CATALOG = [...POWER_ADDONS_CATALOG, ...OTHER_ADDONS_CATALOG]
+export const ADDONS_CATALOG = [...POWER_ADDONS_CATALOG, ...CLAMP_POWER_SOCKET_CATALOG, ...OTHER_ADDONS_CATALOG]
