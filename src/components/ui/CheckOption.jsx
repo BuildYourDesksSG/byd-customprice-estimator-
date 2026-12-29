@@ -5,7 +5,7 @@ import { quantity } from '../../utils/quantity'
 
 // One shared option row for grommet caps and accessories. Keep the existing
 // brand checkbox and card treatment; quantity is independent of card clicks.
-export default function CheckOption({ label, price, checked, onChange, image, images, imageFit = 'cover', description, qty, onQuantityChange, disabled = false, disabledReason }) {
+export default function CheckOption({ label, price, checked, onChange, image, images, imageFit = 'contain', description, qty, onQuantityChange, disabled = false, disabledReason }) {
   const hasQuantity = typeof onQuantityChange === 'function'
   const galleryImages = Array.isArray(images) && images.length ? images : image ? [image] : []
   const [viewerIndex, setViewerIndex] = useState(null)
