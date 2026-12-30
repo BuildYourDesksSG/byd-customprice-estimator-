@@ -190,20 +190,21 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
                 <strong>Black walnut colour coating</strong>
               </div>
             </div>
-            {expandedImageIndex !== null && (
-              <div className='byd-slab-image-viewer' role='presentation' onClick={() => setExpandedImageIndex(null)}>
-                <section className='byd-slab-image-viewer-panel' role='dialog' aria-modal='true' aria-label={SLAB_IMAGES[expandedImageIndex].name} onClick={event => event.stopPropagation()}>
-                  <button type='button' className='byd-slab-image-viewer-close' aria-label='Close enlarged image' onClick={() => setExpandedImageIndex(null)}>×</button>
-                  <img className='byd-slab-image-viewer-photo' src={SLAB_IMAGES[expandedImageIndex].image} alt={SLAB_IMAGES[expandedImageIndex].name} />
-                  <div className='byd-slab-image-viewer-footer'>
-                    <button type='button' aria-label='Previous image' onClick={() => setExpandedImageIndex(index => (index - 1 + SLAB_IMAGES.length) % SLAB_IMAGES.length)}>‹</button>
-                    <span>{SLAB_IMAGES[expandedImageIndex].name} · {expandedImageIndex + 1} / {SLAB_IMAGES.length}</span>
-                    <button type='button' aria-label='Next image' onClick={() => setExpandedImageIndex(index => (index + 1) % SLAB_IMAGES.length)}>›</button>
-                  </div>
-                </section>
-              </div>
-            )}
+
           </section>
+          {expandedImageIndex !== null && (
+            <div className='byd-slab-image-viewer' role='presentation' onClick={() => setExpandedImageIndex(null)}>
+              <section className='byd-slab-image-viewer-panel' role='dialog' aria-modal='true' aria-label={SLAB_IMAGES[expandedImageIndex].name} onClick={event => event.stopPropagation()}>
+                <button type='button' className='byd-slab-image-viewer-close' aria-label='Close enlarged image' onClick={() => setExpandedImageIndex(null)}>×</button>
+                <img className='byd-slab-image-viewer-photo' src={SLAB_IMAGES[expandedImageIndex].image} alt={SLAB_IMAGES[expandedImageIndex].name} />
+                <div className='byd-slab-image-viewer-footer'>
+                  <button type='button' aria-label='Previous image' onClick={() => setExpandedImageIndex(index => (index - 1 + SLAB_IMAGES.length) % SLAB_IMAGES.length)}>‹</button>
+                  <span>{SLAB_IMAGES[expandedImageIndex].name} · {expandedImageIndex + 1} / {SLAB_IMAGES.length}</span>
+                  <button type='button' aria-label='Next image' onClick={() => setExpandedImageIndex(index => (index + 1) % SLAB_IMAGES.length)}>›</button>
+                </div>
+              </section>
+            </div>
+          )}
         </div>
       )}
     </div>
