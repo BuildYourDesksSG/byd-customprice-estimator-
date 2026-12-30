@@ -41,7 +41,7 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [singleSlabInfoOpen, expandedImageIndex]
+  }, [singleSlabInfoOpen, expandedImageIndex])
 
   const showDetails = (wood) => (
     <div className='byd-wood-details' aria-live='polite'>
