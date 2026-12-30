@@ -38,6 +38,7 @@ import { fmt, clamp } from '../../utils/helpers'
 import { parseManualFramePrice } from '../../utils/framePricing'
 import { quantity, quantityLabel } from '../../utils/quantity'
 import Card from '../ui/Card'
+import CollapsibleSection from '../ui/CollapsibleSection'
 import SpecSheet, { PAGE_STYLE } from '../SpecSheet'
 import SectionLabel from '../ui/SectionLabel'
 import RangeSlider from '../ui/RangeSlider'
@@ -72,6 +73,8 @@ export default function LShapeMaterialPanel({ materialKey }) {
   const [colour, setColour] = useState(colours[0].id)
   const [edgeStyle, setEdgeStyle] = useState(WOOD_EDGE_STYLES[0].id)
   const [grommets, setGrommets] = useState(createGrommets)
+  const [grommetSectionOpen, setGrommetSectionOpen] = useState(true)
+  const [addonsSectionOpen, setAddonsSectionOpen] = useState(true)
   const [assembly, setAssembly] = useState(false)
   const [cableTray, setCableTray] = useState(0)
   const [drawerQuantity, setDrawer] = useState(0)
@@ -410,10 +413,9 @@ export default function LShapeMaterialPanel({ materialKey }) {
       )}
 
       {/* Grommet Hole Cut-out */}
-      <Card>
-        <SectionLabel>Grommet Add-ons</SectionLabel>
+      <CollapsibleSection title='Grommet Add-ons' id='lshape-grommet-options' expanded={grommetSectionOpen} onToggle={() => setGrommetSectionOpen(open => !open)}>
         <MultiGrommetPicker grommets={grommets} setGrommets={setGrommets} />
-      </Card>
+      </CollapsibleSection>
 
       {/* Assembly */}
       <Card>
@@ -431,7 +433,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
       </Card>
 
       {/* Add-Ons */}
-      <Card>
+      <CollapsibleSection title='Add-Ons' id='lshape-addon-options' expanded={addonsSectionOpen} onToggle={() => setAddonsSectionOpen(open => !open)}>
         <SectionLabel>Add-Ons</SectionLabel>
         <div style={{ display: 'grid', gap: 10 }}>
           <CheckOption
@@ -504,7 +506,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
           />
           <AddonOptions catalog={OTHER_ADDONS_CATALOG} addons={addons} setAddons={setAddons} />
         </div>
-      </Card>
+      </CollapsibleSection>
 
       {/* Estimate */}
       {isPrinting && canQuote && (
