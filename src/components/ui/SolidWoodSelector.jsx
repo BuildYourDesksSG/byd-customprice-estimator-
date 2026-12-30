@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import SectionToggleIcon from './SectionToggleIcon'
 
 const EDGE_OPTIONS = [
   { name: 'Slab Edge 01 - Pebble Edge', image: '/images/solid-slab/edge-01-pebble.webp' },
@@ -84,7 +85,7 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
                   aria-controls={`byd-wood-panel-${group.id}`}
                   onClick={() => setOpenGroups(prev => ({ ...prev, [group.id]: !prev[group.id] }))}
                 >
-                  <span className='byd-wood-group-chevron' aria-hidden='true'>{isOpen ? '−' : '+'}</span>
+                  <SectionToggleIcon expanded={isOpen} />
                 </button>
               </div>
             ) : (
@@ -97,7 +98,7 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
               >
                 <span className='byd-wood-heading-title' role='heading' aria-level='3'>{group.title}</span>
                 <span className='byd-wood-group-note'>Lowest price first</span>
-                <span className='byd-wood-group-chevron' aria-hidden='true'>{isOpen ? '−' : '+'}</span>
+                <SectionToggleIcon expanded={isOpen} />
               </button>
             )}
             {isOpen && (
