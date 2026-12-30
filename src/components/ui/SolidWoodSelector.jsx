@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react'
 
-const EDGE_SLOTS = Array.from({ length: 6 }, (_, index) => index + 1)
+const EDGE_OPTIONS = [
+  { name: 'Slab Edge 01 - Pebble Edge', image: '/images/solid-slab/edge-01-pebble.webp' },
+  { name: 'Slab Edge 02 - Classic Square Edge', image: '/images/solid-slab/edge-02-classic-square.webp' },
+  { name: 'Slab Edge 03 - Soft Round Edge', image: '/images/solid-slab/edge-03-soft-round.webp' },
+  { name: 'Slab Edge 04 - Natural Edge', image: '/images/solid-slab/edge-04-natural.webp' },
+  { name: 'Slab Edge 05 - Dining Edge', image: '/images/solid-slab/edge-05-dining.webp' },
+  { name: 'Slab Edge 06 - Cloud Edge', image: '/images/solid-slab/edge-06-cloud.webp' },
+]
 
 export default function SolidWoodSelector({ colours, selected, onSelect }) {
   const [openGroups, setOpenGroups] = useState({ 'side-jointed': true, 'single-slab': true })
@@ -140,21 +147,21 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
             </p>
             <h3>Available edge options</h3>
             <div className='byd-slab-edge-placeholders'>
-              {EDGE_SLOTS.map(number => (
-                <div className='byd-slab-placeholder-card' key={number}>
-                  <div className='byd-slab-placeholder-image' aria-hidden='true'>Image to come</div>
-                  <strong>Edge option {number}</strong>
+              {EDGE_OPTIONS.map(edge => (
+                <div className='byd-slab-placeholder-card' key={edge.name}>
+                  <img className='byd-slab-example-image' src={edge.image} alt={edge.name} loading='lazy' />
+                  <strong>{edge.name}</strong>
                 </div>
               ))}
             </div>
             <h3>Suar wood colour</h3>
             <div className='byd-slab-colour-placeholders'>
               <div className='byd-slab-placeholder-card'>
-                <div className='byd-slab-placeholder-image' aria-hidden='true'>Photo to come</div>
+                <img className='byd-slab-example-image' src='/images/solid-slab/suar-natural.png' alt='Natural Suar wood colour' loading='lazy' />
                 <strong>Natural Suar</strong>
               </div>
               <div className='byd-slab-placeholder-card'>
-                <div className='byd-slab-placeholder-image' aria-hidden='true'>Photo to come</div>
+                <img className='byd-slab-example-image' src='/images/solid-slab/suar-black-walnut-coated.png' alt='Suar wood with black walnut colour coating' loading='lazy' />
                 <strong>Suar with black walnut colour coating</strong>
               </div>
             </div>
