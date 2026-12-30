@@ -1,5 +1,6 @@
 import Card from './Card'
 import SectionLabel from './SectionLabel'
+import SectionToggleIcon from './SectionToggleIcon'
 
 export default function CollapsibleSection({ title, id, expanded, onToggle, children }) {
   return (
@@ -12,7 +13,7 @@ export default function CollapsibleSection({ title, id, expanded, onToggle, chil
         onClick={onToggle}
       >
         <span className='byd-collapsible-section-label'><SectionLabel>{title}</SectionLabel></span>
-        <span className='byd-collapsible-section-icon' aria-hidden='true'>{expanded ? '−' : '+'}</span>
+        <SectionToggleIcon expanded={expanded} />
       </button>
       <div id={id} hidden={!expanded}>
         {children}
