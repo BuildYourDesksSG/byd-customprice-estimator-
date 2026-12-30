@@ -234,6 +234,8 @@ body {
 .byd-slab-colour-placeholders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .byd-slab-placeholder-card { min-width: 0; padding: 8px; border: 1px solid #e5ded2; border-radius: 10px; background: #faf6f0; text-align: center; }
 .byd-slab-placeholder-image { display: grid; min-height: 92px; place-items: center; border: 1px dashed #cbbcae; border-radius: 7px; background: #fff; color: #7b6a5d; font-size: 11px; }
+.byd-slab-example-image { display: block; width: 100%; height: 145px; object-fit: cover; border-radius: 7px; background: #fff; }
+.byd-slab-colour-placeholders .byd-slab-example-image { height: 200px; }
 .byd-slab-placeholder-card strong { display: block; margin-top: 7px; font-size: 12px; line-height: 1.35; }
 .byd-slab-info-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #f1ede7; color: #3a2a20; font-size: 23px; line-height: 1; cursor: pointer; }
 
@@ -274,4 +276,6 @@ body {
   .byd-slab-edge-placeholders { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .byd-slab-colour-placeholders { gap: 8px; }
   .byd-slab-placeholder-image { min-height: 78px; }
+  .byd-slab-example-image { height: 125px; }
+  .byd-slab-colour-placeholders .byd-slab-example-image { height: 160px; }
 }
