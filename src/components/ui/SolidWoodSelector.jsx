@@ -9,9 +9,16 @@ const EDGE_OPTIONS = [
   { name: 'Slab Edge 06 - Cloud Edge', image: '/images/solid-slab/edge-06-cloud.webp' },
 ]
 
+const SUAR_IMAGES = [
+  { name: 'Natural Suar', image: '/images/solid-slab/suar-natural.webp' },
+  { name: 'Black walnut colour coating', image: '/images/solid-slab/suar-black-walnut.webp' },
+]
+const SLAB_IMAGES = [...EDGE_OPTIONS, ...SUAR_IMAGES]
+
 export default function SolidWoodSelector({ colours, selected, onSelect }) {
   const [openGroups, setOpenGroups] = useState({ 'side-jointed': true, 'single-slab': true })
   const [singleSlabInfoOpen, setSingleSlabInfoOpen] = useState(false)
+  const [expandedImageIndex, setExpandedImageIndex] = useState(null)
   const current = colours.find(wood => wood.id === selected)
   const groups = [
     { id: 'side-jointed', title: 'Side-Jointed Solid Wood' },
@@ -21,11 +28,20 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
   useEffect(() => {
     if (!singleSlabInfoOpen) return undefined
     const onKeyDown = event => {
-      if (event.key === 'Escape') setSingleSlabInfoOpen(false)
+      if (event.key === 'Escape') {
+        if (expandedImageIndex !== null) setExpandedImageIndex(null)
+        else setSingleSlabInfoOpen(false)
+      }
+      if (expandedImageIndex !== null && event.key === 'ArrowRight') {
+        setExpandedImageIndex(index => (index + 1) % SLAB_IMAGES.length)
+      }
+      if (expandedImageIndex !== null && event.key === 'ArrowLeft') {
+        setExpandedImageIndex(index => (index - 1 + SLAB_IMAGES.length) % SLAB_IMAGES.length)
+      }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [singleSlabInfoOpen])
+  }, [singleSlabInfoOpen, expandedImageIndex]
 
   const showDetails = (wood) => (
     <div className='byd-wood-details' aria-live='polite'>
@@ -149,7 +165,9 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
             <div className='byd-slab-edge-placeholders'>
               {EDGE_OPTIONS.map(edge => (
                 <div className='byd-slab-placeholder-card' key={edge.name}>
-                  <img className='byd-slab-example-image' src={edge.image} alt={edge.name} loading='lazy' />
+                  <button type='button' className='byd-slab-image-trigger' aria-label={`View ${edge.name} larger`} onClick={() => setExpandedImageIndex(SLAB_IMAGES.findIndex(image => image.image === edge.image))}>
+                    <img className='byd-slab-example-image' src={edge.image} alt={edge.name} loading='lazy' />
+                  </button>
                   <strong>{edge.name}</strong>
                 </div>
               ))}
@@ -160,14 +178,31 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
             </p>
             <div className='byd-slab-colour-placeholders'>
               <div className='byd-slab-placeholder-card'>
-                <img className='byd-slab-example-image' src='/images/solid-slab/suar-natural.webp' alt='Natural Suar wood colour' loading='lazy' />
+                <button type='button' className='byd-slab-image-trigger' aria-label='View Natural Suar larger' onClick={() => setExpandedImageIndex(SLAB_IMAGES.findIndex(image => image.image === SUAR_IMAGES[0].image))}>
+                  <img className='byd-slab-example-image' src={SUAR_IMAGES[0].image} alt='Natural Suar wood colour' loading='lazy' />
+                </button>
                 <strong>Natural Suar</strong>
               </div>
               <div className='byd-slab-placeholder-card'>
-                <img className='byd-slab-example-image' src='/images/solid-slab/suar-black-walnut.webp' alt='Suar wood painted to a colour close to black walnut' loading='lazy' />
+                <button type='button' className='byd-slab-image-trigger' aria-label='View Suar with black walnut colour coating larger' onClick={() => setExpandedImageIndex(SLAB_IMAGES.findIndex(image => image.image === SUAR_IMAGES[1].image))}>
+                  <img className='byd-slab-example-image' src={SUAR_IMAGES[1].image} alt='Suar wood painted to a colour close to black walnut' loading='lazy' />
+                </button>
                 <strong>Black walnut colour coating</strong>
               </div>
             </div>
+            {expandedImageIndex !== null && (
+              <div className='byd-slab-image-viewer' role='presentation' onClick={() => setExpandedImageIndex(null)}>
+                <section className='byd-slab-image-viewer-panel' role='dialog' aria-modal='true' aria-label={SLAB_IMAGES[expandedImageIndex].name} onClick={event => event.stopPropagation()}>
+                  <button type='button' className='byd-slab-image-viewer-close' aria-label='Close enlarged image' onClick={() => setExpandedImageIndex(null)}>×</button>
+                  <img className='byd-slab-image-viewer-photo' src={SLAB_IMAGES[expandedImageIndex].image} alt={SLAB_IMAGES[expandedImageIndex].name} />
+                  <div className='byd-slab-image-viewer-footer'>
+                    <button type='button' aria-label='Previous image' onClick={() => setExpandedImageIndex(index => (index - 1 + SLAB_IMAGES.length) % SLAB_IMAGES.length)}>‹</button>
+                    <span>{SLAB_IMAGES[expandedImageIndex].name} · {expandedImageIndex + 1} / {SLAB_IMAGES.length}</span>
+                    <button type='button' aria-label='Next image' onClick={() => setExpandedImageIndex(index => (index + 1) % SLAB_IMAGES.length)}>›</button>
+                  </div>
+                </section>
+              </div>
+            )}
           </section>
         </div>
       )}
