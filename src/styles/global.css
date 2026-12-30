@@ -189,6 +189,36 @@ body {
 /* Solid wood: the supplied BYD Wood Matte catalogue, within the quote card. */
 .byd-wood-selector { display: grid; gap: 24px; color: #1c0d06; }
 .byd-wood-group { min-width: 0; }
+
+.byd-wood-group-toggle {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.byd-wood-group-toggle:focus-visible {
+  outline: 2px solid #6b4530;
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+.byd-wood-group-note { margin-left: auto; }
+.byd-wood-group-heading > .byd-wood-group-chevron {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d9cdbe;
+  border-radius: 50%;
+  color: #624938;
+  font-size: 19px;
+  line-height: 1;
+}
+.byd-wood-group-content { margin-top: 12px; }
 .byd-wood-group-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
 .byd-wood-group-heading h3 { font-size: 13px; line-height: 1.35; font-weight: 700; text-transform: uppercase; color: #624938; }
 .byd-wood-group-heading > span { font-size: 11px; color: #6b6258; text-align: right; }
