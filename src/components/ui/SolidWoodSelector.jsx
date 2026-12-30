@@ -157,11 +157,11 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
             <h3>Suar wood colour</h3>
             <div className='byd-slab-colour-placeholders'>
               <div className='byd-slab-placeholder-card'>
-                <img className='byd-slab-example-image' src='/images/solid-slab/suar-natural.png' alt='Natural Suar wood colour' loading='lazy' />
+                <div className='byd-slab-placeholder-image' aria-hidden='true'>Photo to come</div>
                 <strong>Natural Suar</strong>
               </div>
               <div className='byd-slab-placeholder-card'>
-                <img className='byd-slab-example-image' src='/images/solid-slab/suar-black-walnut-coated.png' alt='Suar wood with black walnut colour coating' loading='lazy' />
+                <div className='byd-slab-placeholder-image' aria-hidden='true'>Photo to come</div>
                 <strong>Suar with black walnut colour coating</strong>
               </div>
             </div>
