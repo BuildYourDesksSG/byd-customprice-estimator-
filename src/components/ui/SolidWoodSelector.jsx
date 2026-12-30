@@ -1,12 +1,24 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+
+const EDGE_SLOTS = Array.from({ length: 6 }, (_, index) => index + 1)
 
 export default function SolidWoodSelector({ colours, selected, onSelect }) {
   const [openGroups, setOpenGroups] = useState({ 'side-jointed': true, 'single-slab': true })
+  const [singleSlabInfoOpen, setSingleSlabInfoOpen] = useState(false)
   const current = colours.find(wood => wood.id === selected)
   const groups = [
     { id: 'side-jointed', title: 'Side-Jointed Solid Wood' },
     { id: 'single-slab', title: 'Single-Slab Solid Wood' },
   ]
+
+  useEffect(() => {
+    if (!singleSlabInfoOpen) return undefined
+    const onKeyDown = event => {
+      if (event.key === 'Escape') setSingleSlabInfoOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [singleSlabInfoOpen])
 
   const showDetails = (wood) => (
     <div className='byd-wood-details' aria-live='polite'>
@@ -27,20 +39,45 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
       {groups.map(group => {
         const options = colours.filter(wood => wood.category === group.id)
         if (!options.length) return null
+        const isOpen = Boolean(openGroups[group.id])
         return (
           <section key={group.id} className='byd-wood-group' aria-label={group.title}>
-            <button
-              type='button'
-              className='byd-wood-group-heading byd-wood-group-toggle'
-              aria-expanded={Boolean(openGroups[group.id])}
-              aria-controls={`byd-wood-panel-${group.id}`}
-              onClick={() => setOpenGroups(prev => ({ ...prev, [group.id]: !prev[group.id] }))}
-            >
-              <h3>{group.title}</h3>
-              {group.id === 'side-jointed' && <span className='byd-wood-group-note'>Lowest price first</span>}
-              <span className='byd-wood-group-chevron' aria-hidden='true'>{openGroups[group.id] ? '−' : '+'}</span>
-            </button>
-            {openGroups[group.id] && (
+            {group.id === 'single-slab' ? (
+              <div className='byd-wood-group-heading'>
+                <button
+                  type='button'
+                  className='byd-wood-info-trigger'
+                  aria-haspopup='dialog'
+                  onClick={() => setSingleSlabInfoOpen(true)}
+                >
+                  <span className='byd-wood-heading-title' role='heading' aria-level='3'>{group.title}</span>
+                  <span className='byd-wood-info-mark' aria-hidden='true'>i</span>
+                </button>
+                <button
+                  type='button'
+                  className='byd-wood-group-chevron-button'
+                  aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${group.title}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`byd-wood-panel-${group.id}`}
+                  onClick={() => setOpenGroups(prev => ({ ...prev, [group.id]: !prev[group.id] }))}
+                >
+                  <span className='byd-wood-group-chevron' aria-hidden='true'>{isOpen ? '−' : '+'}</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                type='button'
+                className='byd-wood-group-heading byd-wood-group-toggle'
+                aria-expanded={isOpen}
+                aria-controls={`byd-wood-panel-${group.id}`}
+                onClick={() => setOpenGroups(prev => ({ ...prev, [group.id]: !prev[group.id] }))}
+              >
+                <span className='byd-wood-heading-title' role='heading' aria-level='3'>{group.title}</span>
+                <span className='byd-wood-group-note'>Lowest price first</span>
+                <span className='byd-wood-group-chevron' aria-hidden='true'>{isOpen ? '−' : '+'}</span>
+              </button>
+            )}
+            {isOpen && (
               <div id={`byd-wood-panel-${group.id}`} className='byd-wood-group-content'>
                 <div className={`byd-wood-grid byd-wood-grid--${group.id}`}>
                   {options.map(wood => {
@@ -76,6 +113,54 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
         <p>All solid wood can dent, scratch or show marks from impact or pressure.</p>
       </div>
 
+      {singleSlabInfoOpen && (
+        <div
+          className='byd-slab-info-backdrop'
+          role='presentation'
+          onClick={() => setSingleSlabInfoOpen(false)}
+        >
+          <section
+            className='byd-slab-info-dialog'
+            role='dialog'
+            aria-modal='true'
+            aria-labelledby='byd-slab-info-title'
+            onClick={event => event.stopPropagation()}
+          >
+            <button
+              type='button'
+              className='byd-slab-info-close'
+              aria-label='Close single-slab information'
+              onClick={() => setSingleSlabInfoOpen(false)}
+            >×</button>
+            <h2 id='byd-slab-info-title'>Single-Slab Solid Wood</h2>
+            <p className='byd-slab-info-copy'>
+              The thickness of a single slab ranges from 55–70 mm, with 6 different possible edge options.
+              We will select a few sizes that are close to your desired size for your consideration.
+              Usually, the thickness and size cannot be exact to your requirements. Extra cutting will incur a fee of $100.
+            </p>
+            <h3>Available edge options</h3>
+            <div className='byd-slab-edge-placeholders'>
+              {EDGE_SLOTS.map(number => (
+                <div className='byd-slab-placeholder-card' key={number}>
+                  <div className='byd-slab-placeholder-image' aria-hidden='true'>Image to come</div>
+                  <strong>Edge option {number}</strong>
+                </div>
+              ))}
+            </div>
+            <h3>Suar wood colour</h3>
+            <div className='byd-slab-colour-placeholders'>
+              <div className='byd-slab-placeholder-card'>
+                <div className='byd-slab-placeholder-image' aria-hidden='true'>Photo to come</div>
+                <strong>Natural Suar</strong>
+              </div>
+              <div className='byd-slab-placeholder-card'>
+                <div className='byd-slab-placeholder-image' aria-hidden='true'>Photo to come</div>
+                <strong>Suar with black walnut colour coating</strong>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   )
 }
