@@ -39,6 +39,7 @@ import { fmt } from '../../utils/helpers'
 import { parseManualFramePrice } from '../../utils/framePricing'
 import { quantity, quantityLabel } from '../../utils/quantity'
 import Card from '../ui/Card'
+import CollapsibleSection from '../ui/CollapsibleSection'
 import SectionLabel from '../ui/SectionLabel'
 import RangeSlider from '../ui/RangeSlider'
 import ManualFramePriceInput from '../ui/ManualFramePriceInput'
@@ -155,6 +156,8 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
   const [assembly, setAssembly] = useState(false)
   // Independently configurable circle and rectangular grommet holes and caps.
   const [grommets, setGrommets] = useState(createGrommets)
+  const [grommetSectionOpen, setGrommetSectionOpen] = useState(true)
+  const [addonsSectionOpen, setAddonsSectionOpen] = useState(true)
   const [cableTray, setCableTray] = useState(0)
   const [drawerQuantity, setDrawer] = useState(0)
   const [retractSocket, setRetractSocket] = useState(0)
@@ -532,10 +535,9 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
       {/* Grommet + Accessories */}
       {!tooShort && !tooLong && depthOk && (
         <>
-          <Card>
-            <SectionLabel>Grommet Add-ons</SectionLabel>
+          <CollapsibleSection title='Grommet Add-ons' id='rect-grommet-options' expanded={grommetSectionOpen} onToggle={() => setGrommetSectionOpen(open => !open)}>
             <MultiGrommetPicker grommets={grommets} setGrommets={setGrommets} />
-          </Card>
+          </CollapsibleSection>
 
           <Card>
             <SectionLabel>Assembly</SectionLabel>
@@ -547,7 +549,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
             />
           </Card>
 
-          <Card>
+          <CollapsibleSection title='Add-Ons' id='rect-addon-options' expanded={addonsSectionOpen} onToggle={() => setAddonsSectionOpen(open => !open)}>
             <SectionLabel>Add-Ons</SectionLabel>
             <div style={{ display: 'grid', gap: 10 }}>
               <CheckOption
@@ -620,7 +622,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
               />
               <AddonOptions catalog={OTHER_ADDONS_CATALOG} addons={addons} setAddons={setAddons} />
             </div>
-          </Card>
+          </CollapsibleSection>
         </>
       )}
 
