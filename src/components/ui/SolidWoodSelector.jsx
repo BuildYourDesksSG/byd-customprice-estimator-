@@ -155,14 +155,17 @@ export default function SolidWoodSelector({ colours, selected, onSelect }) {
               ))}
             </div>
             <h3>Suar wood colour</h3>
+            <p className='byd-slab-info-copy byd-slab-colour-copy'>
+              Suar wood can be painted to a colour close to black walnut for an additional $50.
+            </p>
             <div className='byd-slab-colour-placeholders'>
               <div className='byd-slab-placeholder-card'>
-                <div className='byd-slab-placeholder-image' aria-hidden='true'>Photo to come</div>
+                <img className='byd-slab-example-image' src='/images/solid-slab/suar-natural.webp' alt='Natural Suar wood colour' loading='lazy' />
                 <strong>Natural Suar</strong>
               </div>
               <div className='byd-slab-placeholder-card'>
-                <div className='byd-slab-placeholder-image' aria-hidden='true'>Photo to come</div>
-                <strong>Suar with black walnut colour coating</strong>
+                <img className='byd-slab-example-image' src='/images/solid-slab/suar-black-walnut.webp' alt='Suar wood painted to a colour close to black walnut' loading='lazy' />
+                <strong>Black walnut colour coating</strong>
               </div>
             </div>
           </section>
