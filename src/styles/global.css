@@ -207,18 +207,36 @@ body {
 }
 .byd-collapsible-section-label { min-width: 0; }
 .byd-collapsible-section-label > div { margin-bottom: 0 !important; }
-.byd-collapsible-section-icon {
-  flex: 0 0 28px;
-  width: 28px;
-  height: 28px;
+.byd-section-toggle-icon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
   border: 1px solid #d9cdbe;
   border-radius: 50%;
+  background: #faf7f2;
   color: #624938;
-  font-size: 19px;
-  line-height: 1;
+  transition: background-color .18s ease, border-color .18s ease;
 }
+.byd-section-toggle-icon svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .2s ease;
+}
+.byd-section-toggle-icon--expanded svg { transform: rotate(180deg); }
+.byd-collapsible-section-heading:hover .byd-section-toggle-icon,
+.byd-wood-group-chevron-button:hover .byd-section-toggle-icon {
+  background: #f1ebe1;
+  border-color: #cbbcae;
+}
+.byd-wood-group-heading { align-items: center; }
 
 /* Solid wood: the supplied BYD Wood Matte catalogue, within the quote card. */
 .byd-wood-selector { display: grid; gap: 24px; color: #1c0d06; }
@@ -240,18 +258,7 @@ body {
   border-radius: 5px;
 }
 .byd-wood-group-note { margin-left: auto; }
-.byd-wood-group-heading > .byd-wood-group-chevron {
-  flex: 0 0 28px;
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #d9cdbe;
-  border-radius: 50%;
-  color: #624938;
-  font-size: 19px;
-  line-height: 1;
-}
+
 .byd-wood-group-content { margin-top: 12px; }
 .byd-wood-group-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
 .byd-wood-heading-title { font-size: 13px; line-height: 1.35; font-weight: 700; text-transform: uppercase; color: #624938; }
