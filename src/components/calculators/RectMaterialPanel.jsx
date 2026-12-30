@@ -227,11 +227,11 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
     quantity(riserLarge) * ACCESSORY_RISER_LARGE +
     ADDONS.reduce((sum, a) => sum + quantity(addons[a.id]) * a.price, 0)
 
-  // Single slabs are priced per linear metre; side-jointed and MDF per m².
+  // Solid wood and MDF tabletop rates are priced per m².
   const selectedWood = isSpecies ? colours.find(option => option.id === colour) : undefined
   const rate = isSpecies ? (selectedWood?.rate ?? 0) : TOP_RATE
   const rateUnit = selectedWood?.unit ?? 'm²'
-  const isSingleSlab = rateUnit === 'm'
+  const isSingleSlab = selectedWood?.category === 'single-slab'
   const edges = isSingleSlab ? SINGLE_SLAB_EDGE_STYLES : standardEdges
   const edge = isSingleSlab ? slabEdge : standardEdge
   const setEdge = isSingleSlab ? setSlabEdge : setStandardEdge
@@ -244,10 +244,10 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
     const frame = effectiveMotor === 'custom' ? { ...RECT_CUSTOM_FRAME, price: customFramePrice } : RECT_FRAMES[effectiveMotor]
     if (!frame) return null
     const area = (length / 100) * (depth / 100)
-    const topPrice = (isSingleSlab ? chargeLength : area) * rate
+    const topPrice = area * rate
     const total = frame.price === null ? null : frame.price + topPrice + assemblyFee + grommetCost + accCost
     return { frame, area, topPrice, total }
-  }, [length, depth, rate, isSingleSlab, chargeLength, tooShort, tooLong, depthOk, assemblyFee, grommetCost, accCost, effectiveMotor, customFramePrice])
+  }, [length, depth, rate, tooShort, tooLong, depthOk, assemblyFee, grommetCost, accCost, effectiveMotor, customFramePrice])
 
   const colourName = colours.find((c) => c.id === colour)?.name ?? colour
   const edgeName = edges.find((e) => e.id === edge)?.label ?? edge
@@ -651,9 +651,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 muted
               />
               <PriceRow
-                label={isSingleSlab
-                  ? `Table top — length (${chargeLength.toFixed(2)} m × $${rate.toLocaleString('en-SG')}/m)`
-                  : `Table top — net area (${result.area.toFixed(2)} m² × $${rate}/m²)`}
+                label={`Table top — net area (${result.area.toFixed(2)} m² × ${rate.toLocaleString('en-SG')}/m²)`}
                 value={fmt(result.topPrice)}
                 muted
               />
