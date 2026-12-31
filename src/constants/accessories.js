@@ -25,7 +25,7 @@ export const ACCESSORY_ANTI_WOBBLE = 14.9 // #24 Anti-Wobble Stabilizer (3D prin
 export const POWER_ADDONS_CATALOG = [
   {
     id: 'wirelessChargingHG41',
-    label: 'Wireless Charging Module (HG41)',
+    label: 'Wireless Charging Module (WLWX) White/Grey/Black',
     description: '15W with 1.5m wire extension',
     price: 49,
     image: 'images/accessories/wireless-charging-hg41.webp',
@@ -33,7 +33,7 @@ export const POWER_ADDONS_CATALOG = [
   },
   {
     id: 'embeddedRoundSocket',
-    label: 'Embedded Round Socket Black/White',
+    label: 'Embedded Round Socket (YPYX) Black/White',
     description: '1 Sockets + USB A+C + Ext. C',
     price: 69,
     image: 'images/accessories/embedded-round-socket.webp',
@@ -41,7 +41,7 @@ export const POWER_ADDONS_CATALOG = [
   },
   {
     id: 'slidingSocketV2HG13',
-    label: 'Sliding Socket v.2 (HG-008) White/Grey/Black',
+    label: 'Sliding Socket v.2 (WLHG) White/Grey/Black',
     description: 'Wireless Charging + 3 sockets + USB A+C',
     price: 129,
     image: 'images/accessories/sliding-socket-v2-hg13.webp',
@@ -60,7 +60,7 @@ export const POWER_ADDONS_CATALOG = [
 export const CLAMP_POWER_SOCKET_CATALOG = [
   {
     id: 'deskClampPowerSocket',
-    label: 'Desk Clamp Power Socket Black/White/Grey',
+    label: 'Desk Clamp Power Socket (YPFX) Black/White/Grey',
     description: '3 Sockets + USB A+C + Ext. C',
     price: 89,
     image: 'images/accessories/desk-clamp-power-socket.webp',
