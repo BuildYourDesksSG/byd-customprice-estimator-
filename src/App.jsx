@@ -81,6 +81,12 @@ export default function App() {
         <TypeSelector types={TYPES} activeId={type} onSelect={setType} />
       </div>
 
+      <nav className='byd-section-nav' aria-label='Quote builder sections'>
+        <a href={type === 'rect' ? '#rect-desk' : '#lshape-desk'}><span>01</span> Desk</a>
+        <a href={type === 'rect' ? '#rect-options' : '#lshape-options'}><span>02</span> Options</a>
+        <a href={type === 'rect' ? '#rect-estimate' : '#lshape-estimate'}><span>03</span> Estimate</a>
+      </nav>
+
       {/* Active calculator */}
       {type === 'rect' && <RectCalculator />}
       {type === 'lshape' && <LShapeCalculator />}
