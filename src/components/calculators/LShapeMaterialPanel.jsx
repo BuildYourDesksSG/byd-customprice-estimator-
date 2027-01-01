@@ -74,7 +74,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
   const [edgeStyle, setEdgeStyle] = useState(WOOD_EDGE_STYLES[0].id)
   const [grommets, setGrommets] = useState(createGrommets)
   const [grommetSectionOpen, setGrommetSectionOpen] = useState(false)
-  const [addonsSectionOpen, setAddonsSectionOpen] = useState(true)
+  const [addonsSectionOpen, setAddonsSectionOpen] = useState(false)
   const [assembly, setAssembly] = useState(false)
   const [cableTray, setCableTray] = useState(0)
   const [drawerQuantity, setDrawer] = useState(0)
@@ -130,6 +130,8 @@ export default function LShapeMaterialPanel({ materialKey }) {
   const canQuote = mfcColourValid && framePriceValid
 
   const rate = isSpecies ? SOLID_WOOD_SPECIES.find((s) => s.id === colour)?.rate || 0 : spec.rate
+  const selectedAddonCount = [cableTray, drawer, retractSocket, slidingSocket, castors, riserSmall, riserLarge].reduce((sum, value) => sum + quantity(value), 0) + ADDONS_CATALOG.reduce((sum, item) => sum + quantity(addons[item.id]), 0)
+
   const assemblyFee = assembly
     ? materialKey === 'solid'
       ? ASSEMBLY_TWO_PERSON
@@ -433,7 +435,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
       </Card>
 
       {/* Add-Ons */}
-      <CollapsibleSection title='Add-Ons' id='lshape-addon-options' expanded={addonsSectionOpen} onToggle={() => setAddonsSectionOpen(open => !open)}>
+      <CollapsibleSection title='Add-Ons' subtitle={selectedAddonCount ? `${selectedAddonCount} selected` : 'Optional accessories'} id='lshape-addon-options' expanded={addonsSectionOpen} onToggle={() => setAddonsSectionOpen(open => !open)}>
         <SectionLabel>Add-Ons</SectionLabel>
         <div style={{ display: 'grid', gap: 10 }}>
           <CheckOption
