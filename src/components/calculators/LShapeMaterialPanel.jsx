@@ -218,6 +218,14 @@ export default function LShapeMaterialPanel({ materialKey }) {
 
   return (
     <div style={{ display: 'grid', gap: 20 }}>
+      {result && <div className='byd-sticky-quote' role='status' aria-live='polite'>
+        <div className='byd-sticky-quote__copy'>
+          <span className='byd-sticky-quote__eyebrow'>Live estimate</span>
+          <span className='byd-sticky-quote__hint'>Updates as you configure your desk</span>
+        </div>
+        <strong className='byd-sticky-quote__value'>{framePriceValid ? fmt(result.total) : 'Enter frame price'}</strong>
+        <a className='byd-sticky-quote__link' href='#lshape-estimate'>View breakdown ↓</a>
+      </div>}
       {/* Main Side (L1) */}
       <Card>
         <SectionLabel>Main Side (L1)</SectionLabel>
@@ -518,7 +526,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
           </div>
         </div>
       )}
-      <Card style={{ background: T.bgAlt }}>
+      <Card id='lshape-estimate' className='byd-estimate-card' style={{ background: T.bgAlt }}>
         <SectionLabel>Your Estimate</SectionLabel>
         {isMfc && (
           <>
