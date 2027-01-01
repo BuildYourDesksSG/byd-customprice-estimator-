@@ -14,11 +14,16 @@ export default function LShapeCalculator() {
           const m = LSHAPE_MATERIALS[k]
           const active = material === k
           return (
-            <div
+            <button
+              type='button'
+              aria-pressed={active}
               key={k}
               onClick={() => setMaterial(k)}
               style={{
                 cursor: 'pointer',
+                width: '100%',
+                fontFamily: 'inherit',
+                color: 'inherit',
                 textAlign: 'center',
                 padding: '14px 10px',
                 borderRadius: 12,
@@ -32,7 +37,7 @@ export default function LShapeCalculator() {
                 {m.label}
               </div>
               <div style={{ fontSize: 11, color: T.textMute, marginTop: 2 }}>{m.tag}</div>
-            </div>
+            </button>
           )
         })}
       </div>
