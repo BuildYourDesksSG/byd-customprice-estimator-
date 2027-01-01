@@ -156,7 +156,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
   const [assembly, setAssembly] = useState(false)
   // Independently configurable circle and rectangular grommet holes and caps.
   const [grommets, setGrommets] = useState(createGrommets)
-  const [grommetSectionOpen, setGrommetSectionOpen] = useState(true)
+  const [grommetSectionOpen, setGrommetSectionOpen] = useState(false)
   const [addonsSectionOpen, setAddonsSectionOpen] = useState(true)
   const [cableTray, setCableTray] = useState(0)
   const [drawerQuantity, setDrawer] = useState(0)
@@ -659,11 +659,12 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
             </>
             {assembly && (
               <PriceRow
-                label='Assembly Service (incl. free cable tray)'
+                label='Assembly Service'
                 value={fmt(ASSEMBLY_STANDARD)}
                 muted
               />
             )}
+            {assembly && <PriceRow label='Cable Tray included with assembly' value='Free' muted />}
             {activeGrommets(grommets).map((config) => (
               <div key={config.type + config.size}>
                 <PriceRow label={`${config.type} hole cut-out × ${quantity(config.quantity)} (${config.size}, ${config.position})`} value='Free' muted />
@@ -673,7 +674,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 )}
               </div>
             ))}
-            {quantity(cableTray) > 0 && <PriceRow label={quantityLabel('Cable Tray', cableTray)} value={fmt(ACCESSORY_CABLE_TRAY * quantity(cableTray))} muted />}
+            {quantity(cableTray) > 0 && <PriceRow label={quantityLabel(assembly ? 'Additional Cable Tray' : 'Cable Tray', cableTray)} value={fmt(ACCESSORY_CABLE_TRAY * quantity(cableTray))} muted />}
             {quantity(drawer) > 0 && <PriceRow label={quantityLabel('Slim Drawer', drawer)} value={fmt(ACCESSORY_DRAWER * quantity(drawer))} muted />}
             {quantity(retractSocket) > 0 && (
               <PriceRow label={quantityLabel('Retractable Socket', retractSocket)} value={fmt(ACCESSORY_RETRACT_SOCKET * quantity(retractSocket))} muted />
