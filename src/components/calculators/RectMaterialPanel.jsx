@@ -651,7 +651,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 muted
               />
               <PriceRow
-                label={`Table top — net area (${result.area.toFixed(2)} m² × ${rate.toLocaleString('en-SG')}/m²)`}
+                label={`Table top — net area (${result.area.toFixed(2)} m² × $${rate.toLocaleString('en-SG')}/m²)`}
                 value={fmt(result.topPrice)}
                 muted
               />
