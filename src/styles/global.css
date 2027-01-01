@@ -411,3 +411,44 @@ body {
   .byd-sticky-quote__value { font-size: 20px; }
   .byd-sticky-quote__link { grid-column: 1 / -1; justify-self: stretch; text-align: center; padding: 8px; }
 }
+
+
+/* Jump navigation for the three main quote steps. */
+.byd-section-nav {
+  position: sticky;
+  top: 10px;
+  z-index: 55;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 7px;
+  margin: 14px 0 18px;
+  padding: 6px;
+  border: 1px solid #e6ddd1;
+  border-radius: 14px;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 5px 18px rgba(57,39,25,.08);
+  backdrop-filter: blur(10px);
+}
+.byd-section-nav a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  color: #584536;
+  font: 600 12px/1.2 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  text-decoration: none;
+  transition: color .16s ease, background-color .16s ease;
+}
+.byd-section-nav a:hover { background: #f4ece3; color: #9a4f26; }
+.byd-section-nav a span { color: #aa8870; font-size: 10px; font-variant-numeric: tabular-nums; }
+#rect-desk, #lshape-desk, #rect-options, #lshape-options, #rect-estimate, #lshape-estimate { scroll-margin-top: 118px; }
+.byd-sticky-quote { top: 61px; }
+@media (max-width: 620px) {
+  .byd-section-nav { top: 5px; margin: 10px 0 12px; gap: 4px; padding: 5px; }
+  .byd-section-nav a { min-height: 34px; gap: 5px; padding: 6px 4px; font-size: 11px; }
+  .byd-section-nav a span { font-size: 9px; }
+  .byd-sticky-quote { top: 51px; }
+}
