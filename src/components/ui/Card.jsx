@@ -1,9 +1,10 @@
 import { T } from '../../constants/tokens'
 
-export default function Card({ children, style = {} }) {
+export default function Card({ children, style = {}, className = '', id }) {
   return (
     <div
-      className='byd-card'
+      id={id}
+      className={`byd-card ${className}`.trim()}
       style={{
         background: T.bgCard,
         border: `1px solid ${T.border}`,
