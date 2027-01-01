@@ -56,7 +56,7 @@ export default function CheckOption({ label, price, checked, onChange, image, im
         aria-label={`Open ${label} image gallery`}
         onClick={(event) => { event.stopPropagation(); setViewerIndex(0) }}
         style={{ width: 72, height: 72, aspectRatio: '1 / 1', borderRadius: 8, overflow: 'hidden', padding: 0, cursor: 'zoom-in', background: '#fff', border: `1px solid ${T.border}`, display: 'block' }}>
-        <img src={galleryImages[0]} alt='' width={72} height={72}
+        <img src={galleryImages[0]} alt='' width={72} height={72} loading='lazy' decoding='async'
           onError={(e) => { e.currentTarget.style.display = 'none' }}
           style={{ width: '100%', height: '100%', objectFit: imageFit, display: 'block' }} />
       </button> : null}
@@ -72,7 +72,7 @@ export default function CheckOption({ label, price, checked, onChange, image, im
         </span>
       </div>
 
-      {hasQuantity ? <div className='byd-option__quantity' role='group' aria-label={`${label} quantity`} style={{
+      {hasQuantity ? <div className='byd-option__meta'><div className='byd-option__quantity' role='group' aria-label={`${label} quantity`} style={{
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5, whiteSpace: 'nowrap',
       }}>
         <button className='byd-option__qty-button' type='button' aria-label={`Decrease ${label} quantity`}
@@ -85,12 +85,10 @@ export default function CheckOption({ label, price, checked, onChange, image, im
             background: T.bgCard, color: T.text, cursor: disabled ? 'not-allowed' : undefined, MozAppearance: 'textfield', appearance: 'textfield' }} />
         <button className='byd-option__qty-button' type='button' aria-label={`Increase ${label} quantity`}
           disabled={disabled || count >= 99} onClick={() => setCount(count + 1)} style={disabled ? { ...qtyButtonStyle, cursor: 'not-allowed' } : qtyButtonStyle}>+</button>
-      </div> : null}
-
       <span className='byd-option__price' style={{ fontSize: 13, color: T.brand, fontWeight: 600,
         fontFamily: T.font, whiteSpace: 'nowrap', textAlign: 'right', minWidth: 56 }}>
         +{fmt(price)}
-      </span>
+      </span></div> : null}
       {galleryOpen ? (
         <div role='presentation' onClick={() => setViewerIndex(null)} style={{
           position: 'fixed', inset: 0, zIndex: 1200, background: 'rgba(0,0,0,0.78)',
