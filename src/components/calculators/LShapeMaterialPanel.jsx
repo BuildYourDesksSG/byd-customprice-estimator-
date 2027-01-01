@@ -73,7 +73,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
   const [colour, setColour] = useState(colours[0].id)
   const [edgeStyle, setEdgeStyle] = useState(WOOD_EDGE_STYLES[0].id)
   const [grommets, setGrommets] = useState(createGrommets)
-  const [grommetSectionOpen, setGrommetSectionOpen] = useState(true)
+  const [grommetSectionOpen, setGrommetSectionOpen] = useState(false)
   const [addonsSectionOpen, setAddonsSectionOpen] = useState(true)
   const [assembly, setAssembly] = useState(false)
   const [cableTray, setCableTray] = useState(0)
@@ -554,22 +554,19 @@ export default function LShapeMaterialPanel({ materialKey }) {
         <PriceRow label='Delivery' value='Free' muted />
         {assembly && (
           <PriceRow
-            label={
-              materialKey === 'solid'
-                ? 'Assembly (2 technicians)'
-                : 'Assembly Service (incl. free cable tray)'
-            }
+            label={materialKey === 'solid' ? 'Assembly (2 technicians)' : 'Assembly Service'}
             value={fmt(assemblyFee)}
             muted
           />
         )}
+        {assembly && materialKey !== 'solid' && <PriceRow label='Cable Tray included with assembly' value='Free' muted />}
         {activeGrommets(grommets).map(g => <div key={g.type + g.size}>
           <PriceRow label={`${g.type} hole cut-out × ${quantity(g.quantity)} (${g.size}, ${g.position})`} value='Free' muted />
           {quantity(g.capQuantity) > 0 && <PriceRow
             label={quantityLabel(`${g.type} ${g.size} grommet cap (${g.colour})`, g.capQuantity)}
             value={fmt(grommetAddonPrice(g.type, g.size, g.colour) * quantity(g.capQuantity))} muted />}
         </div>)}
-        {quantity(cableTray) > 0 && <PriceRow label={quantityLabel('Cable Tray', cableTray)} value={fmt(ACCESSORY_CABLE_TRAY * quantity(cableTray))} muted />}
+        {quantity(cableTray) > 0 && <PriceRow label={quantityLabel(assembly ? 'Additional Cable Tray' : 'Cable Tray', cableTray)} value={fmt(ACCESSORY_CABLE_TRAY * quantity(cableTray))} muted />}
         {quantity(drawer) > 0 && <PriceRow label={quantityLabel('Slim Drawer', drawer)} value={fmt(ACCESSORY_DRAWER * quantity(drawer))} muted />}
         {quantity(retractSocket) > 0 && (
           <PriceRow label={quantityLabel('Retractable Socket', retractSocket)} value={fmt(ACCESSORY_RETRACT_SOCKET * quantity(retractSocket))} muted />
