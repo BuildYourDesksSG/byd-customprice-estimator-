@@ -14,7 +14,7 @@ export default function RectCalculator() {
 
   return (
     <div style={{ display: 'grid', gap: 20 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${keys.length},1fr)`, gap: 10 }}>
+      <div className='byd-material-selector' style={{ display: 'grid', gridTemplateColumns: `repeat(${keys.length},1fr)`, gap: 10 }}>
         {keys.map((k) => {
           const m = RECT_MATERIALS[k]
           const active = material === k
