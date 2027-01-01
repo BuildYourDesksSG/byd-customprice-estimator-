@@ -6,6 +6,7 @@ export default function TypeCard({ active, onClick, title, subtitle }) {
     <button
       type='button'
       aria-pressed={active}
+      className={`byd-type-card${active ? ' byd-type-card--active' : ''}`}
       onClick={onClick}
       style={{
         cursor: 'pointer',
