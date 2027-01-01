@@ -301,7 +301,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
         <a className='byd-sticky-quote__link' href='#rect-estimate'>View breakdown ↓</a>
       </div>}
       {/* Size */}
-      <Card>
+      <Card id='rect-desk'>
         <SectionLabel>Size</SectionLabel>
         <div style={{ display: 'grid', gap: 18, marginBottom: 16 }}>
           <RangeSlider
@@ -545,7 +545,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
       {/* Grommet + Accessories */}
       {!tooShort && !tooLong && depthOk && (
         <>
-          <CollapsibleSection title='Grommet Add-ons' id='rect-grommet-options' expanded={grommetSectionOpen} onToggle={() => setGrommetSectionOpen(open => !open)}>
+          <CollapsibleSection title='Grommet Add-ons' id='rect-grommet-options' anchorId='rect-options' expanded={grommetSectionOpen} onToggle={() => setGrommetSectionOpen(open => !open)}>
             <MultiGrommetPicker grommets={grommets} setGrommets={setGrommets} />
           </CollapsibleSection>
 
@@ -594,7 +594,8 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 image='images/accessories/retractable-socket.jpg'
               />
               <CheckOption
-                label='Sliding Socket Black/Silver'
+                label='Sliding Socket (Standard)'
+                description='Black/Silver finish'
                 price={ACCESSORY_SLIDING_SOCKET}
                 checked={slidingSocket}
                 onChange={(v) => setSlidingSocket(v ? Math.max(1, quantity(slidingSocket)) : 0)}
