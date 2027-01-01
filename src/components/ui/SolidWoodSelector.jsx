@@ -2,17 +2,17 @@ import { useEffect, useState } from 'react'
 import SectionToggleIcon from './SectionToggleIcon'
 
 const EDGE_OPTIONS = [
-  { name: 'Slab Edge 01 - Pebble Edge', image: '/images/solid-slab/edge-01-pebble.webp' },
-  { name: 'Slab Edge 02 - Classic Square Edge', image: '/images/solid-slab/edge-02-classic-square.webp' },
-  { name: 'Slab Edge 03 - Soft Round Edge', image: '/images/solid-slab/edge-03-soft-round.webp' },
-  { name: 'Slab Edge 04 - Natural Edge', image: '/images/solid-slab/edge-04-natural.webp' },
-  { name: 'Slab Edge 05 - Dining Edge', image: '/images/solid-slab/edge-05-dining.webp' },
-  { name: 'Slab Edge 06 - Cloud Edge', image: '/images/solid-slab/edge-06-cloud.webp' },
+  { name: 'Slab Edge 01 - Pebble Edge', image: 'images/solid-slab/edge-01-pebble.webp' },
+  { name: 'Slab Edge 02 - Classic Square Edge', image: 'images/solid-slab/edge-02-classic-square.webp' },
+  { name: 'Slab Edge 03 - Soft Round Edge', image: 'images/solid-slab/edge-03-soft-round.webp' },
+  { name: 'Slab Edge 04 - Natural Edge', image: 'images/solid-slab/edge-04-natural.webp' },
+  { name: 'Slab Edge 05 - Dining Edge', image: 'images/solid-slab/edge-05-dining.webp' },
+  { name: 'Slab Edge 06 - Cloud Edge', image: 'images/solid-slab/edge-06-cloud.webp' },
 ]
 
 const SUAR_IMAGES = [
-  { name: 'Natural Suar', image: '/images/solid-slab/suar-natural.webp' },
-  { name: 'Black walnut colour coating', image: '/images/solid-slab/suar-black-walnut.webp' },
+  { name: 'Natural Suar', image: 'images/solid-slab/suar-natural.webp' },
+  { name: 'Black walnut colour coating', image: 'images/solid-slab/suar-black-walnut.webp' },
 ]
 const SLAB_IMAGES = [...EDGE_OPTIONS, ...SUAR_IMAGES]
 
