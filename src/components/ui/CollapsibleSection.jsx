@@ -2,9 +2,9 @@ import Card from './Card'
 import SectionLabel from './SectionLabel'
 import SectionToggleIcon from './SectionToggleIcon'
 
-export default function CollapsibleSection({ title, subtitle, id, expanded, onToggle, children }) {
+export default function CollapsibleSection({ title, subtitle, id, anchorId, expanded, onToggle, children }) {
   return (
-    <Card>
+    <Card id={anchorId}>
       <button
         type='button'
         className='byd-collapsible-section-heading'
