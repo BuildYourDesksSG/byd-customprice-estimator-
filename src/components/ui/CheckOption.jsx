@@ -44,7 +44,7 @@ export default function CheckOption({ label, price, checked, onChange, image, im
   )
 
   return (
-    <div className={`byd-option${hasQuantity ? ' byd-option--quantity' : ''}${galleryImages.length ? ' byd-option--image' : ''}${disabled ? ' byd-option--disabled' : ''}`} style={{
+    <div className={`byd-option${hasQuantity ? ' byd-option--quantity' : ''}${galleryImages.length ? ' byd-option--image' : ''}${selected ? ' byd-option--selected' : ''}${disabled ? ' byd-option--disabled' : ''}`} style={{
       display: 'grid', gridTemplateColumns: `${galleryImages.length ? '72px ' : ''}minmax(0, 1fr) ${hasQuantity ? 'auto auto' : 'auto'}`,
       gap: 12, alignItems: 'center', minWidth: 0,
       padding: galleryImages.length ? '6px 12px 6px 6px' : '13px 16px', borderRadius: 12,
