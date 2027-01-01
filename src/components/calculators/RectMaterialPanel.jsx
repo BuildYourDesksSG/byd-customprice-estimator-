@@ -753,8 +753,8 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
                 Save or print your estimate
               </div>
               <div style={{ fontSize: 12, color: T.textMute, lineHeight: 1.5 }}>
-                {framePriceValid ? (<>Click the button, then choose &ldquo;Save as PDF&rdquo; or select a printer. Send
-                the PDF or a printed copy to the BuildYourDesks team.</>) : 'Enter a valid frame price before printing or saving your estimate.'}
+                {framePriceValid ? (<>Click the button, then choose &ldquo;Save as PDF&rdquo; or select a printer. To request confirmation, send the PDF through our{' '}
+                <a href={CONTACT_URL} style={{ color: T.brand, fontWeight: 600 }}>contact page</a>.</>) : 'Enter a valid frame price before printing or saving your estimate.'}
               </div>
             </div>
             <button type='button' disabled={!framePriceValid} onClick={() => { if (framePriceValid) setIsPrinting(true) }} style={{ ...PRINT_BTN, opacity: framePriceValid ? 1 : 0.5, cursor: framePriceValid ? 'pointer' : 'not-allowed' }}>
