@@ -292,6 +292,14 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
 
   return (
     <div style={{ display: 'grid', gap: 20 }}>
+      {result && <div className='byd-sticky-quote' role='status' aria-live='polite'>
+        <div className='byd-sticky-quote__copy'>
+          <span className='byd-sticky-quote__eyebrow'>Live estimate</span>
+          <span className='byd-sticky-quote__hint'>Updates as you configure your desk</span>
+        </div>
+        <strong className='byd-sticky-quote__value'>{framePriceValid ? fmt(result.total) : 'Enter frame price'}</strong>
+        <a className='byd-sticky-quote__link' href='#rect-estimate'>View breakdown ↓</a>
+      </div>}
       {/* Size */}
       <Card>
         <SectionLabel>Size</SectionLabel>
@@ -639,6 +647,8 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
             </div>
           )}
           <Card
+            id='rect-estimate'
+            className='byd-estimate-card'
             style={{
               background: T.bgAlt,
               border: `1px solid ${T.brand}30`,
