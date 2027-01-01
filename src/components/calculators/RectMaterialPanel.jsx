@@ -157,7 +157,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
   // Independently configurable circle and rectangular grommet holes and caps.
   const [grommets, setGrommets] = useState(createGrommets)
   const [grommetSectionOpen, setGrommetSectionOpen] = useState(false)
-  const [addonsSectionOpen, setAddonsSectionOpen] = useState(true)
+  const [addonsSectionOpen, setAddonsSectionOpen] = useState(false)
   const [cableTray, setCableTray] = useState(0)
   const [drawerQuantity, setDrawer] = useState(0)
   const [retractSocket, setRetractSocket] = useState(0)
@@ -212,6 +212,8 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
     }
   }, [isPrinting])
   /* eslint-enable react-hooks/exhaustive-deps */
+
+  const selectedAddonCount = [cableTray, drawer, retractSocket, slidingSocket, castors, riserSmall, riserLarge].reduce((sum, value) => sum + quantity(value), 0) + ADDONS_CATALOG.reduce((sum, item) => sum + quantity(addons[item.id]), 0)
 
   const assemblyFee = assembly ? ASSEMBLY_STANDARD : 0
 
@@ -549,7 +551,7 @@ export default function RectMaterialPanel({ materialKey = 'mdf', length: supplie
             />
           </Card>
 
-          <CollapsibleSection title='Add-Ons' id='rect-addon-options' expanded={addonsSectionOpen} onToggle={() => setAddonsSectionOpen(open => !open)}>
+          <CollapsibleSection title='Add-Ons' subtitle={selectedAddonCount ? `${selectedAddonCount} selected` : 'Optional accessories'} id='rect-addon-options' expanded={addonsSectionOpen} onToggle={() => setAddonsSectionOpen(open => !open)}>
             <SectionLabel>Add-Ons</SectionLabel>
             <div style={{ display: 'grid', gap: 10 }}>
               <CheckOption
