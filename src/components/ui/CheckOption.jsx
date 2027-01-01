@@ -85,6 +85,7 @@ export default function CheckOption({ label, price, checked, onChange, image, im
             background: T.bgCard, color: T.text, cursor: disabled ? 'not-allowed' : undefined, MozAppearance: 'textfield', appearance: 'textfield' }} />
         <button className='byd-option__qty-button' type='button' aria-label={`Increase ${label} quantity`}
           disabled={disabled || count >= 99} onClick={() => setCount(count + 1)} style={disabled ? { ...qtyButtonStyle, cursor: 'not-allowed' } : qtyButtonStyle}>+</button>
+      </div>
       <span className='byd-option__price' style={{ fontSize: 13, color: T.brand, fontWeight: 600,
         fontFamily: T.font, whiteSpace: 'nowrap', textAlign: 'right', minWidth: 56 }}>
         +{fmt(price)}
