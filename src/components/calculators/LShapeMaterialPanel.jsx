@@ -227,7 +227,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
         <a className='byd-sticky-quote__link' href='#lshape-estimate'>View breakdown ↓</a>
       </div>}
       {/* Main Side (L1) */}
-      <Card>
+      <Card id='lshape-desk'>
         <SectionLabel>Main Side (L1)</SectionLabel>
         <div style={{ display: 'grid', gap: 18 }}>
           <RangeSlider label='Length' accessibleLabel='L1 Length' value={l1} set={setL1} min={LSHAPE_L1_MIN} max={spec.l1max} />
@@ -423,7 +423,7 @@ export default function LShapeMaterialPanel({ materialKey }) {
       )}
 
       {/* Grommet Hole Cut-out */}
-      <CollapsibleSection title='Grommet Add-ons' id='lshape-grommet-options' expanded={grommetSectionOpen} onToggle={() => setGrommetSectionOpen(open => !open)}>
+      <CollapsibleSection title='Grommet Add-ons' id='lshape-grommet-options' anchorId='lshape-options' expanded={grommetSectionOpen} onToggle={() => setGrommetSectionOpen(open => !open)}>
         <MultiGrommetPicker grommets={grommets} setGrommets={setGrommets} />
       </CollapsibleSection>
 
@@ -478,7 +478,8 @@ export default function LShapeMaterialPanel({ materialKey }) {
             image='images/accessories/retractable-socket.jpg'
           />
           <CheckOption
-            label='Sliding Socket Black/Silver'
+            label='Sliding Socket (Standard)'
+                description='Black/Silver finish'
             price={ACCESSORY_SLIDING_SOCKET}
             checked={slidingSocket}
             onChange={(v) => setSlidingSocket(v ? Math.max(1, quantity(slidingSocket)) : 0)}
