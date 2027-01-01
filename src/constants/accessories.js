@@ -25,32 +25,32 @@ export const ACCESSORY_ANTI_WOBBLE = 14.9 // #24 Anti-Wobble Stabilizer (3D prin
 export const POWER_ADDONS_CATALOG = [
   {
     id: 'wirelessChargingHG41',
-    label: 'Wireless Charging Module (WLWX) White/Grey/Black',
-    description: '15W with 1.5m wire extension',
+    label: 'Wireless Charging Module',
+    description: 'WLWX · White/Grey/Black · 15W with 1.5m wire extension',
     price: 49,
     image: 'images/accessories/wireless-charging-hg41.webp',
     imageFit: 'contain',
   },
   {
     id: 'embeddedRoundSocket',
-    label: 'Embedded Round Socket (YPYX) Black/White',
-    description: '1 Sockets + USB A+C + Ext. C',
+    label: 'Embedded Round Socket',
+    description: 'YPYX · Black/White · 1 socket + USB A+C + extension cable',
     price: 69,
     image: 'images/accessories/embedded-round-socket.webp',
     imageFit: 'contain',
   },
   {
     id: 'slidingSocketV2HG13',
-    label: 'Sliding Socket v.2 (WLHG) White/Grey/Black',
-    description: 'Wireless Charging + 3 sockets + USB A+C',
+    label: 'Sliding Socket v.2',
+    description: 'WLHG · White/Grey/Black · wireless charging + 3 sockets + USB A+C',
     price: 129,
     image: 'images/accessories/sliding-socket-v2-hg13.webp',
     imageFit: 'contain',
   },
   {
     id: 'slidingSocketV3HG23',
-    label: 'Sliding Socket v.3 (XSDHG) Silver/Grey/Black',
-    description: '3 sockets + USB A+C',
+    label: 'Sliding Socket v.3',
+    description: 'XSDHG · Silver/Grey/Black · 3 sockets + USB A+C',
     price: 99,
     image: 'images/accessories/sliding-socket-v3-hg23.webp',
     imageFit: 'contain',
@@ -60,8 +60,8 @@ export const POWER_ADDONS_CATALOG = [
 export const CLAMP_POWER_SOCKET_CATALOG = [
   {
     id: 'deskClampPowerSocket',
-    label: 'Desk Clamp Power Socket (YPFX) Black/White/Grey',
-    description: '3 Sockets + USB A+C + Ext. C',
+    label: 'Desk Clamp Power Socket',
+    description: 'YPFX · Black/White/Grey · 3 sockets + USB A+C + extension cable',
     price: 89,
     image: 'images/accessories/desk-clamp-power-socket.webp',
     images: [
