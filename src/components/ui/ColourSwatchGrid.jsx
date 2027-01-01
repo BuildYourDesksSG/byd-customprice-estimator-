@@ -57,6 +57,8 @@ export default function ColourSwatchGrid({ colours, selected, onSelect, showRate
                 <img
                   src={c.image}
                   alt=''
+                  loading='lazy'
+                  decoding='async'
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
                   }}
