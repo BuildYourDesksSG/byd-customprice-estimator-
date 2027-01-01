@@ -3,10 +3,15 @@ import { T } from '../../constants/tokens'
 export default function TypeCard({ active, onClick, title, subtitle }) {
   const match = title.match(/^(.*?)(\s*\([^)]*\))$/)
   return (
-    <div
+    <button
+      type='button'
+      aria-pressed={active}
       onClick={onClick}
       style={{
         cursor: 'pointer',
+        width: '100%',
+        fontFamily: 'inherit',
+        color: 'inherit',
         border: `1.5px solid ${active ? '#C8551F' : T.border}`,
         background: active ? T.brandTint : T.bgCard,
         borderRadius: 14,
@@ -43,6 +48,6 @@ export default function TypeCard({ active, onClick, title, subtitle }) {
       >
         {subtitle}
       </div>
-    </div>
+    </button>
   )
 }
