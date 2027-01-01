@@ -107,12 +107,12 @@ export const MDF_EDGES = [
 
 // Solid-wood (L-Shape) edge styles — 6 photo styles
 export const WOOD_EDGE_STYLES = [
-  { id: 'style-01', label: 'Style 01', image: 'images/edges/style-01.png' },
-  { id: 'style-02', label: 'Style 02', image: 'images/edges/style-02.png' },
-  { id: 'style-03', label: 'Style 03', image: 'images/edges/style-03.png' },
-  { id: 'style-04', label: 'Style 04', image: 'images/edges/style-04.png' },
-  { id: 'style-05', label: 'Style 05', image: 'images/edges/style-05.png' },
-  { id: 'style-06', label: 'Style 06', image: 'images/edges/style-06.png' },
+  { id: 'style-01', label: 'Slab Edge 01 - Pebble Edge', image: 'images/edges/style-01.png' },
+  { id: 'style-02', label: 'Slab Edge 02 - Classic Square Edge', image: 'images/edges/style-02.png' },
+  { id: 'style-03', label: 'Slab Edge 03 - Soft Round Edge', image: 'images/edges/style-03.png' },
+  { id: 'style-04', label: 'Slab Edge 04 - Natural Edge', image: 'images/edges/style-04.png' },
+  { id: 'style-05', label: 'Slab Edge 05 - Dining Edge', image: 'images/edges/style-05.png' },
+  { id: 'style-06', label: 'Slab Edge 06 - Cloud Edge', image: 'images/edges/style-06.png' },
 ]
 
 // Grommet — Rectangular (#10: flat $19.90 for all sizes)
