@@ -3,6 +3,7 @@ import { T } from '../../constants/tokens'
 export default function Card({ children, style = {} }) {
   return (
     <div
+      className='byd-card'
       style={{
         background: T.bgCard,
         border: `1px solid ${T.border}`,
