@@ -2,7 +2,7 @@ import Card from './Card'
 import SectionLabel from './SectionLabel'
 import SectionToggleIcon from './SectionToggleIcon'
 
-export default function CollapsibleSection({ title, id, expanded, onToggle, children }) {
+export default function CollapsibleSection({ title, subtitle, id, expanded, onToggle, children }) {
   return (
     <Card>
       <button
@@ -12,7 +12,7 @@ export default function CollapsibleSection({ title, id, expanded, onToggle, chil
         aria-controls={id}
         onClick={onToggle}
       >
-        <span className='byd-collapsible-section-label'><SectionLabel>{title}</SectionLabel></span>
+        <span className='byd-collapsible-section-label'><SectionLabel>{title}</SectionLabel>{subtitle ? <span className='byd-collapsible-section-subtitle'>{subtitle}</span> : null}</span>
         <SectionToggleIcon expanded={expanded} />
       </button>
       <div id={id} hidden={!expanded}>
