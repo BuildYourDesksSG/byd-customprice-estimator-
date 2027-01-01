@@ -10,9 +10,9 @@ export default function App() {
   const [type, setType] = useState('rect')
 
   return (
-    <div style={{ maxWidth: 800, margin: '0 auto', padding: 'clamp(16px,3vw,28px) clamp(12px,4vw,20px) 40px' }}>
+    <div className='byd-app-shell' style={{ maxWidth: 1080, margin: '0 auto', padding: 'clamp(18px,3vw,40px) clamp(14px,3vw,32px) 56px' }}>
       {/* Header */}
-      <div style={{ textAlign: 'center', marginBottom: 16 }}>
+      <div className='byd-app-header' style={{ textAlign: 'center', marginBottom: 26 }}>
         {/* Logo mark */}
         <div style={{ marginBottom: 5, display: 'flex', justifyContent: 'center' }}>
           <img
@@ -70,6 +70,7 @@ export default function App() {
 
       {/* Type selector */}
       <div
+        className='byd-type-selector'
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(2,minmax(0,1fr))',
