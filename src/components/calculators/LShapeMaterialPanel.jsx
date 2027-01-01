@@ -621,8 +621,8 @@ export default function LShapeMaterialPanel({ materialKey }) {
           </div>
           <div style={{ fontSize: 12, color: T.textMute, lineHeight: 1.5 }}>
             {canQuote ? (
-              <>Click the button, then choose &ldquo;Save as PDF&rdquo; or select a printer. Send the
-              PDF or a printed copy to the BuildYourDesks team.</>
+              <>Click the button, then choose &ldquo;Save as PDF&rdquo; or select a printer. To request confirmation, send the PDF through our{' '}
+              <a href={CONTACT_URL} style={{ color: T.brand, fontWeight: 600 }}>contact page</a>.</>
             ) : !mfcColourValid ? 'Select an available MFC colour before printing or saving your estimate.'
                 : 'Enter a valid frame price before printing or saving your estimate.'}
           </div>
