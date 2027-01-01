@@ -363,3 +363,20 @@ body {
 .byd-collapsible-section-heading { min-height: 42px; padding: 4px 2px !important; }
 .byd-section-toggle-icon { width: 36px; height: 36px; flex-basis: 36px; border-color: #e3d5c6; background: #f7f1e9; color: #765038; }
 @media (max-width: 620px) { .byd-app-shell { padding: 12px 10px 36px !important; } .byd-app-header { padding: 18px 14px; margin-bottom: 16px !important; border-radius: 16px; } .byd-type-selector { padding: 6px; gap: 7px !important; border-radius: 14px; } .byd-option--quantity:hover { transform: none; } }
+
+
+/* Review pass: show optional accessories progressively and sharpen selection feedback. */
+.byd-collapsible-section-label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.byd-collapsible-section-subtitle { color: #887b6f; font: 500 11px/1.3 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: .01em; text-transform: none; }
+.byd-section-toggle-icon { transition: transform .18s ease, background-color .18s ease, border-color .18s ease; }
+.byd-type-card { box-shadow: 0 2px 8px rgba(57,39,25,.07) !important; }
+.byd-type-card:hover { border-color: #c9ad97 !important; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(57,39,25,.1) !important; }
+.byd-type-card--active { box-shadow: 0 0 0 2px rgba(156,103,72,.12), 0 6px 18px rgba(57,39,25,.1) !important; }
+.byd-option--selected { background: #fbf5ef !important; box-shadow: 0 3px 12px rgba(107,69,48,.09) !important; }
+.byd-option--selected .byd-option__price { color: #9a4f26 !important; }
+@media (max-width: 620px) {
+  .byd-collapsible-section-heading { align-items: center; }
+  .byd-collapsible-section-subtitle { flex-basis: 100%; margin-top: -5px; }
+  .byd-option--quantity.byd-option--image .byd-option__image-button { width: 64px !important; height: 64px !important; }
+  .byd-option--quantity.byd-option--image { grid-template-columns: 64px minmax(0, 1fr) !important; }
+}
