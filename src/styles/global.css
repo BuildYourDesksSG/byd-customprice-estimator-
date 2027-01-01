@@ -98,11 +98,11 @@ input[type='range']::-moz-range-thumb {
 /* --- Responsive safety: never allow sideways scroll on mobile --- */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 #root {
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Product quantities: keep product, controls and price in a compact mobile card. */
@@ -406,10 +406,10 @@ body {
 .byd-sticky-quote__link:hover { background: #eee0d1; }
 .byd-estimate-card { scroll-margin-top: 90px; }
 @media (max-width: 620px) {
-  .byd-sticky-quote { top: 5px; grid-template-columns: minmax(0,1fr) auto; gap: 8px 12px; padding: 10px 12px; border-radius: 13px; }
+  .byd-sticky-quote { top: 5px; grid-template-columns: minmax(0,1fr) auto auto; gap: 8px; padding: 8px 10px; border-radius: 13px; }
   .byd-sticky-quote__hint { display: none; }
-  .byd-sticky-quote__value { font-size: 20px; }
-  .byd-sticky-quote__link { grid-column: 1 / -1; justify-self: stretch; text-align: center; padding: 8px; }
+  .byd-sticky-quote__value { font-size: 18px; }
+  .byd-sticky-quote__link { grid-column: auto; justify-self: auto; text-align: center; padding: 8px; font-size: 10px; }
 }
 
 
