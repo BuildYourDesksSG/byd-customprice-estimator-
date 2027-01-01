@@ -336,3 +336,14 @@ body {
   .byd-slab-image-viewer-footer { font-size: 12px; }
 
 }
+
+
+/* Keep the three material choices readable on narrow phones. */
+.byd-material-selector > button:focus-visible {
+  outline: 2px solid #6b4530;
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .byd-material-selector { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .byd-material-selector > button { min-height: 64px; }
+}
